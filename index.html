@@ -137,7 +137,12 @@
       transition: transform 0.06s ease, opacity 0.15s ease, background-color 0.2s ease;
     }
 
-    button:active {
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    button:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -208,6 +213,36 @@
       display: flex;
       gap: 8px;
       align-items: center;
+    }
+
+    .alerta-presupuesto {
+      position: relative;
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+      border-radius: 10px;
+      padding: 10px 36px 10px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .alerta-close-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: transparent;
+      border: none;
+      color: var(--red-text);
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .alerta-close-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
     }
 
     input, select {
@@ -614,6 +649,7 @@
     </div>
 
     <div class="toolbar">
+      <button type="button" id="btnDeshacer" onclick="deshacerUltimoCambio()" disabled title="Deshacer último cambio">↶ Deshacer</button>
       <button type="button" onclick="exportarJSON()">Exportar copia</button>
       <button type="button" onclick="document.getElementById('importFile').click()">Importar copia</button>
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)" />
@@ -628,21 +664,26 @@
         <button type="button" class="primary" onclick="guardarDisponible()">Actualizar</button>
       </div>
 
+      <div id="alertaPresupuesto" class="alerta-presupuesto">
+        <button type="button" class="alerta-close-btn" onclick="ocultarAlertaPresupuesto()" aria-label="Cerrar alerta" title="Cerrar alerta">✕</button>
+        <span id="alertaPresupuestoTexto"></span>
+      </div>
+
       <div class="stats">
         <div class="stat">
           <div class="stat-label">Disponible</div>
           <div class="stat-val" id="stDisponible">$ 0</div>
         </div>
         <div class="stat">
-          <div class="stat-label">Falta pagar</div>
+          <div class="stat-label">Falta pagar (este mes)</div>
           <div class="stat-val" id="stPagar">$ 0</div>
         </div>
         <div class="stat stat-pagado">
-          <div class="stat-label">Ya pagado</div>
+          <div class="stat-label">Ya pagado (este mes)</div>
           <div class="stat-val" id="stPagado">$ 0</div>
         </div>
         <div class="stat">
-          <div class="stat-label">Sobra / Falta</div>
+          <div class="stat-label">Sobra / Falta (este mes)</div>
           <div class="stat-val" id="stResto">$ 0</div>
         </div>
       </div>
@@ -732,6 +773,7 @@
     const PRIORIDAD_OTROS_GASTOS = 5;
     const DIAS_RETENCION_PAGADO = 15;
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
+    const MAX_HISTORIAL_DESHACER = 20;
 
     const ejemploData = {
       tema: "dark",
@@ -751,6 +793,8 @@
     let menuAbiertoId = null;
     let formularioAbierto = false;
     let avisoCuotaMsg = "";
+    let alertaOcultaClave = null;
+    let historialDeshacer = [];
     let state = cargarEstado();
     aplicarTema();
     aplicarAutomatizacionTemporal();
@@ -761,6 +805,49 @@
         render();
       }
     });
+
+    function ocultarAlertaPresupuesto() {
+      const alertaEl = document.getElementById("alertaPresupuesto");
+      if (alertaEl && alertaEl.dataset.claveActual) {
+        alertaOcultaClave = alertaEl.dataset.claveActual;
+      }
+      render();
+    }
+
+    function registrarUndo(etiqueta = "cambio") {
+      historialDeshacer.push({
+        etiqueta,
+        snapshot: structuredClone(state)
+      });
+      if (historialDeshacer.length > MAX_HISTORIAL_DESHACER) {
+        historialDeshacer.shift();
+      }
+      actualizarBotonDeshacer();
+    }
+
+    function deshacerUltimoCambio() {
+      if (!historialDeshacer.length) return;
+      const ultimo = historialDeshacer.pop();
+      editandoId = null;
+      menuAbiertoId = null;
+      avisoCuotaMsg = "";
+      alertaOcultaClave = null;
+      state = ultimo.snapshot;
+      aplicarTema();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      actualizarBotonDeshacer();
+      render();
+    }
+
+    function actualizarBotonDeshacer() {
+      const btn = document.getElementById("btnDeshacer");
+      if (!btn) return;
+      const hay = historialDeshacer.length > 0;
+      btn.disabled = !hay;
+      btn.title = hay
+        ? `Deshacer: ${historialDeshacer[historialDeshacer.length - 1].etiqueta}`
+        : "No hay cambios para deshacer";
+    }
 
     function aplicarTema() {
       const esClaro = state.tema === "light";
@@ -995,6 +1082,7 @@
     function guardarEstado() {
       aplicarAutomatizacionTemporal();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      actualizarBotonDeshacer();
       render();
     }
 
@@ -1107,7 +1195,10 @@
 
     function guardarDisponible() {
       const val = Number(document.getElementById("disponibleInput").value);
-      state.disponible = isNaN(val) || val < 0 ? 0 : val;
+      const nuevoSaldo = isNaN(val) || val < 0 ? 0 : val;
+      if (nuevoSaldo === Number(state.disponible)) return;
+      registrarUndo("actualizar disponible");
+      state.disponible = nuevoSaldo;
       guardarEstado();
     }
 
@@ -1134,6 +1225,7 @@
         );
       }
 
+      registrarUndo(`agregar "${nombre}"`);
       state.gastos.push({
         id: Date.now(),
         nombre,
@@ -1212,6 +1304,7 @@
         );
       }
 
+      registrarUndo(`editar "${item.nombre}"`);
       item.nombre = nuevoNombre;
       item.monto = nuevoMonto;
       item.prioridad = nuevaPrio;
@@ -1230,6 +1323,7 @@
       if (!item) return;
 
       const vaAPagar = !item.pagado;
+      registrarUndo(vaAPagar ? `pagar "${item.nombre}"` : `desmarcar "${item.nombre}"`);
       item.pagado = vaAPagar;
 
       if (vaAPagar) {
@@ -1258,6 +1352,7 @@
       const item = state.gastos.find(g => g.id === id);
       if (!item || item.pagado) return;
 
+      registrarUndo(`pagar y pasar "${item.nombre}"`);
       item.pagado = true;
       item.pagadoEn = fechaHoyISO();
       item.esMesSiguiente = false;
@@ -1333,6 +1428,7 @@
       );
       if (!ok) return;
 
+      registrarUndo("nuevo mes / limpiar pagados");
       state.gastos = state.gastos
         .filter(g => !g.pagado)
         .map(g => ({
@@ -1348,6 +1444,7 @@
       menuAbiertoId = null;
       const item = state.gastos.find(g => g.id === id);
       if (!item) return;
+      registrarUndo(`pasar "${item.nombre}" a este mes`);
       item.esMesSiguiente = false;
       guardarEstado();
     }
@@ -1355,7 +1452,9 @@
     function borrarGasto(id) {
       menuAbiertoId = null;
       const item = state.gastos.find(g => g.id === id);
-      if (item && item.idMesSiguienteGenerado != null) {
+      if (!item) return;
+      registrarUndo(`borrar "${item.nombre}"`);
+      if (item.idMesSiguienteGenerado != null) {
         state.gastos = state.gastos.filter(g => g.id !== id && g.id !== item.idMesSiguienteGenerado);
       } else {
         state.gastos = state.gastos.filter(g => g.id !== id);
@@ -1367,9 +1466,11 @@
     }
 
     function resetEjemplo() {
+      registrarUndo("cargar ejemplo");
       editandoId = null;
       menuAbiertoId = null;
       avisoCuotaMsg = "";
+      alertaOcultaClave = null;
       const temaActual = state.tema;
       state = structuredClone(ejemploData);
       state.tema = temaActual;
@@ -1395,9 +1496,11 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (parsed && Array.isArray(parsed.gastos)) {
+            registrarUndo("importar copia");
             editandoId = null;
             menuAbiertoId = null;
             avisoCuotaMsg = "";
+            alertaOcultaClave = null;
             state = {
               tema: parsed.tema === "light" ? "light" : (state.tema || "dark"),
               disponible: Number(parsed.disponible) || 0,
@@ -1434,6 +1537,7 @@
     }
 
     function render() {
+      actualizarBotonDeshacer();
       renderAvisoCuota();
       actualizarFechaDebajoSub();
       document.getElementById("disponibleInput").value = state.disponible;
@@ -1473,18 +1577,41 @@
       const listaMesSiguienteCompleta = [...agendadosMesSiguiente, ...postergadosPorPresupuesto]
         .sort(ordenarPorPrioridadYFecha);
 
-      const totalFaltaPagar = pagarPendientes.reduce((acc, x) => acc + Number(x.monto), 0);
-      const totalYaPagado = pagadosEsteMes.reduce((acc, x) => acc + Number(x.monto), 0);
+      // Cálculo estrictamente de ESTE MES (no incluye "Mes siguiente")
+      const totalFaltaPagarEsteMes = pagarPendientes.reduce((acc, x) => acc + Number(x.monto), 0);
+      const totalYaPagadoEsteMes = pagadosEsteMes.reduce((acc, x) => acc + Number(x.monto), 0);
+      const totalComprometidoEsteMes = totalYaPagadoEsteMes + totalFaltaPagarEsteMes;
       const disponibleNum = Number(state.disponible) || 0;
-      const diferenciaReal = disponibleNum - (totalYaPagado + totalFaltaPagar);
+      const diferenciaEsteMes = disponibleNum - totalComprometidoEsteMes;
 
       document.getElementById("stDisponible").textContent = fmtPesos(disponibleNum);
-      document.getElementById("stPagar").textContent = fmtPesos(totalFaltaPagar);
-      document.getElementById("stPagado").textContent = fmtPesos(totalYaPagado);
+      document.getElementById("stPagar").textContent = fmtPesos(totalFaltaPagarEsteMes);
+      document.getElementById("stPagado").textContent = fmtPesos(totalYaPagadoEsteMes);
 
       const stResto = document.getElementById("stResto");
-      stResto.textContent = fmtPesos(diferenciaReal);
-      stResto.style.color = diferenciaReal >= 0 ? "var(--green-text)" : "var(--red-text)";
+      stResto.textContent = fmtPesos(diferenciaEsteMes);
+      stResto.style.color = diferenciaEsteMes >= 0 ? "var(--green-text)" : "var(--red-text)";
+
+      const alertaEl = document.getElementById("alertaPresupuesto");
+      const alertaTextoEl = document.getElementById("alertaPresupuestoTexto");
+      if (alertaEl && alertaTextoEl) {
+        if (diferenciaEsteMes < 0) {
+          const excedente = Math.abs(diferenciaEsteMes);
+          const claveAlerta = `${disponibleNum}|${totalComprometidoEsteMes}`;
+          alertaEl.dataset.claveActual = claveAlerta;
+          if (alertaOcultaClave !== claveAlerta) {
+            alertaEl.style.display = "block";
+            alertaTextoEl.textContent = `🚨 Te pasaste de tu plata disponible este mes por ${fmtPesos(excedente)} (total de este mes: ${fmtPesos(totalComprometidoEsteMes)}).`;
+          } else {
+            alertaEl.style.display = "none";
+          }
+        } else {
+          alertaOcultaClave = null;
+          alertaEl.dataset.claveActual = "";
+          alertaEl.style.display = "none";
+          alertaTextoEl.textContent = "";
+        }
+      }
 
       document.getElementById("cntPagar").textContent = `${pagarPendientes.length} pend. / ${pagadosEsteMes.length} pag.`;
       document.getElementById("cntSiguiente").textContent = listaMesSiguienteCompleta.length;
