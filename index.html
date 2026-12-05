@@ -1246,11 +1246,13 @@
       const actualNum = esCuota
         ? Math.min(totalNum, Math.max(1, Number(g.cuotaActual) || 1))
         : null;
+      const estaPagado = Boolean(g.pagado);
 
       return {
-        esMesSiguiente: false,
-        idMesSiguienteGenerado: null,
-        pagadoEn: g.pagado ? (g.pagadoEn || fechaHoyISO()) : null,
+        esMesSiguiente: estaPagado ? false : Boolean(g.esMesSiguiente),
+        idMesSiguienteGenerado: g.idMesSiguienteGenerado || null,
+        pagado: estaPagado,
+        pagadoEn: estaPagado ? (g.pagadoEn || fechaHoyISO()) : null,
         ...g,
         prioridad,
         vencimiento: sinVenc ? "" : (g.vencimiento || ""),
@@ -1775,11 +1777,11 @@
 
     function obtenerDatosMesActual() {
       const pagadosEsteMes = state.gastos
-        .filter(g => g.pagado)
+        .filter(g => Boolean(g.pagado))
         .sort(ordenarPorPrioridadYFecha);
 
       const agendadosMesSiguiente = state.gastos
-        .filter(g => !g.pagado && g.esMesSiguiente)
+        .filter(g => !g.pagado && Boolean(g.esMesSiguiente))
         .sort(ordenarPorPrioridadYFecha);
 
       const pendientesActivos = state.gastos
@@ -1809,8 +1811,8 @@
         }
       }
 
-      const listaEsteMesCompleta = [...pagarPendientes, ...pagadosEsteMes]
-        .sort(ordenarPorPrioridadYFecha);
+      // Pendientes primero (en orden) y debajo los ya pagados en rojo
+      const listaEsteMesCompleta = [...pagarPendientes, ...pagadosEsteMes];
 
       const listaMesSiguienteCompleta = [...agendadosMesSiguiente, ...postergadosPorPresupuesto]
         .sort(ordenarPorPrioridadYFecha);
@@ -1862,11 +1864,10 @@
       }
 
       const segmentos = Array.from(agrupado.entries())
-        .map(([nombre, monto], idx) => ({
+        .map(([nombre, monto]) => ({
           nombre,
           monto,
-          porcentaje: (monto / totalEsteMes) * 100,
-          color: PALETA_CIRCULO[idx % PALETA_CIRCULO.length]
+          porcentaje: (monto / totalEsteMes) * 100
         }))
         .sort((a, b) => b.monto - a.monto)
         .map((item, idx) => ({
@@ -2115,7 +2116,7 @@
           <div class="item-meta">
             <span>${etiquetaPrioridad(g.prioridad)}</span>
             ${renderCuotaBadge(g)}
-            ${renderVencimientoBadge(g, "Vence")}
+            ${!g.pagado ? renderVencimientoBadge(g, "Vence") : ""}
             ${g.pagado ? `<span>· ${escapeHtml(textoRestantePagado(g.pagadoEn))}</span>` : ""}
           </div>
           ${renderFormularioEdicion(g)}
