@@ -16,13 +16,41 @@
       --border: #334155;
       --green: #22c55e;
       --green-bg: rgba(34, 197, 94, 0.14);
+      --green-text: #86efac;
       --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-text: #fde047;
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.16);
+      --red-text: #fca5a5;
       --red-card: rgba(127, 29, 29, 0.42);
       --red-border: rgba(239, 68, 68, 0.65);
       --accent: #38bdf8;
+      --menu-bg: #0b1220;
+      --menu-border: #475569;
+    }
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --green: #16a34a;
+      --green-bg: rgba(22, 163, 74, 0.14);
+      --green-text: #15803d;
+      --amber: #d97706;
+      --amber-bg: rgba(245, 158, 11, 0.18);
+      --amber-text: #b45309;
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.14);
+      --red-text: #b91c1c;
+      --red-card: #fee2e2;
+      --red-border: #f87171;
+      --accent: #0284c7;
+      --menu-bg: #ffffff;
+      --menu-border: #94a3b8;
     }
 
     * {
@@ -38,6 +66,7 @@
       padding: 16px;
       padding-bottom: 56px;
       line-height: 1.4;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .app {
@@ -47,6 +76,14 @@
 
     header {
       margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .header-main {
+      flex: 1;
     }
 
     h1 {
@@ -67,6 +104,20 @@
       font-weight: 700;
     }
 
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
     .toolbar {
       display: flex;
       gap: 8px;
@@ -83,7 +134,7 @@
       padding: 9px 12px;
       font-size: 0.85rem;
       font-weight: 600;
-      transition: transform 0.06s ease, opacity 0.15s ease;
+      transition: transform 0.06s ease, opacity 0.15s ease, background-color 0.2s ease;
     }
 
     button:active {
@@ -92,25 +143,25 @@
 
     button.primary {
       background: var(--accent);
-      color: #082f49;
+      color: #ffffff;
       border-color: var(--accent);
     }
 
     button.success {
       background: var(--green);
-      color: #052e16;
+      color: #ffffff;
       border-color: var(--green);
     }
 
     button.next-month {
       background: var(--amber-bg);
-      color: #fde68a;
+      color: var(--amber-text);
       border-color: rgba(245, 158, 11, 0.45);
     }
 
     button.danger-soft {
       background: var(--red-bg);
-      color: #fca5a5;
+      color: var(--red-text);
       border-color: rgba(239, 68, 68, 0.35);
     }
 
@@ -131,7 +182,7 @@
 
     .toggle-form-btn span.plus-badge {
       background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
+      color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 8px;
       padding: 3px 9px;
@@ -197,7 +248,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.55);
+      background: var(--card-2);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 10px;
       padding: 10px;
@@ -211,8 +262,20 @@
       font-size: 0.78rem;
       font-weight: 700;
       background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
+      color: var(--accent);
       border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .ultima-cuota-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid rgba(34, 197, 94, 0.45);
     }
 
     .otro-gasto-pill {
@@ -223,7 +286,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       background: rgba(168, 85, 247, 0.16);
-      color: #d8b4fe;
+      color: #a855f7;
       border: 1px solid rgba(168, 85, 247, 0.35);
     }
 
@@ -247,11 +310,11 @@
     }
 
     .stat.stat-pagado .stat-label {
-      color: #fecaca;
+      color: var(--red-text);
     }
 
     .stat.stat-pagado .stat-val {
-      color: #ffffff;
+      color: var(--text);
     }
 
     .stat-label {
@@ -285,10 +348,20 @@
     .section-title {
       font-size: 1rem;
       font-weight: 700;
-      margin: 22px 0 12px;
+      margin: 22px 0 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+    }
+
+    .section-actions-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .badge {
@@ -300,12 +373,12 @@
 
     .b-green {
       background: var(--green-bg);
-      color: #86efac;
+      color: var(--green-text);
     }
 
     .b-amber {
       background: var(--amber-bg);
-      color: #fcd34d;
+      color: var(--amber-text);
     }
 
     .item {
@@ -327,11 +400,11 @@
 
     .item.paid .item-name,
     .item.paid .item-amount {
-      color: #fecaca;
+      color: var(--red-text);
     }
 
     .item.paid .item-meta {
-      color: #fca5a5;
+      color: var(--red-text);
     }
 
     .paid-pill {
@@ -396,14 +469,14 @@
       right: 0;
       z-index: 20;
       min-width: 132px;
-      background: #0b1220;
-      border: 1px solid #475569;
+      background: var(--menu-bg);
+      border: 1px solid var(--menu-border);
       border-radius: 10px;
       padding: 5px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
     .dots-menu button {
@@ -417,7 +490,7 @@
     }
 
     .dots-menu button.menu-edit {
-      color: #7dd3fc;
+      color: var(--accent);
     }
 
     .dots-menu button.menu-edit:hover {
@@ -425,7 +498,7 @@
     }
 
     .dots-menu button.menu-delete {
-      color: #fca5a5;
+      color: var(--red-text);
     }
 
     .dots-menu button.menu-delete:hover {
@@ -454,19 +527,19 @@
 
     .venc-verde {
       background: var(--green-bg);
-      color: #86efac;
+      color: var(--green-text);
       border-color: rgba(34, 197, 94, 0.35);
     }
 
     .venc-amarillo {
       background: var(--amber-bg);
-      color: #fde047;
+      color: var(--amber-text);
       border-color: rgba(245, 158, 11, 0.45);
     }
 
     .venc-rojo {
       background: var(--red-bg);
-      color: #fca5a5;
+      color: var(--red-text);
       border-color: rgba(239, 68, 68, 0.55);
     }
 
@@ -501,23 +574,50 @@
     .aviso-limpieza {
       font-size: 0.76rem;
       color: var(--muted);
-      margin-bottom: 12px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .toast-aviso {
+      background: var(--card);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <h1>Contador Personal</h1>
-      <div class="sub">Modo local en celular · Todo en pesos ($)</div>
-      <div class="fecha-debajo-sub" id="fechaDebajoSub">--</div>
+      <div class="header-main">
+        <h1>Contador Personal</h1>
+        <div class="sub">Modo local en celular · Todo en pesos ($)</div>
+        <div class="fecha-debajo-sub" id="fechaDebajoSub">--</div>
+      </div>
+      <button type="button" class="theme-btn" id="btnTema" onclick="toggleTema()" aria-label="Cambiar modo oscuro o claro">
+        <span id="iconoTema">☀️</span>
+        <span id="textoTema">Modo claro</span>
+      </button>
     </header>
 
+    <div id="avisoCuotaBanner" class="toast-aviso" style="display:none;">
+      <span id="avisoCuotaTexto"></span>
+      <button type="button" onclick="cerrarAvisoCuota()" style="padding:5px 9px; font-size:0.78rem;">OK</button>
+    </div>
+
     <div class="toolbar">
-      <button onclick="exportarJSON()">Exportar copia</button>
-      <button onclick="document.getElementById('importFile').click()">Importar copia</button>
+      <button type="button" onclick="exportarJSON()">Exportar copia</button>
+      <button type="button" onclick="document.getElementById('importFile').click()">Importar copia</button>
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)" />
-      <button class="danger-soft" onclick="resetEjemplo()">Cargar ejemplo</button>
+      <button type="button" class="danger-soft" onclick="resetEjemplo()">Cargar ejemplo</button>
     </div>
 
     <!-- Plata disponible y resumen -->
@@ -525,7 +625,7 @@
       <label for="disponibleInput">Plata disponible hoy ($)</label>
       <div class="saldo-input-row">
         <input type="number" id="disponibleInput" min="0" step="100" placeholder="Ej: 450000" />
-        <button class="primary" onclick="guardarDisponible()">Actualizar</button>
+        <button type="button" class="primary" onclick="guardarDisponible()">Actualizar</button>
       </div>
 
       <div class="stats">
@@ -613,7 +713,10 @@
       <span>Pagar este mes (en orden)</span>
       <span class="badge b-green" id="cntPagar">0</span>
     </div>
-    <div class="aviso-limpieza">Lo marcado como pagado queda visible 15 días y luego se limpia automáticamente.</div>
+    <div class="section-actions-bar">
+      <div class="aviso-limpieza">Lo marcado como pagado queda visible 15 días y luego se limpia automáticamente.</div>
+      <button type="button" class="next-month" onclick="nuevoMesLimpiarPagados()">Nuevo mes / Limpiar pagados</button>
+    </div>
     <div id="listaPagar"></div>
 
     <!-- Lista 2: Mes siguiente -->
@@ -631,6 +734,7 @@
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
 
     const ejemploData = {
+      tema: "dark",
       disponible: 250000,
       gastos: [
         { id: 1, nombre: "Naranja X", monto: 65000, vencimiento: "2026-12-10", prioridad: 2, esCuota: true, cuotaActual: 1, cuotaTotal: 6, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
@@ -646,7 +750,9 @@
     let editandoId = null;
     let menuAbiertoId = null;
     let formularioAbierto = false;
+    let avisoCuotaMsg = "";
     let state = cargarEstado();
+    aplicarTema();
     aplicarAutomatizacionTemporal();
 
     document.addEventListener("click", (e) => {
@@ -656,8 +762,52 @@
       }
     });
 
+    function aplicarTema() {
+      const esClaro = state.tema === "light";
+      document.body.classList.toggle("light-mode", esClaro);
+      const icono = document.getElementById("iconoTema");
+      const texto = document.getElementById("textoTema");
+      if (icono) icono.textContent = esClaro ? "🌙" : "☀️";
+      if (texto) texto.textContent = esClaro ? "Modo oscuro" : "Modo claro";
+    }
+
+    function toggleTema() {
+      state.tema = state.tema === "light" ? "dark" : "light";
+      aplicarTema();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function mostrarAvisoCuota(mensaje) {
+      avisoCuotaMsg = mensaje;
+      renderAvisoCuota();
+    }
+
+    function cerrarAvisoCuota() {
+      avisoCuotaMsg = "";
+      renderAvisoCuota();
+    }
+
+    function renderAvisoCuota() {
+      const banner = document.getElementById("avisoCuotaBanner");
+      const texto = document.getElementById("avisoCuotaTexto");
+      if (!banner || !texto) return;
+      if (avisoCuotaMsg) {
+        texto.textContent = avisoCuotaMsg;
+        banner.style.display = "flex";
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
     function esOtroGasto(prioridad) {
       return Number(prioridad) === PRIORIDAD_OTROS_GASTOS;
+    }
+
+    function esUltimaCuota(gasto) {
+      if (!gasto.esCuota || !gasto.cuotaTotal) return false;
+      const actual = Number(gasto.cuotaActual) || 1;
+      const total = Number(gasto.cuotaTotal) || 1;
+      return actual >= total;
     }
 
     function sincronizarCamposFormulario() {
@@ -831,8 +981,11 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.gastos)) {
-            parsed.gastos = parsed.gastos.map(normalizarGasto);
-            return parsed;
+            return {
+              tema: parsed.tema === "light" ? "light" : "dark",
+              disponible: Number(parsed.disponible) || 0,
+              gastos: parsed.gastos.map(normalizarGasto)
+            };
           }
         }
       } catch (e) {}
@@ -937,15 +1090,18 @@
 
     function calcularSiguienteCuota(gasto) {
       if (!gasto.esCuota) {
-        return { esCuota: false, cuotaActual: null, cuotaTotal: null };
+        return { esCuota: false, cuotaActual: null, cuotaTotal: null, completada: false };
       }
       const total = Math.max(1, Number(gasto.cuotaTotal) || 1);
       const actual = Math.max(1, Number(gasto.cuotaActual) || 1);
-      const siguiente = actual < total ? actual + 1 : total;
+      if (actual >= total) {
+        return { esCuota: true, cuotaActual: total, cuotaTotal: total, completada: true };
+      }
       return {
         esCuota: true,
-        cuotaActual: siguiente,
-        cuotaTotal: total
+        cuotaActual: actual + 1,
+        cuotaTotal: total,
+        completada: false
       };
     }
 
@@ -1079,6 +1235,9 @@
       if (vaAPagar) {
         item.esMesSiguiente = false;
         item.pagadoEn = fechaHoyISO();
+        if (esUltimaCuota(item)) {
+          mostrarAvisoCuota(`¡Última cuota pagada! Completaste ${item.cuotaTotal} de ${item.cuotaTotal} en "${item.nombre}".`);
+        }
       } else {
         if (item.idMesSiguienteGenerado != null) {
           state.gastos = state.gastos.filter(g => g.id !== item.idMesSiguienteGenerado);
@@ -1103,9 +1262,20 @@
       item.pagadoEn = fechaHoyISO();
       item.esMesSiguiente = false;
 
-      const nuevaFecha = item.vencimiento ? sumarUnMesMismoDia(item.vencimiento) : "";
       const infoCuotaSig = calcularSiguienteCuota(item);
 
+      if (infoCuotaSig.completada) {
+        if (item.idMesSiguienteGenerado != null) {
+          state.gastos = state.gastos.filter(g => g.id !== item.idMesSiguienteGenerado);
+          item.idMesSiguienteGenerado = null;
+        }
+        mostrarAvisoCuota(`¡Última cuota completada (${item.cuotaTotal} de ${item.cuotaTotal}) en "${item.nombre}"! Ya no se pasa al mes siguiente.`);
+        if (editandoId === id) editandoId = null;
+        guardarEstado();
+        return;
+      }
+
+      const nuevaFecha = item.vencimiento ? sumarUnMesMismoDia(item.vencimiento) : "";
       const copiaExistente = item.idMesSiguienteGenerado != null
         ? state.gastos.find(g => g.id === item.idMesSiguienteGenerado)
         : null;
@@ -1147,6 +1317,33 @@
       guardarEstado();
     }
 
+    function nuevoMesLimpiarPagados() {
+      menuAbiertoId = null;
+      editandoId = null;
+      const cantidadPagados = state.gastos.filter(g => g.pagado).length;
+      const cantidadSiguiente = state.gastos.filter(g => !g.pagado && g.esMesSiguiente).length;
+
+      if (cantidadPagados === 0 && cantidadSiguiente === 0) {
+        alert("No hay ítems pagados para limpiar ni cuentas en Mes siguiente para pasar.");
+        return;
+      }
+
+      const ok = confirm(
+        `¿Iniciar nuevo mes?\n• Se borrarán ${cantidadPagados} cuenta(s)/gasto(s) ya pagados.\n• ${cantidadSiguiente} ítem(s) de "Mes siguiente" pasarán a este mes.`
+      );
+      if (!ok) return;
+
+      state.gastos = state.gastos
+        .filter(g => !g.pagado)
+        .map(g => ({
+          ...g,
+          esMesSiguiente: false,
+          idMesSiguienteGenerado: null
+        }));
+
+      guardarEstado();
+    }
+
     function pasarAEsteMes(id) {
       menuAbiertoId = null;
       const item = state.gastos.find(g => g.id === id);
@@ -1172,7 +1369,11 @@
     function resetEjemplo() {
       editandoId = null;
       menuAbiertoId = null;
+      avisoCuotaMsg = "";
+      const temaActual = state.tema;
       state = structuredClone(ejemploData);
+      state.tema = temaActual;
+      aplicarTema();
       guardarEstado();
     }
 
@@ -1196,10 +1397,13 @@
           if (parsed && Array.isArray(parsed.gastos)) {
             editandoId = null;
             menuAbiertoId = null;
+            avisoCuotaMsg = "";
             state = {
+              tema: parsed.tema === "light" ? "light" : (state.tema || "dark"),
               disponible: Number(parsed.disponible) || 0,
               gastos: parsed.gastos.map(normalizarGasto)
             };
+            aplicarTema();
             guardarEstado();
           }
         } catch (err) {
@@ -1230,6 +1434,7 @@
     }
 
     function render() {
+      renderAvisoCuota();
       actualizarFechaDebajoSub();
       document.getElementById("disponibleInput").value = state.disponible;
 
@@ -1279,7 +1484,7 @@
 
       const stResto = document.getElementById("stResto");
       stResto.textContent = fmtPesos(diferenciaReal);
-      stResto.style.color = diferenciaReal >= 0 ? "#86efac" : "#fca5a5";
+      stResto.style.color = diferenciaReal >= 0 ? "var(--green-text)" : "var(--red-text)";
 
       document.getElementById("cntPagar").textContent = `${pagarPendientes.length} pend. / ${pagadosEsteMes.length} pag.`;
       document.getElementById("cntSiguiente").textContent = listaMesSiguienteCompleta.length;
@@ -1305,7 +1510,11 @@
       if (!g.esCuota || !g.cuotaTotal) return "";
       const actual = g.cuotaActual || 1;
       const total = g.cuotaTotal || 1;
-      return `<span class="cuota-pill">Cuota ${actual} de ${total}</span>`;
+      const ultima = esUltimaCuota(g);
+      return `
+        <span class="cuota-pill">Cuota ${actual} de ${total}</span>
+        ${ultima ? `<span class="ultima-cuota-pill">¡Última cuota!</span>` : ""}
+      `;
     }
 
     function textoRestantePagado(pagadoEn) {
