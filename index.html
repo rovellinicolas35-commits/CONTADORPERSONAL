@@ -28,6 +28,7 @@
       --accent: #38bdf8;
       --menu-bg: #0b1220;
       --menu-border: #475569;
+      --nav-bg: rgba(15, 23, 42, 0.94);
     }
 
     body.light-mode {
@@ -51,6 +52,7 @@
       --accent: #0284c7;
       --menu-bg: #ffffff;
       --menu-border: #94a3b8;
+      --nav-bg: rgba(255, 255, 255, 0.95);
     }
 
     * {
@@ -64,7 +66,7 @@
       background: var(--bg);
       color: var(--text);
       padding: 16px;
-      padding-bottom: 56px;
+      padding-bottom: 86px;
       line-height: 1.4;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
@@ -627,6 +629,184 @@
       align-items: center;
       gap: 10px;
     }
+
+    /* Pestaña Estadísticas y Gráfico Circular */
+    .stats-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modo-grafico-btns {
+      display: inline-flex;
+      gap: 6px;
+      background: var(--card-2);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .modo-grafico-btns button {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 7px;
+    }
+
+    .modo-grafico-btns button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .pie-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 8px 0 14px;
+    }
+
+    .pie-svg-box {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pie-center-label {
+      position: absolute;
+      text-align: center;
+      pointer-events: none;
+      max-width: 112px;
+    }
+
+    .pie-center-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pie-center-val {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .mayor-gasto-banner {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .leyenda-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .leyenda-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+    }
+
+    .leyenda-izq {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .color-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .leyenda-nombre {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .leyenda-der {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .leyenda-monto {
+      font-weight: 800;
+    }
+
+    .leyenda-pct {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-left: 5px;
+      font-weight: 700;
+    }
+
+    /* Barra inferior fija */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px;
+    }
+
+    .bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .nav-tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .nav-tab-btn.active {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -656,117 +836,152 @@
       <button type="button" class="danger-soft" onclick="resetEjemplo()">Cargar ejemplo</button>
     </div>
 
-    <!-- Plata disponible y resumen -->
-    <section class="card saldo-box">
-      <label for="disponibleInput">Plata disponible hoy ($)</label>
-      <div class="saldo-input-row">
-        <input type="number" id="disponibleInput" min="0" step="100" placeholder="Ej: 450000" />
-        <button type="button" class="primary" onclick="guardarDisponible()">Actualizar</button>
-      </div>
-
-      <div id="alertaPresupuesto" class="alerta-presupuesto">
-        <button type="button" class="alerta-close-btn" onclick="ocultarAlertaPresupuesto()" aria-label="Cerrar alerta" title="Cerrar alerta">✕</button>
-        <span id="alertaPresupuestoTexto"></span>
-      </div>
-
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-label">Disponible</div>
-          <div class="stat-val" id="stDisponible">$ 0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Falta pagar (este mes)</div>
-          <div class="stat-val" id="stPagar">$ 0</div>
-        </div>
-        <div class="stat stat-pagado">
-          <div class="stat-label">Ya pagado (este mes)</div>
-          <div class="stat-val" id="stPagado">$ 0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Sobra / Falta (este mes)</div>
-          <div class="stat-val" id="stResto">$ 0</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Botón compacto + formulario desplegable para cargar nuevo gasto -->
-    <button type="button" class="toggle-form-btn" onclick="toggleFormularioGasto()">
-      <span>Agregar cuenta o gasto</span>
-      <span class="plus-badge" id="toggleFormBadge">+ Abrir</span>
-    </button>
-
-    <section class="card" id="panelAgregarGasto" style="display:none;">
-      <div style="font-weight:700; margin-bottom:10px;">Nueva cuenta o gasto</div>
-      <form id="gastoForm" class="form-grid" onsubmit="agregarGasto(event)">
-        <div class="full">
-          <label for="nombre">Concepto</label>
-          <input type="text" id="nombre" required placeholder="Ej: Naranja X, Supermercado, Fibra, Luz..." />
+    <!-- VISTA INICIO -->
+    <div id="vistaInicio">
+      <!-- Plata disponible y resumen -->
+      <section class="card saldo-box">
+        <label for="disponibleInput">Plata disponible hoy ($)</label>
+        <div class="saldo-input-row">
+          <input type="number" id="disponibleInput" min="0" step="100" placeholder="Ej: 450000" />
+          <button type="button" class="primary" onclick="guardarDisponible()">Actualizar</button>
         </div>
 
-        <div class="full">
-          <label for="prioridad">Prioridad / Apartado del contador</label>
-          <select id="prioridad" onchange="sincronizarCamposFormulario()">
-            <option value="1">1 - Vital (luz, internet, comida, perros)</option>
-            <option value="2">2 - Vencimiento / intereses / cuotas</option>
-            <option value="3">3 - Casa / arreglos / necesario</option>
-            <option value="4">4 - Postergable para el mes siguiente</option>
-            <option value="5">5 - Otros gastos (sin vencimiento · tope / compras)</option>
-          </select>
+        <div id="alertaPresupuesto" class="alerta-presupuesto">
+          <button type="button" class="alerta-close-btn" onclick="ocultarAlertaPresupuesto()" aria-label="Cerrar alerta" title="Cerrar alerta">✕</button>
+          <span id="alertaPresupuestoTexto"></span>
         </div>
 
-        <div id="campoMonto">
-          <label for="monto">Monto ($)</label>
-          <input type="number" id="monto" required min="1" step="1" placeholder="Ej: 100000" />
-        </div>
-
-        <div id="campoVencimiento">
-          <label for="vencimiento">Vencimiento</label>
-          <input type="date" id="vencimiento" required />
-        </div>
-
-        <div class="full">
-          <label class="checkbox-row" for="esCuota">
-            <input type="checkbox" id="esCuota" onchange="sincronizarCamposFormulario()" />
-            <span>Es en cuotas (ej: cuota 1 de 12)</span>
-          </label>
-        </div>
-
-        <div class="full cuotas-box" id="camposCuotas" style="display:none;">
-          <div>
-            <label for="cuotaActual">Cuota actual</label>
-            <input type="number" id="cuotaActual" min="1" step="1" value="1" placeholder="Ej: 1" />
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Disponible</div>
+            <div class="stat-val" id="stDisponible">$ 0</div>
           </div>
-          <div>
-            <label for="cuotaTotal">Total de cuotas</label>
-            <input type="number" id="cuotaTotal" min="1" step="1" value="12" placeholder="Ej: 12" />
+          <div class="stat">
+            <div class="stat-label">Falta pagar (este mes)</div>
+            <div class="stat-val" id="stPagar">$ 0</div>
+          </div>
+          <div class="stat stat-pagado">
+            <div class="stat-label">Ya pagado (este mes)</div>
+            <div class="stat-val" id="stPagado">$ 0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Sobra / Falta (este mes)</div>
+            <div class="stat-val" id="stResto">$ 0</div>
           </div>
         </div>
+      </section>
 
-        <div class="full item-actions" style="justify-content: stretch;">
-          <button type="button" onclick="toggleFormularioGasto(false)" style="flex:1;">Cerrar</button>
-          <button type="submit" class="primary" style="flex:2;">Guardar en mi contador</button>
+      <!-- Botón compacto + formulario desplegable para cargar nuevo gasto -->
+      <button type="button" class="toggle-form-btn" onclick="toggleFormularioGasto()">
+        <span>Agregar cuenta o gasto</span>
+        <span class="plus-badge" id="toggleFormBadge">+ Abrir</span>
+      </button>
+
+      <section class="card" id="panelAgregarGasto" style="display:none;">
+        <div style="font-weight:700; margin-bottom:10px;">Nueva cuenta o gasto</div>
+        <form id="gastoForm" class="form-grid" onsubmit="agregarGasto(event)">
+          <div class="full">
+            <label for="nombre">Concepto</label>
+            <input type="text" id="nombre" required placeholder="Ej: Naranja X, Supermercado, Fibra, Luz..." />
+          </div>
+
+          <div class="full">
+            <label for="prioridad">Prioridad / Apartado del contador</label>
+            <select id="prioridad" onchange="sincronizarCamposFormulario()">
+              <option value="1">1 - Vital (luz, internet, comida, perros)</option>
+              <option value="2">2 - Vencimiento / intereses / cuotas</option>
+              <option value="3">3 - Casa / arreglos / necesario</option>
+              <option value="4">4 - Postergable para el mes siguiente</option>
+              <option value="5">5 - Otros gastos (sin vencimiento · tope / compras)</option>
+            </select>
+          </div>
+
+          <div id="campoMonto">
+            <label for="monto">Monto ($)</label>
+            <input type="number" id="monto" required min="1" step="1" placeholder="Ej: 100000" />
+          </div>
+
+          <div id="campoVencimiento">
+            <label for="vencimiento">Vencimiento</label>
+            <input type="date" id="vencimiento" required />
+          </div>
+
+          <div class="full">
+            <label class="checkbox-row" for="esCuota">
+              <input type="checkbox" id="esCuota" onchange="sincronizarCamposFormulario()" />
+              <span>Es en cuotas (ej: cuota 1 de 12)</span>
+            </label>
+          </div>
+
+          <div class="full cuotas-box" id="camposCuotas" style="display:none;">
+            <div>
+              <label for="cuotaActual">Cuota actual</label>
+              <input type="number" id="cuotaActual" min="1" step="1" value="1" placeholder="Ej: 1" />
+            </div>
+            <div>
+              <label for="cuotaTotal">Total de cuotas</label>
+              <input type="number" id="cuotaTotal" min="1" step="1" value="12" placeholder="Ej: 12" />
+            </div>
+          </div>
+
+          <div class="full item-actions" style="justify-content: stretch;">
+            <button type="button" onclick="toggleFormularioGasto(false)" style="flex:1;">Cerrar</button>
+            <button type="submit" class="primary" style="flex:2;">Guardar en mi contador</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Lista 1: Pagar este mes (pendientes arriba, pagados en rojo abajo por 15 días) -->
+      <div class="section-title">
+        <span>Pagar este mes (en orden)</span>
+        <span class="badge b-green" id="cntPagar">0</span>
+      </div>
+      <div class="section-actions-bar">
+        <div class="aviso-limpieza">Lo marcado como pagado queda visible 15 días y luego se limpia automáticamente.</div>
+        <button type="button" class="next-month" onclick="nuevoMesLimpiarPagados()">Nuevo mes / Limpiar pagados</button>
+      </div>
+      <div id="listaPagar"></div>
+
+      <!-- Lista 2: Mes siguiente -->
+      <div class="section-title">
+        <span>Mes siguiente</span>
+        <span class="badge b-amber" id="cntSiguiente">0</span>
+      </div>
+      <div id="listaSiguiente"></div>
+    </div>
+
+    <!-- VISTA ESTADÍSTICAS / GRÁFICO CIRCULAR -->
+    <div id="vistaEstadisticas" style="display:none;">
+      <section class="card">
+        <div class="stats-header-row">
+          <div>
+            <div style="font-weight:800; font-size:1.02rem;">¿En qué se va la plata este mes?</div>
+            <div class="sub">Calculado solo sobre lo de este mes</div>
+          </div>
+          <div class="modo-grafico-btns">
+            <button type="button" id="btnModoApartado" class="active" onclick="cambiarModoGrafico('apartado')">Por Apartado</button>
+            <button type="button" id="btnModoConcepto" onclick="cambiarModoGrafico('concepto')">Por Concepto</button>
+          </div>
         </div>
-      </form>
-    </section>
 
-    <!-- Lista 1: Pagar este mes (pendientes arriba, pagados en rojo abajo por 15 días) -->
-    <div class="section-title">
-      <span>Pagar este mes (en orden)</span>
-      <span class="badge b-green" id="cntPagar">0</span>
+        <div id="contenidoEstadisticas"></div>
+      </section>
     </div>
-    <div class="section-actions-bar">
-      <div class="aviso-limpieza">Lo marcado como pagado queda visible 15 días y luego se limpia automáticamente.</div>
-      <button type="button" class="next-month" onclick="nuevoMesLimpiarPagados()">Nuevo mes / Limpiar pagados</button>
-    </div>
-    <div id="listaPagar"></div>
-
-    <!-- Lista 2: Mes siguiente -->
-    <div class="section-title">
-      <span>Mes siguiente</span>
-      <span class="badge b-amber" id="cntSiguiente">0</span>
-    </div>
-    <div id="listaSiguiente"></div>
   </div>
+
+  <!-- Barra inferior fija -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <div class="bottom-nav-inner">
+      <button type="button" id="tabInicio" class="nav-tab-btn active" onclick="cambiarPestana('inicio')">
+        <span>🏠</span>
+        <span>Inicio</span>
+      </button>
+      <button type="button" id="tabEstadisticas" class="nav-tab-btn" onclick="cambiarPestana('estadisticas')">
+        <span>◔</span>
+        <span>Estadísticas</span>
+      </button>
+    </div>
+  </nav>
 
   <script>
     const STORAGE_KEY = "contador_personal_v1";
@@ -774,6 +989,7 @@
     const DIAS_RETENCION_PAGADO = 15;
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
     const MAX_HISTORIAL_DESHACER = 20;
+    const PALETA_CIRCULO = ["#38bdf8", "#22c55e", "#f59e0b", "#a855f7", "#ef4444", "#ec4899", "#14b8a6", "#eab308"];
 
     const ejemploData = {
       tema: "dark",
@@ -794,6 +1010,8 @@
     let formularioAbierto = false;
     let avisoCuotaMsg = "";
     let alertaOcultaClave = null;
+    let pestanaActiva = "inicio";
+    let modoGrafico = "apartado";
     let historialDeshacer = [];
     let state = cargarEstado();
     aplicarTema();
@@ -805,6 +1023,25 @@
         render();
       }
     });
+
+    function cambiarPestana(nuevaPestana) {
+      pestanaActiva = nuevaPestana === "estadisticas" ? "estadisticas" : "inicio";
+      document.getElementById("vistaInicio").style.display = pestanaActiva === "inicio" ? "block" : "none";
+      document.getElementById("vistaEstadisticas").style.display = pestanaActiva === "estadisticas" ? "block" : "none";
+      document.getElementById("tabInicio").classList.toggle("active", pestanaActiva === "inicio");
+      document.getElementById("tabEstadisticas").classList.toggle("active", pestanaActiva === "estadisticas");
+      if (pestanaActiva === "estadisticas") {
+        renderEstadisticas();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function cambiarModoGrafico(nuevoModo) {
+      modoGrafico = nuevoModo === "concepto" ? "concepto" : "apartado";
+      document.getElementById("btnModoApartado").classList.toggle("active", modoGrafico === "apartado");
+      document.getElementById("btnModoConcepto").classList.toggle("active", modoGrafico === "concepto");
+      renderEstadisticas();
+    }
 
     function ocultarAlertaPresupuesto() {
       const alertaEl = document.getElementById("alertaPresupuesto");
@@ -1536,12 +1773,7 @@
       return a.vencimiento.localeCompare(b.vencimiento);
     }
 
-    function render() {
-      actualizarBotonDeshacer();
-      renderAvisoCuota();
-      actualizarFechaDebajoSub();
-      document.getElementById("disponibleInput").value = state.disponible;
-
+    function obtenerDatosMesActual() {
       const pagadosEsteMes = state.gastos
         .filter(g => g.pagado)
         .sort(ordenarPorPrioridadYFecha);
@@ -1583,7 +1815,129 @@
       const listaMesSiguienteCompleta = [...agendadosMesSiguiente, ...postergadosPorPresupuesto]
         .sort(ordenarPorPrioridadYFecha);
 
-      // Cálculo estrictamente de ESTE MES (no incluye "Mes siguiente")
+      return {
+        pagadosEsteMes,
+        pagarPendientes,
+        listaEsteMesCompleta,
+        listaMesSiguienteCompleta
+      };
+    }
+
+    function polarToCartesian(cx, cy, r, angleInDegrees) {
+      const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180.0;
+      return {
+        x: cx + r * Math.cos(angleInRadians),
+        y: cy + r * Math.sin(angleInRadians)
+      };
+    }
+
+    function describePieSlice(cx, cy, r, startAngle, endAngle) {
+      const start = polarToCartesian(cx, cy, r, endAngle);
+      const end = polarToCartesian(cx, cy, r, startAngle);
+      const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
+      return [
+        "M", cx, cy,
+        "L", start.x.toFixed(2), start.y.toFixed(2),
+        "A", r, r, 0, largeArcFlag, 0, end.x.toFixed(2), end.y.toFixed(2),
+        "Z"
+      ].join(" ");
+    }
+
+    function renderEstadisticas() {
+      const cont = document.getElementById("contenidoEstadisticas");
+      if (!cont) return;
+
+      const { listaEsteMesCompleta } = obtenerDatosMesActual();
+      const totalEsteMes = listaEsteMesCompleta.reduce((acc, g) => acc + Number(g.monto || 0), 0);
+
+      if (!listaEsteMesCompleta.length || totalEsteMes <= 0) {
+        cont.innerHTML = `<div class="empty">Cargá cuentas o gastos en este mes para ver el círculo de colores.</div>`;
+        return;
+      }
+
+      const agrupado = new Map();
+      for (const g of listaEsteMesCompleta) {
+        const clave = modoGrafico === "apartado" ? etiquetaPrioridad(g.prioridad) : g.nombre;
+        agrupado.set(clave, (agrupado.get(clave) || 0) + Number(g.monto || 0));
+      }
+
+      const segmentos = Array.from(agrupado.entries())
+        .map(([nombre, monto], idx) => ({
+          nombre,
+          monto,
+          porcentaje: (monto / totalEsteMes) * 100,
+          color: PALETA_CIRCULO[idx % PALETA_CIRCULO.length]
+        }))
+        .sort((a, b) => b.monto - a.monto)
+        .map((item, idx) => ({
+          ...item,
+          color: PALETA_CIRCULO[idx % PALETA_CIRCULO.length]
+        }));
+
+      let anguloAcumulado = 0;
+      const svgPaths = segmentos.map(seg => {
+        const sweep = (seg.monto / totalEsteMes) * 360;
+        if (sweep >= 359.99) {
+          return `<circle cx="105" cy="105" r="92" fill="${seg.color}" stroke="var(--card)" stroke-width="2" />`;
+        }
+        const inicio = anguloAcumulado;
+        const fin = anguloAcumulado + sweep;
+        anguloAcumulado = fin;
+        const d = describePieSlice(105, 105, 92, inicio, fin);
+        return `<path d="${d}" fill="${seg.color}" stroke="var(--card)" stroke-width="2" />`;
+      }).join("");
+
+      const mayor = segmentos[0];
+      const leyendaHtml = segmentos.map(seg => `
+        <div class="leyenda-item">
+          <div class="leyenda-izq">
+            <span class="color-dot" style="background:${seg.color};"></span>
+            <span class="leyenda-nombre">${escapeHtml(seg.nombre)}</span>
+          </div>
+          <div class="leyenda-der">
+            <span class="leyenda-monto">${fmtPesos(seg.monto)}</span>
+            <span class="leyenda-pct">(${seg.porcentaje.toFixed(1)}%)</span>
+          </div>
+        </div>
+      `).join("");
+
+      cont.innerHTML = `
+        <div class="pie-wrapper">
+          <div class="pie-svg-box">
+            <svg width="210" height="210" viewBox="0 0 210 210" aria-label="Gráfico circular de gastos de este mes">
+              ${svgPaths}
+              <circle cx="105" cy="105" r="48" fill="var(--card)" />
+            </svg>
+            <div class="pie-center-label">
+              <div class="pie-center-sub">Total mes</div>
+              <div class="pie-center-val">${fmtPesos(totalEsteMes)}</div>
+            </div>
+          </div>
+
+          <div class="mayor-gasto-banner">
+            <strong>Mayor gasto del mes:</strong> ${escapeHtml(mayor.nombre)} · ${fmtPesos(mayor.monto)} (${mayor.porcentaje.toFixed(1)}%)
+          </div>
+        </div>
+
+        <div class="leyenda-lista">
+          ${leyendaHtml}
+        </div>
+      `;
+    }
+
+    function render() {
+      actualizarBotonDeshacer();
+      renderAvisoCuota();
+      actualizarFechaDebajoSub();
+      document.getElementById("disponibleInput").value = state.disponible;
+
+      const {
+        pagadosEsteMes,
+        pagarPendientes,
+        listaEsteMesCompleta,
+        listaMesSiguienteCompleta
+      } = obtenerDatosMesActual();
+
       const totalFaltaPagarEsteMes = pagarPendientes.reduce((acc, x) => acc + Number(x.monto), 0);
       const totalYaPagadoEsteMes = pagadosEsteMes.reduce((acc, x) => acc + Number(x.monto), 0);
       const totalComprometidoEsteMes = totalYaPagadoEsteMes + totalFaltaPagarEsteMes;
@@ -1624,6 +1978,10 @@
 
       pintarListaEsteMes("listaPagar", listaEsteMesCompleta);
       pintarListaMesSiguiente("listaSiguiente", listaMesSiguienteCompleta);
+
+      if (pestanaActiva === "estadisticas") {
+        renderEstadisticas();
+      }
     }
 
     function renderVencimientoBadge(g, prefijoTexto) {
