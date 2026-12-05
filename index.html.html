@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contador Personal</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --red-card: rgba(127, 29, 29, 0.42);
+      --red-border: rgba(239, 68, 68, 0.65);
+      --accent: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 56px;
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2px;
+    }
+
+    .fecha-debajo-sub {
+      margin-top: 7px;
+      font-size: 0.98rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.06s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+
+    button.success {
+      background: var(--green);
+      color: #052e16;
+      border-color: var(--green);
+    }
+
+    button.next-month {
+      background: var(--amber-bg);
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    button.danger-soft {
+      background: var(--red-bg);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .toggle-form-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .toggle-form-btn span.plus-badge {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .saldo-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .saldo-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .stat.stat-pagado {
+      background: var(--red-card);
+      border-color: var(--red-border);
+    }
+
+    .stat.stat-pagado .stat-label {
+      color: #fecaca;
+    }
+
+    .stat.stat-pagado .stat-val {
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .stat-val {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 22px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .b-green {
+      background: var(--green-bg);
+      color: #86efac;
+    }
+
+    .b-amber {
+      background: var(--amber-bg);
+      color: #fcd34d;
+    }
+
+    .b-red {
+      background: var(--red-bg);
+      color: #fca5a5;
+    }
+
+    .item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item.paid {
+      background: var(--red-card);
+      border: 1px solid var(--red-border);
+    }
+
+    .item.paid .item-name,
+    .item.paid .item-amount {
+      color: #fecaca;
+    }
+
+    .item.paid .item-meta {
+      color: #fca5a5;
+    }
+
+    .paid-pill {
+      display: inline-block;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .item-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .item-top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .item-amount {
+      font-weight: 700;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+
+    .dots-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .dots-btn:hover,
+    .dots-btn.open {
+      background: var(--card-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .dots-menu {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      z-index: 20;
+      min-width: 132px;
+      background: #0b1220;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .dots-menu button {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      background: transparent;
+      border: none;
+    }
+
+    .dots-menu button.menu-edit {
+      color: #7dd3fc;
+    }
+
+    .dots-menu button.menu-edit:hover {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .dots-menu button.menu-delete {
+      color: #fca5a5;
+    }
+
+    .dots-menu button.menu-delete:hover {
+      background: var(--red-bg);
+    }
+
+    .item-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vencimiento-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+    }
+
+    .venc-verde {
+      background: var(--green-bg);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .venc-amarillo {
+      background: var(--amber-bg);
+      color: #fde047;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .venc-rojo {
+      background: var(--red-bg);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .edit-box {
+      background: var(--card-2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 4px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+      padding: 14px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+
+    .aviso-limpieza {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Contador Personal</h1>
+      <div class="sub">Modo local en celular · Todo en pesos ($)</div>
+      <div class="fecha-debajo-sub" id="fechaDebajoSub">--</div>
+    </header>
+
+    <div class="toolbar">
+      <button onclick="exportarJSON()">Exportar copia</button>
+      <button onclick="document.getElementById('importFile').click()">Importar copia</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)" />
+      <button class="danger-soft" onclick="resetEjemplo()">Cargar ejemplo</button>
+    </div>
+
+    <!-- Plata disponible y resumen -->
+    <section class="card saldo-box">
+      <label for="disponibleInput">Plata disponible hoy ($)</label>
+      <div class="saldo-input-row">
+        <input type="number" id="disponibleInput" min="0" step="100" placeholder="Ej: 450000" />
+        <button class="primary" onclick="guardarDisponible()">Actualizar</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Disponible</div>
+          <div class="stat-val" id="stDisponible">$ 0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Falta pagar</div>
+          <div class="stat-val" id="stPagar">$ 0</div>
+        </div>
+        <div class="stat stat-pagado">
+          <div class="stat-label">Ya pagado</div>
+          <div class="stat-val" id="stPagado">$ 0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Sobra / Falta</div>
+          <div class="stat-val" id="stResto">$ 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Botón compacto + formulario desplegable para cargar nuevo gasto -->
+    <button type="button" class="toggle-form-btn" onclick="toggleFormularioGasto()">
+      <span>Agregar cuenta o gasto</span>
+      <span class="plus-badge" id="toggleFormBadge">+ Abrir</span>
+    </button>
+
+    <section class="card" id="panelAgregarGasto" style="display:none;">
+      <div style="font-weight:700; margin-bottom:10px;">Nueva cuenta o gasto</div>
+      <form id="gastoForm" class="form-grid" onsubmit="agregarGasto(event)">
+        <div class="full">
+          <label for="nombre">Concepto</label>
+          <input type="text" id="nombre" required placeholder="Ej: Naranja X, MercadoPago, Fibra, Luz..." />
+        </div>
+
+        <div>
+          <label for="monto">Monto ($)</label>
+          <input type="number" id="monto" required min="1" step="1" placeholder="Ej: 28000" />
+        </div>
+
+        <div>
+          <label for="vencimiento">Vencimiento</label>
+          <input type="date" id="vencimiento" required />
+        </div>
+
+        <div class="full">
+          <label for="prioridad">Prioridad del contador</label>
+          <select id="prioridad">
+            <option value="1">1 - Vital (luz, internet, comida, perros)</option>
+            <option value="2">2 - Vencimiento / intereses / cuotas</option>
+            <option value="3">3 - Casa / arreglos / necesario</option>
+            <option value="4">4 - Postergable para el mes siguiente</option>
+          </select>
+        </div>
+
+        <div class="full item-actions" style="justify-content: stretch;">
+          <button type="button" onclick="toggleFormularioGasto(false)" style="flex:1;">Cerrar</button>
+          <button type="submit" class="primary" style="flex:2;">Guardar en mi contador</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Lista 1: Pagar este mes (pendientes arriba, pagados en rojo abajo por 15 días) -->
+    <div class="section-title">
+      <span>Pagar este mes (en orden)</span>
+      <span class="badge b-green" id="cntPagar">0</span>
+    </div>
+    <div class="aviso-limpieza">Lo marcado como pagado queda visible 15 días y luego se limpia automáticamente.</div>
+    <div id="listaPagar"></div>
+
+    <!-- Lista 2: Mes siguiente -->
+    <div class="section-title">
+      <span>Mes siguiente</span>
+      <span class="badge b-amber" id="cntSiguiente">0</span>
+    </div>
+    <div id="listaSiguiente"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "contador_personal_v1";
+    const DIAS_RETENCION_PAGADO = 15;
+    const MS_POR_DIA = 1000 * 60 * 60 * 24;
+
+    const ejemploData = {
+      disponible: 250000,
+      gastos: [
+        { id: 1, nombre: "Naranja X", monto: 65000, vencimiento: "2026-12-10", prioridad: 2, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 2, nombre: "MercadoPago", monto: 48000, vencimiento: "2026-12-12", prioridad: 2, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 3, nombre: "Alimento perros + comida básica", monto: 85000, vencimiento: "2026-12-08", prioridad: 1, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 4, nombre: "Internet / Fibra", monto: 38000, vencimiento: "2026-12-14", prioridad: 1, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 5, nombre: "Materiales obra / arreglos", monto: 75000, vencimiento: "2026-12-22", prioridad: 3, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 6, nombre: "Gustos / compras no urgentes", monto: 45000, vencimiento: "2026-12-28", prioridad: 4, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null }
+      ]
+    };
+
+    let editandoId = null;
+    let menuAbiertoId = null;
+    let formularioAbierto = false;
+    let state = cargarEstado();
+    aplicarAutomatizacionTemporal();
+
+    document.addEventListener("click", (e) => {
+      if (menuAbiertoId !== null && !e.target.closest(".item-top-right")) {
+        menuAbiertoId = null;
+        render();
+      }
+    });
+
+    function toggleFormularioGasto(forzarEstado) {
+      if (typeof forzarEstado === "boolean") {
+        formularioAbierto = forzarEstado;
+      } else {
+        formularioAbierto = !formularioAbierto;
+      }
+      const panel = document.getElementById("panelAgregarGasto");
+      const badge = document.getElementById("toggleFormBadge");
+      panel.style.display = formularioAbierto ? "block" : "none";
+      badge.textContent = formularioAbierto ? "− Cerrar" : "+ Abrir";
+      if (formularioAbierto) {
+        setTimeout(() => document.getElementById("nombre")?.focus(), 40);
+      }
+    }
+
+    function getInicioDiaLocal(dateObj = new Date()) {
+      return new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+    }
+
+    function fechaHoyISO() {
+      const d = getInicioDiaLocal(new Date());
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function parseFechaLocal(fechaStr) {
+      const partes = String(fechaStr || "").split("-");
+      if (partes.length !== 3) return null;
+      const anio = Number(partes[0]);
+      const mes = Number(partes[1]);
+      const dia = Number(partes[2]);
+      if (!anio || !mes || !dia) return null;
+      return new Date(anio, mes - 1, dia);
+    }
+
+    function diasTranscurridosDesde(fechaStr) {
+      const origen = parseFechaLocal(fechaStr);
+      if (!origen) return 0;
+      const hoy = getInicioDiaLocal(new Date());
+      return Math.floor((hoy - origen) / MS_POR_DIA);
+    }
+
+    function aplicarAutomatizacionTemporal() {
+      const hoy = getInicioDiaLocal(new Date());
+      let huboCambios = false;
+
+      const antes = state.gastos.length;
+      state.gastos = state.gastos.filter(g => {
+        if (!g.pagado) return true;
+        if (!g.pagadoEn) {
+          g.pagadoEn = fechaHoyISO();
+          huboCambios = true;
+          return true;
+        }
+        const diasPagado = diasTranscurridosDesde(g.pagadoEn);
+        if (diasPagado >= DIAS_RETENCION_PAGADO) {
+          huboCambios = true;
+          return false;
+        }
+        return true;
+      });
+
+      if (state.gastos.length !== antes) {
+        huboCambios = true;
+      }
+
+      for (const g of state.gastos) {
+        if (!g.pagado && g.esMesSiguiente) {
+          const vence = parseFechaLocal(g.vencimiento);
+          if (vence && vence <= hoy) {
+            g.esMesSiguiente = false;
+            huboCambios = true;
+          }
+        }
+      }
+
+      if (huboCambios) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+    }
+
+    function cargarEstado() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.gastos)) {
+            parsed.gastos = parsed.gastos.map(g => ({
+              esMesSiguiente: false,
+              idMesSiguienteGenerado: null,
+              pagadoEn: g.pagado ? (g.pagadoEn || fechaHoyISO()) : null,
+              ...g
+            }));
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return structuredClone(ejemploData);
+    }
+
+    function guardarEstado() {
+      aplicarAutomatizacionTemporal();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function fmtPesos(n) {
+      return "$ " + Math.round(Number(n) || 0).toLocaleString("es-AR");
+    }
+
+    function formatearFechaVisible(fechaStr) {
+      const d = parseFechaLocal(fechaStr);
+      if (!d) return fechaStr;
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return `${dd}/${mm}/${yyyy}`;
+    }
+
+    function actualizarFechaDebajoSub() {
+      const hoy = getInicioDiaLocal(new Date());
+      const meses = [
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+      ];
+      const diasSemana = [
+        "Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"
+      ];
+
+      const diaSemana = diasSemana[hoy.getDay()];
+      const diaNum = hoy.getDate();
+      const mesNombre = meses[hoy.getMonth()];
+      const anioNum = hoy.getFullYear();
+      const dd = String(diaNum).padStart(2, "0");
+      const mm = String(hoy.getMonth() + 1).padStart(2, "0");
+
+      document.getElementById("fechaDebajoSub").textContent =
+        `Hoy: ${diaSemana} ${diaNum} de ${mesNombre} de ${anioNum} (${dd}/${mm}/${anioNum})`;
+    }
+
+    function evaluarVencimiento(fechaStr) {
+      const hoy = getInicioDiaLocal(new Date());
+      const vence = parseFechaLocal(fechaStr);
+      if (!vence) {
+        return { clase: "venc-verde", detalle: "" };
+      }
+
+      const diffDias = Math.round((vence - hoy) / MS_POR_DIA);
+
+      if (diffDias < 0) {
+        const atraso = Math.abs(diffDias);
+        return {
+          clase: "venc-rojo",
+          detalle: atraso === 1 ? "Vencido hace 1 día" : `Vencido hace ${atraso} días`
+        };
+      }
+
+      if (diffDias <= 5) {
+        let texto = "Vence pronto";
+        if (diffDias === 0) texto = "Vence hoy";
+        else if (diffDias === 1) texto = "Vence mañana";
+        else texto = `Vence en ${diffDias} días`;
+        return {
+          clase: "venc-amarillo",
+          detalle: texto
+        };
+      }
+
+      return {
+        clase: "venc-verde",
+        detalle: `Faltan ${diffDias} días`
+      };
+    }
+
+    function sumarUnMesMismoDia(fechaStr) {
+      const partes = String(fechaStr || "").split("-");
+      if (partes.length !== 3) return fechaStr;
+
+      const anio = Number(partes[0]);
+      const mes = Number(partes[1]);
+      const dia = Number(partes[2]);
+
+      if (!anio || !mes || !dia) return fechaStr;
+
+      const nuevoAnio = mes === 12 ? anio + 1 : anio;
+      const nuevoMes = mes === 12 ? 1 : mes + 1;
+
+      const ultimoDiaMesSiguiente = new Date(nuevoAnio, nuevoMes, 0).getDate();
+      const diaAjustado = Math.min(dia, ultimoDiaMesSiguiente);
+
+      const mm = String(nuevoMes).padStart(2, "0");
+      const dd = String(diaAjustado).padStart(2, "0");
+      return `${nuevoAnio}-${mm}-${dd}`;
+    }
+
+    function guardarDisponible() {
+      const val = Number(document.getElementById("disponibleInput").value);
+      state.disponible = isNaN(val) || val < 0 ? 0 : val;
+      guardarEstado();
+    }
+
+    function agregarGasto(e) {
+      e.preventDefault();
+      const nombre = document.getElementById("nombre").value.trim();
+      const monto = Number(document.getElementById("monto").value);
+      const vencimiento = document.getElementById("vencimiento").value;
+      const prioridad = Number(document.getElementById("prioridad").value);
+
+      if (!nombre || monto <= 0 || !vencimiento) return;
+
+      state.gastos.push({
+        id: Date.now(),
+        nombre,
+        monto,
+        vencimiento,
+        prioridad,
+        pagado: false,
+        pagadoEn: null,
+        esMesSiguiente: false,
+        idMesSiguienteGenerado: null
+      });
+
+      e.target.reset();
+      toggleFormularioGasto(false);
+      guardarEstado();
+    }
+
+    function toggleMenuDots(event, id) {
+      event.stopPropagation();
+      menuAbiertoId = (menuAbiertoId === id) ? null : id;
+      render();
+    }
+
+    function abrirEdicionDesdeMenu(id) {
+      menuAbiertoId = null;
+      editandoId = (editandoId === id) ? null : id;
+      render();
+    }
+
+    function cancelarEdicion() {
+      editandoId = null;
+      render();
+    }
+
+    function guardarEdicion(id) {
+      const item = state.gastos.find(g => g.id === id);
+      if (!item) return;
+
+      const nombreInput = document.getElementById(`edit-nombre-${id}`);
+      const montoInput = document.getElementById(`edit-monto-${id}`);
+      const venceInput = document.getElementById(`edit-vence-${id}`);
+      const prioInput = document.getElementById(`edit-prio-${id}`);
+
+      const nuevoNombre = nombreInput ? nombreInput.value.trim() : item.nombre;
+      const nuevoMonto = montoInput ? Number(montoInput.value) : item.monto;
+      const nuevoVence = venceInput ? venceInput.value : item.vencimiento;
+      const nuevaPrio = prioInput ? Number(prioInput.value) : item.prioridad;
+
+      if (!nuevoNombre || isNaN(nuevoMonto) || nuevoMonto <= 0 || !nuevoVence) {
+        alert("Completá un concepto, un monto mayor a 0 y una fecha válida.");
+        return;
+      }
+
+      item.nombre = nuevoNombre;
+      item.monto = nuevoMonto;
+      item.vencimiento = nuevoVence;
+      item.prioridad = nuevaPrio;
+
+      editandoId = null;
+      guardarEstado();
+    }
+
+    function togglePagado(id) {
+      menuAbiertoId = null;
+      const item = state.gastos.find(g => g.id === id);
+      if (!item) return;
+
+      const vaAPagar = !item.pagado;
+      item.pagado = vaAPagar;
+
+      if (vaAPagar) {
+        item.esMesSiguiente = false;
+        item.pagadoEn = fechaHoyISO();
+      } else {
+        if (item.idMesSiguienteGenerado != null) {
+          state.gastos = state.gastos.filter(g => g.id !== item.idMesSiguienteGenerado);
+          item.idMesSiguienteGenerado = null;
+        }
+        item.pagadoEn = null;
+      }
+
+      if (editandoId === id && vaAPagar) {
+        editandoId = null;
+      }
+
+      guardarEstado();
+    }
+
+    function pagadoYMesSiguiente(id) {
+      menuAbiertoId = null;
+      const item = state.gastos.find(g => g.id === id);
+      if (!item || item.pagado) return;
+
+      item.pagado = true;
+      item.pagadoEn = fechaHoyISO();
+      item.esMesSiguiente = false;
+
+      const nuevaFecha = sumarUnMesMismoDia(item.vencimiento);
+      const copiaExistente = item.idMesSiguienteGenerado != null
+        ? state.gastos.find(g => g.id === item.idMesSiguienteGenerado)
+        : null;
+
+      if (copiaExistente) {
+        copiaExistente.nombre = item.nombre;
+        copiaExistente.monto = item.monto;
+        copiaExistente.vencimiento = nuevaFecha;
+        copiaExistente.prioridad = item.prioridad;
+        copiaExistente.pagado = false;
+        copiaExistente.pagadoEn = null;
+        copiaExistente.esMesSiguiente = true;
+      } else {
+        const nuevoId = Date.now() + Math.floor(Math.random() * 1000);
+        state.gastos.push({
+          id: nuevoId,
+          nombre: item.nombre,
+          monto: item.monto,
+          vencimiento: nuevaFecha,
+          prioridad: item.prioridad,
+          pagado: false,
+          pagadoEn: null,
+          esMesSiguiente: true,
+          idMesSiguienteGenerado: null
+        });
+        item.idMesSiguienteGenerado = nuevoId;
+      }
+
+      if (editandoId === id) {
+        editandoId = null;
+      }
+
+      guardarEstado();
+    }
+
+    function pasarAEsteMes(id) {
+      menuAbiertoId = null;
+      const item = state.gastos.find(g => g.id === id);
+      if (!item) return;
+      item.esMesSiguiente = false;
+      guardarEstado();
+    }
+
+    function borrarGasto(id) {
+      menuAbiertoId = null;
+      const item = state.gastos.find(g => g.id === id);
+      if (item && item.idMesSiguienteGenerado != null) {
+        state.gastos = state.gastos.filter(g => g.id !== id && g.id !== item.idMesSiguienteGenerado);
+      } else {
+        state.gastos = state.gastos.filter(g => g.id !== id);
+      }
+      if (editandoId === id) {
+        editandoId = null;
+      }
+      guardarEstado();
+    }
+
+    function resetEjemplo() {
+      editandoId = null;
+      menuAbiertoId = null;
+      state = structuredClone(ejemploData);
+      guardarEstado();
+    }
+
+    function exportarJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "contador-personal-respaldo.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.gastos)) {
+            editandoId = null;
+            menuAbiertoId = null;
+            state = {
+              disponible: Number(parsed.disponible) || 0,
+              gastos: parsed.gastos.map(g => ({
+                esMesSiguiente: false,
+                idMesSiguienteGenerado: null,
+                pagadoEn: g.pagado ? (g.pagadoEn || fechaHoyISO()) : null,
+                ...g
+              }))
+            };
+            guardarEstado();
+          }
+        } catch (err) {
+          alert("El archivo no es válido.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function etiquetaPrioridad(p) {
+      const map = {
+        1: "P1 · Vital",
+        2: "P2 · Vencimiento",
+        3: "P3 · Necesario/Casa",
+        4: "P4 · Postergable"
+      };
+      return map[p] || "P3";
+    }
+
+    function ordenarPorPrioridadYFecha(a, b) {
+      if (a.prioridad !== b.prioridad) return a.prioridad - b.prioridad;
+      return a.vencimiento.localeCompare(b.vencimiento);
+    }
+
+    function render() {
+      actualizarFechaDebajoSub();
+      document.getElementById("disponibleInput").value = state.disponible;
+
+      const pagadosEsteMes = state.gastos
+        .filter(g => g.pagado)
+        .sort(ordenarPorPrioridadYFecha);
+
+      const agendadosMesSiguiente = state.gastos
+        .filter(g => !g.pagado && g.esMesSiguiente)
+        .sort(ordenarPorPrioridadYFecha);
+
+      const pendientesActivos = state.gastos
+        .filter(g => !g.pagado && !g.esMesSiguiente)
+        .sort(ordenarPorPrioridadYFecha);
+
+      let saldoRestante = Number(state.disponible) || 0;
+      const pagarPendientes = [];
+      const postergadosPorPresupuesto = [];
+
+      for (const g of pendientesActivos) {
+        if (saldoRestante >= g.monto && g.prioridad <= 3) {
+          pagarPendientes.push(g);
+          saldoRestante -= g.monto;
+        } else if (g.prioridad === 4 && saldoRestante >= g.monto && pendientesActivos.every(x => x.prioridad === 4)) {
+          pagarPendientes.push(g);
+          saldoRestante -= g.monto;
+        } else {
+          postergadosPorPresupuesto.push(g);
+        }
+      }
+
+      const listaEsteMesCompleta = [...pagarPendientes, ...pagadosEsteMes];
+
+      const listaMesSiguienteCompleta = [...agendadosMesSiguiente, ...postergadosPorPresupuesto]
+        .sort(ordenarPorPrioridadYFecha);
+
+      const totalFaltaPagar = pagarPendientes.reduce((acc, x) => acc + Number(x.monto), 0);
+      const totalYaPagado = pagadosEsteMes.reduce((acc, x) => acc + Number(x.monto), 0);
+      const disponibleNum = Number(state.disponible) || 0;
+      const diferenciaReal = disponibleNum - (totalYaPagado + totalFaltaPagar);
+
+      document.getElementById("stDisponible").textContent = fmtPesos(disponibleNum);
+      document.getElementById("stPagar").textContent = fmtPesos(totalFaltaPagar);
+      document.getElementById("stPagado").textContent = fmtPesos(totalYaPagado);
+
+      const stResto = document.getElementById("stResto");
+      stResto.textContent = fmtPesos(diferenciaReal);
+      stResto.style.color = diferenciaReal >= 0 ? "#86efac" : "#fca5a5";
+
+      document.getElementById("cntPagar").textContent = `${pagarPendientes.length} pend. / ${pagadosEsteMes.length} pag.`;
+      document.getElementById("cntSiguiente").textContent = listaMesSiguienteCompleta.length;
+
+      pintarListaEsteMes("listaPagar", listaEsteMesCompleta);
+      pintarListaMesSiguiente("listaSiguiente", listaMesSiguienteCompleta);
+    }
+
+    function renderVencimientoBadge(fechaStr, prefijoTexto) {
+      const info = evaluarVencimiento(fechaStr);
+      return `
+        <span class="vencimiento-box ${info.clase}">
+          <span>${prefijoTexto}: ${escapeHtml(formatearFechaVisible(fechaStr))}</span>
+          <span style="font-size:0.74rem; font-weight:700; opacity:0.95;">(${escapeHtml(info.detalle)})</span>
+        </span>
+      `;
+    }
+
+    function textoRestantePagado(pagadoEn) {
+      const transcurridos = diasTranscurridosDesde(pagadoEn);
+      const restantes = Math.max(0, DIAS_RETENCION_PAGADO - transcurridos);
+      if (restantes === 1) return "Se limpia en 1 día";
+      return `Se limpia en ${restantes} días`;
+    }
+
+    function renderMenuTresPuntos(id) {
+      const estaAbierto = menuAbiertoId === id;
+      return `
+        <div class="item-top-right">
+          <button
+            type="button"
+            class="dots-btn ${estaAbierto ? "open" : ""}"
+            aria-label="Más opciones"
+            onclick="toggleMenuDots(event, ${id})"
+          >⋮</button>
+          ${estaAbierto ? `
+            <div class="dots-menu" onclick="event.stopPropagation()">
+              <button type="button" class="menu-edit" onclick="abrirEdicionDesdeMenu(${id})">
+                ${editandoId === id ? "Cerrar edición" : "Editar"}
+              </button>
+              <button type="button" class="menu-delete" onclick="borrarGasto(${id})">Borrar</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderFormularioEdicion(g) {
+      if (editandoId !== g.id) return "";
+      return `
+        <div class="edit-box">
+          <div class="full">
+            <label for="edit-nombre-${g.id}">Concepto</label>
+            <input type="text" id="edit-nombre-${g.id}" value="${escapeHtml(g.nombre)}" />
+          </div>
+          <div>
+            <label for="edit-monto-${g.id}">Monto ($)</label>
+            <input type="number" id="edit-monto-${g.id}" min="1" step="1" value="${Number(g.monto)}" />
+          </div>
+          <div>
+            <label for="edit-vence-${g.id}">Vencimiento</label>
+            <input type="date" id="edit-vence-${g.id}" value="${escapeHtml(g.vencimiento)}" />
+          </div>
+          <div class="full">
+            <label for="edit-prio-${g.id}">Prioridad</label>
+            <select id="edit-prio-${g.id}">
+              <option value="1" ${g.prioridad === 1 ? "selected" : ""}>1 - Vital (luz, internet, comida, perros)</option>
+              <option value="2" ${g.prioridad === 2 ? "selected" : ""}>2 - Vencimiento / intereses / cuotas</option>
+              <option value="3" ${g.prioridad === 3 ? "selected" : ""}>3 - Casa / arreglos / necesario</option>
+              <option value="4" ${g.prioridad === 4 ? "selected" : ""}>4 - Postergable para el mes siguiente</option>
+            </select>
+          </div>
+          <div class="full item-actions">
+            <button type="button" onclick="cancelarEdicion()">Cancelar</button>
+            <button type="button" class="primary" onclick="guardarEdicion(${g.id})">Guardar cambios</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function pintarListaEsteMes(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!items.length) {
+        el.innerHTML = `<div class="empty">No hay cuentas en este mes todavía.</div>`;
+        return;
+      }
+
+      el.innerHTML = items.map(g => `
+        <div class="item ${g.pagado ? "paid" : ""}">
+          <div class="item-top">
+            <div class="item-name">
+              ${escapeHtml(g.nombre)}
+              ${g.pagado ? `<span class="paid-pill">PAGADO</span>` : ""}
+            </div>
+            <div class="item-top-right">
+              <span class="item-amount">${fmtPesos(g.monto)}</span>
+              ${renderMenuTresPuntos(g.id)}
+            </div>
+          </div>
+          <div class="item-meta">
+            <span>${etiquetaPrioridad(g.prioridad)}</span>
+            ${renderVencimientoBadge(g.vencimiento, "Vence")}
+            ${g.pagado ? `<span>· ${escapeHtml(textoRestantePagado(g.pagadoEn))}</span>` : ""}
+          </div>
+          ${renderFormularioEdicion(g)}
+          <div class="item-actions">
+            ${!g.pagado ? `
+              <button type="button" class="success" onclick="togglePagado(${g.id})">Marcar pagado</button>
+              <button type="button" class="next-month" onclick="pagadoYMesSiguiente(${g.id})">Pagado y mes siguiente</button>
+            ` : `
+              <button type="button" onclick="togglePagado(${g.id})">Desmarcar</button>
+            `}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function pintarListaMesSiguiente(containerId, items) {
+      const el = document.getElementById(containerId);
+      if (!items.length) {
+        el.innerHTML = `<div class="empty">No hay cuentas pendientes para el mes siguiente.</div>`;
+        return;
+      }
+
+      el.innerHTML = items.map(g => `
+        <div class="item">
+          <div class="item-top">
+            <div class="item-name">${escapeHtml(g.nombre)}</div>
+            <div class="item-top-right">
+              <span class="item-amount">${fmtPesos(g.monto)}</span>
+              ${renderMenuTresPuntos(g.id)}
+            </div>
+          </div>
+          <div class="item-meta">
+            <span>${etiquetaPrioridad(g.prioridad)}</span>
+            ${renderVencimientoBadge(g.vencimiento, "Próximo vencimiento")}
+          </div>
+          ${renderFormularioEdicion(g)}
+          <div class="item-actions">
+            ${g.esMesSiguiente ? `
+              <button type="button" class="primary" onclick="pasarAEsteMes(${g.id})">Mover a este mes</button>
+            ` : `
+              <button type="button" class="success" onclick="togglePagado(${g.id})">Marcar pagado</button>
+              <button type="button" class="next-month" onclick="pagadoYMesSiguiente(${g.id})">Pagado y mes siguiente</button>
+            `}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    render();
+  </script>
+</body>
+</html>
