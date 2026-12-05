@@ -169,6 +169,64 @@
       font-size: 0.95rem;
     }
 
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .checkbox-row span {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cuotas-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .cuota-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .otro-gasto-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -248,11 +306,6 @@
     .b-amber {
       background: var(--amber-bg);
       color: #fcd34d;
-    }
-
-    .b-red {
-      background: var(--red-bg);
-      color: #fca5a5;
     }
 
     .item {
@@ -506,27 +559,46 @@
       <form id="gastoForm" class="form-grid" onsubmit="agregarGasto(event)">
         <div class="full">
           <label for="nombre">Concepto</label>
-          <input type="text" id="nombre" required placeholder="Ej: Naranja X, MercadoPago, Fibra, Luz..." />
+          <input type="text" id="nombre" required placeholder="Ej: Naranja X, Supermercado, Fibra, Luz..." />
         </div>
 
-        <div>
+        <div class="full">
+          <label for="prioridad">Prioridad / Apartado del contador</label>
+          <select id="prioridad" onchange="sincronizarCamposFormulario()">
+            <option value="1">1 - Vital (luz, internet, comida, perros)</option>
+            <option value="2">2 - Vencimiento / intereses / cuotas</option>
+            <option value="3">3 - Casa / arreglos / necesario</option>
+            <option value="4">4 - Postergable para el mes siguiente</option>
+            <option value="5">5 - Otros gastos (sin vencimiento · tope / compras)</option>
+          </select>
+        </div>
+
+        <div id="campoMonto">
           <label for="monto">Monto ($)</label>
-          <input type="number" id="monto" required min="1" step="1" placeholder="Ej: 28000" />
+          <input type="number" id="monto" required min="1" step="1" placeholder="Ej: 100000" />
         </div>
 
-        <div>
+        <div id="campoVencimiento">
           <label for="vencimiento">Vencimiento</label>
           <input type="date" id="vencimiento" required />
         </div>
 
         <div class="full">
-          <label for="prioridad">Prioridad del contador</label>
-          <select id="prioridad">
-            <option value="1">1 - Vital (luz, internet, comida, perros)</option>
-            <option value="2">2 - Vencimiento / intereses / cuotas</option>
-            <option value="3">3 - Casa / arreglos / necesario</option>
-            <option value="4">4 - Postergable para el mes siguiente</option>
-          </select>
+          <label class="checkbox-row" for="esCuota">
+            <input type="checkbox" id="esCuota" onchange="sincronizarCamposFormulario()" />
+            <span>Es en cuotas (ej: cuota 1 de 12)</span>
+          </label>
+        </div>
+
+        <div class="full cuotas-box" id="camposCuotas" style="display:none;">
+          <div>
+            <label for="cuotaActual">Cuota actual</label>
+            <input type="number" id="cuotaActual" min="1" step="1" value="1" placeholder="Ej: 1" />
+          </div>
+          <div>
+            <label for="cuotaTotal">Total de cuotas</label>
+            <input type="number" id="cuotaTotal" min="1" step="1" value="12" placeholder="Ej: 12" />
+          </div>
         </div>
 
         <div class="full item-actions" style="justify-content: stretch;">
@@ -554,18 +626,20 @@
 
   <script>
     const STORAGE_KEY = "contador_personal_v1";
+    const PRIORIDAD_OTROS_GASTOS = 5;
     const DIAS_RETENCION_PAGADO = 15;
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
 
     const ejemploData = {
       disponible: 250000,
       gastos: [
-        { id: 1, nombre: "Naranja X", monto: 65000, vencimiento: "2026-12-10", prioridad: 2, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 2, nombre: "MercadoPago", monto: 48000, vencimiento: "2026-12-12", prioridad: 2, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 3, nombre: "Alimento perros + comida básica", monto: 85000, vencimiento: "2026-12-08", prioridad: 1, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 4, nombre: "Internet / Fibra", monto: 38000, vencimiento: "2026-12-14", prioridad: 1, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 5, nombre: "Materiales obra / arreglos", monto: 75000, vencimiento: "2026-12-22", prioridad: 3, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 6, nombre: "Gustos / compras no urgentes", monto: 45000, vencimiento: "2026-12-28", prioridad: 4, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null }
+        { id: 1, nombre: "Naranja X", monto: 65000, vencimiento: "2026-12-10", prioridad: 2, esCuota: true, cuotaActual: 1, cuotaTotal: 6, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 2, nombre: "MercadoPago", monto: 48000, vencimiento: "2026-12-12", prioridad: 2, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 3, nombre: "Alimento perros + comida básica", monto: 85000, vencimiento: "2026-12-08", prioridad: 1, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 4, nombre: "Internet / Fibra", monto: 38000, vencimiento: "2026-12-14", prioridad: 1, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 5, nombre: "Supermercado (tope)", monto: 100000, vencimiento: "", prioridad: 5, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 6, nombre: "Materiales obra / arreglos", monto: 75000, vencimiento: "2026-12-22", prioridad: 3, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+        { id: 7, nombre: "Gustos / compras no urgentes", monto: 45000, vencimiento: "2026-12-28", prioridad: 4, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null }
       ]
     };
 
@@ -582,6 +656,69 @@
       }
     });
 
+    function esOtroGasto(prioridad) {
+      return Number(prioridad) === PRIORIDAD_OTROS_GASTOS;
+    }
+
+    function sincronizarCamposFormulario() {
+      const prioEl = document.getElementById("prioridad");
+      const venceWrap = document.getElementById("campoVencimiento");
+      const montoWrap = document.getElementById("campoMonto");
+      const venceInput = document.getElementById("vencimiento");
+      const esCuotaEl = document.getElementById("esCuota");
+      const cuotasBox = document.getElementById("camposCuotas");
+      const cuotaActualInput = document.getElementById("cuotaActual");
+      const cuotaTotalInput = document.getElementById("cuotaTotal");
+
+      const sinVencimiento = esOtroGasto(prioEl?.value);
+      if (venceWrap) {
+        venceWrap.style.display = sinVencimiento ? "none" : "block";
+      }
+      if (montoWrap) {
+        montoWrap.classList.toggle("full", sinVencimiento);
+      }
+      if (venceInput) {
+        venceInput.required = !sinVencimiento;
+        if (sinVencimiento) venceInput.value = "";
+      }
+
+      const conCuotas = Boolean(esCuotaEl?.checked);
+      if (cuotasBox) {
+        cuotasBox.style.display = conCuotas ? "grid" : "none";
+      }
+      if (cuotaActualInput) {
+        cuotaActualInput.required = conCuotas;
+      }
+      if (cuotaTotalInput) {
+        cuotaTotalInput.required = conCuotas;
+      }
+    }
+
+    function sincronizarCamposEdicion(id) {
+      const prioEl = document.getElementById(`edit-prio-${id}`);
+      const venceWrap = document.getElementById(`edit-vence-wrap-${id}`);
+      const montoWrap = document.getElementById(`edit-monto-wrap-${id}`);
+      const venceInput = document.getElementById(`edit-vence-${id}`);
+      const esCuotaEl = document.getElementById(`edit-cuota-${id}`);
+      const cuotasBox = document.getElementById(`edit-cuotas-box-${id}`);
+
+      const sinVencimiento = esOtroGasto(prioEl?.value);
+      if (venceWrap) {
+        venceWrap.style.display = sinVencimiento ? "none" : "block";
+      }
+      if (montoWrap) {
+        montoWrap.classList.toggle("full", sinVencimiento);
+      }
+      if (venceInput && sinVencimiento) {
+        venceInput.value = "";
+      }
+
+      const conCuotas = Boolean(esCuotaEl?.checked);
+      if (cuotasBox) {
+        cuotasBox.style.display = conCuotas ? "grid" : "none";
+      }
+    }
+
     function toggleFormularioGasto(forzarEstado) {
       if (typeof forzarEstado === "boolean") {
         formularioAbierto = forzarEstado;
@@ -593,6 +730,7 @@
       panel.style.display = formularioAbierto ? "block" : "none";
       badge.textContent = formularioAbierto ? "− Cerrar" : "+ Abrir";
       if (formularioAbierto) {
+        sincronizarCamposFormulario();
         setTimeout(() => document.getElementById("nombre")?.focus(), 40);
       }
     }
@@ -626,6 +764,28 @@
       return Math.floor((hoy - origen) / MS_POR_DIA);
     }
 
+    function normalizarGasto(g) {
+      const prioridad = Number(g.prioridad) || 3;
+      const sinVenc = esOtroGasto(prioridad);
+      const esCuota = Boolean(g.esCuota);
+      const totalNum = esCuota ? Math.max(1, Number(g.cuotaTotal) || 1) : null;
+      const actualNum = esCuota
+        ? Math.min(totalNum, Math.max(1, Number(g.cuotaActual) || 1))
+        : null;
+
+      return {
+        esMesSiguiente: false,
+        idMesSiguienteGenerado: null,
+        pagadoEn: g.pagado ? (g.pagadoEn || fechaHoyISO()) : null,
+        ...g,
+        prioridad,
+        vencimiento: sinVenc ? "" : (g.vencimiento || ""),
+        esCuota,
+        cuotaActual: actualNum,
+        cuotaTotal: totalNum
+      };
+    }
+
     function aplicarAutomatizacionTemporal() {
       const hoy = getInicioDiaLocal(new Date());
       let huboCambios = false;
@@ -651,7 +811,7 @@
       }
 
       for (const g of state.gastos) {
-        if (!g.pagado && g.esMesSiguiente) {
+        if (!g.pagado && g.esMesSiguiente && g.vencimiento) {
           const vence = parseFechaLocal(g.vencimiento);
           if (vence && vence <= hoy) {
             g.esMesSiguiente = false;
@@ -671,12 +831,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.gastos)) {
-            parsed.gastos = parsed.gastos.map(g => ({
-              esMesSiguiente: false,
-              idMesSiguienteGenerado: null,
-              pagadoEn: g.pagado ? (g.pagadoEn || fechaHoyISO()) : null,
-              ...g
-            }));
+            parsed.gastos = parsed.gastos.map(normalizarGasto);
             return parsed;
           }
         }
@@ -759,7 +914,8 @@
     }
 
     function sumarUnMesMismoDia(fechaStr) {
-      const partes = String(fechaStr || "").split("-");
+      if (!fechaStr) return "";
+      const partes = String(fechaStr).split("-");
       if (partes.length !== 3) return fechaStr;
 
       const anio = Number(partes[0]);
@@ -779,6 +935,20 @@
       return `${nuevoAnio}-${mm}-${dd}`;
     }
 
+    function calcularSiguienteCuota(gasto) {
+      if (!gasto.esCuota) {
+        return { esCuota: false, cuotaActual: null, cuotaTotal: null };
+      }
+      const total = Math.max(1, Number(gasto.cuotaTotal) || 1);
+      const actual = Math.max(1, Number(gasto.cuotaActual) || 1);
+      const siguiente = actual < total ? actual + 1 : total;
+      return {
+        esCuota: true,
+        cuotaActual: siguiente,
+        cuotaTotal: total
+      };
+    }
+
     function guardarDisponible() {
       const val = Number(document.getElementById("disponibleInput").value);
       state.disponible = isNaN(val) || val < 0 ? 0 : val;
@@ -789,10 +959,24 @@
       e.preventDefault();
       const nombre = document.getElementById("nombre").value.trim();
       const monto = Number(document.getElementById("monto").value);
-      const vencimiento = document.getElementById("vencimiento").value;
       const prioridad = Number(document.getElementById("prioridad").value);
+      const sinVenc = esOtroGasto(prioridad);
+      const vencimiento = sinVenc ? "" : document.getElementById("vencimiento").value;
 
-      if (!nombre || monto <= 0 || !vencimiento) return;
+      const esCuota = Boolean(document.getElementById("esCuota").checked);
+      let cuotaActual = null;
+      let cuotaTotal = null;
+
+      if (!nombre || isNaN(monto) || monto <= 0) return;
+      if (!sinVenc && !vencimiento) return;
+
+      if (esCuota) {
+        cuotaTotal = Math.max(1, Math.floor(Number(document.getElementById("cuotaTotal").value) || 1));
+        cuotaActual = Math.min(
+          cuotaTotal,
+          Math.max(1, Math.floor(Number(document.getElementById("cuotaActual").value) || 1))
+        );
+      }
 
       state.gastos.push({
         id: Date.now(),
@@ -800,6 +984,9 @@
         monto,
         vencimiento,
         prioridad,
+        esCuota,
+        cuotaActual,
+        cuotaTotal,
         pagado: false,
         pagadoEn: null,
         esMesSiguiente: false,
@@ -807,6 +994,9 @@
       });
 
       e.target.reset();
+      document.getElementById("cuotaActual").value = "1";
+      document.getElementById("cuotaTotal").value = "12";
+      sincronizarCamposFormulario();
       toggleFormularioGasto(false);
       guardarEstado();
     }
@@ -821,6 +1011,9 @@
       menuAbiertoId = null;
       editandoId = (editandoId === id) ? null : id;
       render();
+      if (editandoId === id) {
+        setTimeout(() => sincronizarCamposEdicion(id), 0);
+      }
     }
 
     function cancelarEdicion() {
@@ -836,21 +1029,40 @@
       const montoInput = document.getElementById(`edit-monto-${id}`);
       const venceInput = document.getElementById(`edit-vence-${id}`);
       const prioInput = document.getElementById(`edit-prio-${id}`);
+      const esCuotaInput = document.getElementById(`edit-cuota-${id}`);
+      const cuotaActualInput = document.getElementById(`edit-cuota-actual-${id}`);
+      const cuotaTotalInput = document.getElementById(`edit-cuota-total-${id}`);
 
       const nuevoNombre = nombreInput ? nombreInput.value.trim() : item.nombre;
       const nuevoMonto = montoInput ? Number(montoInput.value) : item.monto;
-      const nuevoVence = venceInput ? venceInput.value : item.vencimiento;
       const nuevaPrio = prioInput ? Number(prioInput.value) : item.prioridad;
+      const sinVenc = esOtroGasto(nuevaPrio);
+      const nuevoVence = sinVenc ? "" : (venceInput ? venceInput.value : item.vencimiento);
 
-      if (!nuevoNombre || isNaN(nuevoMonto) || nuevoMonto <= 0 || !nuevoVence) {
-        alert("Completá un concepto, un monto mayor a 0 y una fecha válida.");
+      if (!nuevoNombre || isNaN(nuevoMonto) || nuevoMonto <= 0 || (!sinVenc && !nuevoVence)) {
+        alert("Completá un concepto, un monto mayor a 0 y una fecha válida (si corresponde).");
         return;
+      }
+
+      const esCuota = Boolean(esCuotaInput?.checked);
+      let cuotaActual = null;
+      let cuotaTotal = null;
+
+      if (esCuota) {
+        cuotaTotal = Math.max(1, Math.floor(Number(cuotaTotalInput?.value) || 1));
+        cuotaActual = Math.min(
+          cuotaTotal,
+          Math.max(1, Math.floor(Number(cuotaActualInput?.value) || 1))
+        );
       }
 
       item.nombre = nuevoNombre;
       item.monto = nuevoMonto;
-      item.vencimiento = nuevoVence;
       item.prioridad = nuevaPrio;
+      item.vencimiento = nuevoVence;
+      item.esCuota = esCuota;
+      item.cuotaActual = cuotaActual;
+      item.cuotaTotal = cuotaTotal;
 
       editandoId = null;
       guardarEstado();
@@ -891,7 +1103,9 @@
       item.pagadoEn = fechaHoyISO();
       item.esMesSiguiente = false;
 
-      const nuevaFecha = sumarUnMesMismoDia(item.vencimiento);
+      const nuevaFecha = item.vencimiento ? sumarUnMesMismoDia(item.vencimiento) : "";
+      const infoCuotaSig = calcularSiguienteCuota(item);
+
       const copiaExistente = item.idMesSiguienteGenerado != null
         ? state.gastos.find(g => g.id === item.idMesSiguienteGenerado)
         : null;
@@ -901,6 +1115,9 @@
         copiaExistente.monto = item.monto;
         copiaExistente.vencimiento = nuevaFecha;
         copiaExistente.prioridad = item.prioridad;
+        copiaExistente.esCuota = infoCuotaSig.esCuota;
+        copiaExistente.cuotaActual = infoCuotaSig.cuotaActual;
+        copiaExistente.cuotaTotal = infoCuotaSig.cuotaTotal;
         copiaExistente.pagado = false;
         copiaExistente.pagadoEn = null;
         copiaExistente.esMesSiguiente = true;
@@ -912,6 +1129,9 @@
           monto: item.monto,
           vencimiento: nuevaFecha,
           prioridad: item.prioridad,
+          esCuota: infoCuotaSig.esCuota,
+          cuotaActual: infoCuotaSig.cuotaActual,
+          cuotaTotal: infoCuotaSig.cuotaTotal,
           pagado: false,
           pagadoEn: null,
           esMesSiguiente: true,
@@ -978,12 +1198,7 @@
             menuAbiertoId = null;
             state = {
               disponible: Number(parsed.disponible) || 0,
-              gastos: parsed.gastos.map(g => ({
-                esMesSiguiente: false,
-                idMesSiguienteGenerado: null,
-                pagadoEn: g.pagado ? (g.pagadoEn || fechaHoyISO()) : null,
-                ...g
-              }))
+              gastos: parsed.gastos.map(normalizarGasto)
             };
             guardarEstado();
           }
@@ -1000,13 +1215,17 @@
         1: "P1 · Vital",
         2: "P2 · Vencimiento",
         3: "P3 · Necesario/Casa",
-        4: "P4 · Postergable"
+        4: "P4 · Postergable",
+        5: "P5 · Otros gastos"
       };
       return map[p] || "P3";
     }
 
     function ordenarPorPrioridadYFecha(a, b) {
       if (a.prioridad !== b.prioridad) return a.prioridad - b.prioridad;
+      if (!a.vencimiento && !b.vencimiento) return String(a.nombre).localeCompare(String(b.nombre));
+      if (!a.vencimiento) return 1;
+      if (!b.vencimiento) return -1;
       return a.vencimiento.localeCompare(b.vencimiento);
     }
 
@@ -1031,10 +1250,12 @@
       const postergadosPorPresupuesto = [];
 
       for (const g of pendientesActivos) {
-        if (saldoRestante >= g.monto && g.prioridad <= 3) {
-          pagarPendientes.push(g);
-          saldoRestante -= g.monto;
-        } else if (g.prioridad === 4 && saldoRestante >= g.monto && pendientesActivos.every(x => x.prioridad === 4)) {
+        const esElegibleEsteMes =
+          g.prioridad <= 3 ||
+          esOtroGasto(g.prioridad) ||
+          (g.prioridad === 4 && pendientesActivos.every(x => x.prioridad === 4));
+
+        if (saldoRestante >= g.monto && esElegibleEsteMes) {
           pagarPendientes.push(g);
           saldoRestante -= g.monto;
         } else {
@@ -1067,14 +1288,24 @@
       pintarListaMesSiguiente("listaSiguiente", listaMesSiguienteCompleta);
     }
 
-    function renderVencimientoBadge(fechaStr, prefijoTexto) {
-      const info = evaluarVencimiento(fechaStr);
+    function renderVencimientoBadge(g, prefijoTexto) {
+      if (esOtroGasto(g.prioridad) || !g.vencimiento) {
+        return `<span class="otro-gasto-pill">Sin vencimiento · Otros gastos</span>`;
+      }
+      const info = evaluarVencimiento(g.vencimiento);
       return `
         <span class="vencimiento-box ${info.clase}">
-          <span>${prefijoTexto}: ${escapeHtml(formatearFechaVisible(fechaStr))}</span>
+          <span>${prefijoTexto}: ${escapeHtml(formatearFechaVisible(g.vencimiento))}</span>
           <span style="font-size:0.74rem; font-weight:700; opacity:0.95;">(${escapeHtml(info.detalle)})</span>
         </span>
       `;
+    }
+
+    function renderCuotaBadge(g) {
+      if (!g.esCuota || !g.cuotaTotal) return "";
+      const actual = g.cuotaActual || 1;
+      const total = g.cuotaTotal || 1;
+      return `<span class="cuota-pill">Cuota ${actual} de ${total}</span>`;
     }
 
     function textoRestantePagado(pagadoEn) {
@@ -1108,28 +1339,51 @@
 
     function renderFormularioEdicion(g) {
       if (editandoId !== g.id) return "";
+      const sinVenc = esOtroGasto(g.prioridad);
       return `
         <div class="edit-box">
           <div class="full">
             <label for="edit-nombre-${g.id}">Concepto</label>
             <input type="text" id="edit-nombre-${g.id}" value="${escapeHtml(g.nombre)}" />
           </div>
-          <div>
-            <label for="edit-monto-${g.id}">Monto ($)</label>
-            <input type="number" id="edit-monto-${g.id}" min="1" step="1" value="${Number(g.monto)}" />
-          </div>
-          <div>
-            <label for="edit-vence-${g.id}">Vencimiento</label>
-            <input type="date" id="edit-vence-${g.id}" value="${escapeHtml(g.vencimiento)}" />
-          </div>
           <div class="full">
-            <label for="edit-prio-${g.id}">Prioridad</label>
-            <select id="edit-prio-${g.id}">
+            <label for="edit-prio-${g.id}">Prioridad / Apartado</label>
+            <select id="edit-prio-${g.id}" onchange="sincronizarCamposEdicion(${g.id})">
               <option value="1" ${g.prioridad === 1 ? "selected" : ""}>1 - Vital (luz, internet, comida, perros)</option>
               <option value="2" ${g.prioridad === 2 ? "selected" : ""}>2 - Vencimiento / intereses / cuotas</option>
               <option value="3" ${g.prioridad === 3 ? "selected" : ""}>3 - Casa / arreglos / necesario</option>
               <option value="4" ${g.prioridad === 4 ? "selected" : ""}>4 - Postergable para el mes siguiente</option>
+              <option value="5" ${g.prioridad === 5 ? "selected" : ""}>5 - Otros gastos (sin vencimiento · tope / compras)</option>
             </select>
+          </div>
+          <div id="edit-monto-wrap-${g.id}" class="${sinVenc ? "full" : ""}">
+            <label for="edit-monto-${g.id}">Monto ($)</label>
+            <input type="number" id="edit-monto-${g.id}" min="1" step="1" value="${Number(g.monto)}" />
+          </div>
+          <div id="edit-vence-wrap-${g.id}" style="display:${sinVenc ? "none" : "block"};">
+            <label for="edit-vence-${g.id}">Vencimiento</label>
+            <input type="date" id="edit-vence-${g.id}" value="${escapeHtml(g.vencimiento || "")}" />
+          </div>
+          <div class="full">
+            <label class="checkbox-row" for="edit-cuota-${g.id}">
+              <input
+                type="checkbox"
+                id="edit-cuota-${g.id}"
+                ${g.esCuota ? "checked" : ""}
+                onchange="sincronizarCamposEdicion(${g.id})"
+              />
+              <span>Es en cuotas</span>
+            </label>
+          </div>
+          <div id="edit-cuotas-box-${g.id}" class="full cuotas-box" style="display:${g.esCuota ? "grid" : "none"};">
+            <div>
+              <label for="edit-cuota-actual-${g.id}">Cuota actual</label>
+              <input type="number" id="edit-cuota-actual-${g.id}" min="1" step="1" value="${g.cuotaActual || 1}" />
+            </div>
+            <div>
+              <label for="edit-cuota-total-${g.id}">Total de cuotas</label>
+              <input type="number" id="edit-cuota-total-${g.id}" min="1" step="1" value="${g.cuotaTotal || 12}" />
+            </div>
           </div>
           <div class="full item-actions">
             <button type="button" onclick="cancelarEdicion()">Cancelar</button>
@@ -1160,7 +1414,8 @@
           </div>
           <div class="item-meta">
             <span>${etiquetaPrioridad(g.prioridad)}</span>
-            ${renderVencimientoBadge(g.vencimiento, "Vence")}
+            ${renderCuotaBadge(g)}
+            ${renderVencimientoBadge(g, "Vence")}
             ${g.pagado ? `<span>· ${escapeHtml(textoRestantePagado(g.pagadoEn))}</span>` : ""}
           </div>
           ${renderFormularioEdicion(g)}
@@ -1194,7 +1449,8 @@
           </div>
           <div class="item-meta">
             <span>${etiquetaPrioridad(g.prioridad)}</span>
-            ${renderVencimientoBadge(g.vencimiento, "Próximo vencimiento")}
+            ${renderCuotaBadge(g)}
+            ${renderVencimientoBadge(g, "Próximo vencimiento")}
           </div>
           ${renderFormularioEdicion(g)}
           <div class="item-actions">
