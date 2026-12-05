@@ -1559,9 +1559,14 @@
       const postergadosPorPresupuesto = [];
 
       for (const g of pendientesActivos) {
+        if (esOtroGasto(g.prioridad)) {
+          pagarPendientes.push(g);
+          saldoRestante -= g.monto;
+          continue;
+        }
+
         const esElegibleEsteMes =
           g.prioridad <= 3 ||
-          esOtroGasto(g.prioridad) ||
           (g.prioridad === 4 && pendientesActivos.every(x => x.prioridad === 4));
 
         if (saldoRestante >= g.monto && esElegibleEsteMes) {
@@ -1572,7 +1577,8 @@
         }
       }
 
-      const listaEsteMesCompleta = [...pagarPendientes, ...pagadosEsteMes];
+      const listaEsteMesCompleta = [...pagarPendientes, ...pagadosEsteMes]
+        .sort(ordenarPorPrioridadYFecha);
 
       const listaMesSiguienteCompleta = [...agendadosMesSiguiente, ...postergadosPorPresupuesto]
         .sort(ordenarPorPrioridadYFecha);
