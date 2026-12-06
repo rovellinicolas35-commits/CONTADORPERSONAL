@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Contador" />
   <title>Contador Personal</title>
+  <link rel="manifest" id="pwaManifestLink" href="manifest.json" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111827'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='62'>🧮</text></svg>" />
   <style>
@@ -1252,6 +1257,7 @@
     let mesSeleccionadoIdx = null;
     let historialDeshacer = [];
     let state = cargarEstado();
+    configurarSoporteInstalablePWA();
     aplicarTema();
     aplicarAutomatizacionTemporal();
 
@@ -1261,6 +1267,62 @@
     let calcOperadorPendiente = null;
     let calcReiniciarSiguiente = false;
     let calcTextoExpr = "";
+
+    function configurarSoporteInstalablePWA() {
+      const esClaro = state?.tema === "light";
+      const bgColor = esClaro ? "#f1f5f9" : "#0f172a";
+      const manifestObj = {
+        name: "Contador Personal",
+        short_name: "Contador",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: bgColor,
+        theme_color: bgColor,
+        icons: [
+          {
+            src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111827'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='62'>🧮</text></svg>",
+            sizes: "192x192 512x512",
+            type: "image/svg+xml",
+            purpose: "any maskable"
+          }
+        ]
+      };
+
+      const linkEl = document.getElementById("pwaManifestLink");
+      if (linkEl && window.Blob && window.URL) {
+        fetch("manifest.json", { cache: "no-store" })
+          .then((res) => {
+            if (!res.ok) throw new Error("Sin manifest.json externo");
+            return res.json();
+          })
+          .catch(() => {
+            const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+            linkEl.href = URL.createObjectURL(blob);
+          });
+      }
+
+      if ("serviceWorker" in navigator && window.Blob && window.URL && location.protocol === "https:") {
+        const swCode = `
+          const CACHE_NAME = "contador-personal-pwa-v1";
+          self.addEventListener("install", (event) => {
+            self.skipWaiting();
+          });
+          self.addEventListener("activate", (event) => {
+            event.waitUntil(self.clients.claim());
+          });
+          self.addEventListener("fetch", (event) => {
+            if (event.request.method !== "GET") return;
+            event.respondWith(
+              fetch(event.request).catch(() => caches.match(event.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    }
 
     document.addEventListener("click", (e) => {
       if (menuAbiertoId !== null && !e.target.closest(".item-top-right")) {
@@ -1376,8 +1438,10 @@
       document.body.classList.toggle("light-mode", esClaro);
       const icono = document.getElementById("iconoTema");
       const texto = document.getElementById("textoTema");
+      const metaTheme = document.getElementById("metaThemeColor");
       if (icono) icono.textContent = esClaro ? "🌙" : "☀️";
       if (texto) texto.textContent = esClaro ? "Modo oscuro" : "Modo claro";
+      if (metaTheme) metaTheme.setAttribute("content", esClaro ? "#f1f5f9" : "#0f172a");
     }
 
     function toggleTema() {
