@@ -127,9 +127,66 @@
 
     .toolbar {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
       margin-bottom: 16px;
+    }
+
+    .toolbar-menu-wrap {
+      position: relative;
+    }
+
+    .toolbar-dots-btn {
+      padding: 8px 12px;
+      font-size: 1.05rem;
+      line-height: 1;
+      font-weight: 800;
+      border-radius: 10px;
+    }
+
+    .toolbar-dots-btn.open {
+      background: var(--card-2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .toolbar-dots-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 25;
+      min-width: 175px;
+      background: var(--menu-bg);
+      border: 1px solid var(--menu-border);
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .toolbar-dots-menu button {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      background: transparent;
+      border: none;
+    }
+
+    .toolbar-dots-menu button:hover {
+      background: var(--card-2);
+    }
+
+    .toolbar-dots-menu button.menu-danger {
+      color: var(--red-text);
+    }
+
+    .toolbar-dots-menu button.menu-danger:hover {
+      background: var(--red-bg);
     }
 
     button {
@@ -1020,10 +1077,24 @@
 
     <div class="toolbar">
       <button type="button" id="btnDeshacer" onclick="deshacerUltimoCambio()" disabled title="Deshacer último cambio">↶ Deshacer</button>
-      <button type="button" onclick="exportarJSON()">Exportar copia</button>
-      <button type="button" onclick="document.getElementById('importFile').click()">Importar copia</button>
+
+      <div class="toolbar-menu-wrap" id="menuCopiasWrap">
+        <button
+          type="button"
+          id="btnMenuCopias"
+          class="toolbar-dots-btn"
+          aria-label="Más opciones de respaldo"
+          aria-expanded="false"
+          onclick="toggleMenuCopias(event)"
+        >⋮</button>
+        <div class="toolbar-dots-menu" id="menuCopiasDropdown" style="display:none;" onclick="event.stopPropagation()">
+          <button type="button" onclick="ejecutarDesdeMenuCopias(() => exportarJSON())">Exportar copia</button>
+          <button type="button" onclick="ejecutarDesdeMenuCopias(() => document.getElementById('importFile').click())">Importar copia</button>
+          <button type="button" class="menu-danger" onclick="ejecutarDesdeMenuCopias(() => resetEjemplo())">Cargar ejemplo</button>
+        </div>
+      </div>
+
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)" />
-      <button type="button" class="danger-soft" onclick="resetEjemplo()">Cargar ejemplo</button>
     </div>
 
     <!-- VISTA INICIO -->
@@ -1249,6 +1320,7 @@
 
     let editandoId = null;
     let menuAbiertoId = null;
+    let menuCopiasAbierto = false;
     let formularioAbierto = false;
     let avisoCuotaMsg = "";
     let alertaOcultaClave = null;
@@ -1324,7 +1396,38 @@
       }
     }
 
+    function actualizarEstadoMenuCopias() {
+      const btn = document.getElementById("btnMenuCopias");
+      const drop = document.getElementById("menuCopiasDropdown");
+      if (btn) {
+        btn.classList.toggle("open", menuCopiasAbierto);
+        btn.setAttribute("aria-expanded", String(menuCopiasAbierto));
+      }
+      if (drop) {
+        drop.style.display = menuCopiasAbierto ? "flex" : "none";
+      }
+    }
+
+    function toggleMenuCopias(event) {
+      event.stopPropagation();
+      menuAbiertoId = null;
+      menuCopiasAbierto = !menuCopiasAbierto;
+      actualizarEstadoMenuCopias();
+    }
+
+    function ejecutarDesdeMenuCopias(accion) {
+      menuCopiasAbierto = false;
+      actualizarEstadoMenuCopias();
+      if (typeof accion === "function") {
+        accion();
+      }
+    }
+
     document.addEventListener("click", (e) => {
+      if (menuCopiasAbierto && !e.target.closest("#menuCopiasWrap")) {
+        menuCopiasAbierto = false;
+        actualizarEstadoMenuCopias();
+      }
       if (menuAbiertoId !== null && !e.target.closest(".item-top-right")) {
         menuAbiertoId = null;
         render();
@@ -1414,6 +1517,7 @@
       const ultimo = historialDeshacer.pop();
       editandoId = null;
       menuAbiertoId = null;
+      menuCopiasAbierto = false;
       avisoCuotaMsg = "";
       alertaOcultaClave = null;
       state = ultimo.snapshot;
@@ -1870,6 +1974,8 @@
 
     function toggleMenuDots(event, id) {
       event.stopPropagation();
+      menuCopiasAbierto = false;
+      actualizarEstadoMenuCopias();
       menuAbiertoId = (menuAbiertoId === id) ? null : id;
       render();
     }
@@ -2093,6 +2199,7 @@
       registrarUndo("cargar ejemplo");
       editandoId = null;
       menuAbiertoId = null;
+      menuCopiasAbierto = false;
       avisoCuotaMsg = "";
       alertaOcultaClave = null;
       mesSeleccionadoIdx = null;
@@ -2124,6 +2231,7 @@
             registrarUndo("importar copia");
             editandoId = null;
             menuAbiertoId = null;
+            menuCopiasAbierto = false;
             avisoCuotaMsg = "";
             alertaOcultaClave = null;
             mesSeleccionadoIdx = null;
@@ -2636,6 +2744,7 @@
 
     function render() {
       actualizarBotonDeshacer();
+      actualizarEstadoMenuCopias();
       renderAvisoCuota();
       actualizarFechaDebajoSub();
       document.getElementById("disponibleInput").value = state.disponible;
