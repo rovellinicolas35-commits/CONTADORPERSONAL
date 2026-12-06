@@ -82,7 +82,7 @@
     }
 
     header {
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -104,9 +104,25 @@
       margin-top: 2px;
     }
 
+    .fecha-franja {
+      width: 100%;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     .fecha-debajo-sub {
-      margin-top: 7px;
-      font-size: 0.98rem;
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fecha-corta-abajo {
+      font-size: 0.94rem;
       color: var(--accent);
       font-weight: 700;
     }
@@ -1062,13 +1078,17 @@
       <div class="header-main">
         <h1>Contador Personal</h1>
         <div class="sub">Modo local en celular · Todo en pesos ($)</div>
-        <div class="fecha-debajo-sub" id="fechaDebajoSub">--</div>
       </div>
       <button type="button" class="theme-btn" id="btnTema" onclick="toggleTema()" aria-label="Cambiar modo oscuro o claro">
         <span id="iconoTema">☀️</span>
         <span id="textoTema">Modo claro</span>
       </button>
     </header>
+
+    <div class="fecha-franja">
+      <div class="fecha-debajo-sub" id="fechaDebajoSub">--</div>
+      <div class="fecha-corta-abajo" id="fechaCortaAbajo">--</div>
+    </div>
 
     <div id="avisoCuotaBanner" class="toast-aviso" style="display:none;">
       <span id="avisoCuotaTexto"></span>
@@ -1839,8 +1859,14 @@
       const dd = String(diaNum).padStart(2, "0");
       const mm = String(hoy.getMonth() + 1).padStart(2, "0");
 
-      document.getElementById("fechaDebajoSub").textContent =
-        `Hoy: ${diaSemana} ${diaNum} de ${mesNombre} de ${anioNum} (${dd}/${mm}/${anioNum})`;
+      const largoEl = document.getElementById("fechaDebajoSub");
+      const cortaEl = document.getElementById("fechaCortaAbajo");
+      if (largoEl) {
+        largoEl.textContent = `Hoy: ${diaSemana} ${diaNum} de ${mesNombre} de ${anioNum}`;
+      }
+      if (cortaEl) {
+        cortaEl.textContent = `${dd}/${mm}/${anioNum}`;
+      }
     }
 
     function evaluarVencimiento(fechaStr) {
