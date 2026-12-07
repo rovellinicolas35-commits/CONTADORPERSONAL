@@ -86,19 +86,11 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
     }
 
     .header-main {
       flex: 1;
-      min-width: 0;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
     }
 
     h1 {
@@ -110,6 +102,33 @@
       color: var(--muted);
       font-size: 0.82rem;
       margin-top: 2px;
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .theme-btn,
+    .help-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .help-btn {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
     }
 
     .fecha-franja {
@@ -133,34 +152,6 @@
       font-size: 0.94rem;
       color: var(--accent);
       font-weight: 700;
-    }
-
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 8px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .help-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 8px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: var(--accent);
-      white-space: nowrap;
     }
 
     .toolbar {
@@ -1051,6 +1042,210 @@
       border-color: var(--green);
     }
 
+    /* Tutorial y Modal de Ayuda con fondo oscuro firme */
+    .tutorial-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(3px);
+      display: none;
+    }
+
+    .tutorial-backdrop.active {
+      display: block;
+    }
+
+    .tutorial-highlight {
+      position: relative;
+      z-index: 62 !important;
+      outline: 3px solid var(--accent) !important;
+      outline-offset: 4px;
+      box-shadow: 0 0 0 6px rgba(2, 6, 23, 0.9), 0 12px 30px rgba(0, 0, 0, 0.65) !important;
+    }
+
+    .tutorial-card {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 512px;
+      z-index: 65;
+      background: #0b1220;
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
+      display: none;
+    }
+
+    .tutorial-card.active {
+      display: block;
+    }
+
+    .tutorial-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .tutorial-step-tag {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .tutorial-skip-btn {
+      background: #1e293b;
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .tutorial-skip-btn:hover {
+      background: rgba(239, 68, 68, 0.24);
+    }
+
+    .tutorial-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+
+    .tutorial-desc {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      background: #111b2e;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .tutorial-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tutorial-card button {
+      background: #162032;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    .tutorial-card button.primary {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .ayuda-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .ayuda-modal-backdrop.active {
+      display: flex;
+    }
+
+    .ayuda-modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #0b1220;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8);
+    }
+
+    .ayuda-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .ayuda-header h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .ayuda-actions-top {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ayuda-actions-top button {
+      flex: 1;
+      background: #162032;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+
+    .ayuda-actions-top button.primary {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .ayuda-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .ayuda-item {
+      background: #111b2e;
+      border: 1px solid #1e293b;
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .ayuda-item-titulo {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #38bdf8;
+      margin-bottom: 3px;
+    }
+
+    .ayuda-item-texto {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      line-height: 1.42;
+    }
+
     /* Barra inferior fija de 3 pestañas */
     .bottom-nav {
       position: fixed;
@@ -1092,222 +1287,6 @@
       border-color: var(--border);
       color: var(--accent);
     }
-
-    /* ==========================================
-       TUTORIAL INTERACTIVO Y MODAL DE AYUDA
-       ========================================== */
-    .tutorial-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(2px);
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 14px;
-    }
-
-    .tutorial-overlay.activo {
-      display: flex;
-    }
-
-    .tutorial-top-bar {
-      max-width: 540px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      z-index: 96;
-    }
-
-    .tutorial-step-pill {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #e0f2fe;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-    }
-
-    .tutorial-skip-btn {
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(248, 250, 252, 0.35);
-      color: #f8fafc;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-    }
-
-    .tutorial-skip-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .tutorial-foco-activo {
-      position: relative !important;
-      z-index: 95 !important;
-      box-shadow: 0 0 0 3px var(--accent), 0 0 28px rgba(56, 189, 248, 0.55) !important;
-      border-radius: 14px;
-      transition: box-shadow 0.25s ease;
-    }
-
-    .tutorial-card {
-      max-width: 540px;
-      width: 100%;
-      margin: 0 auto;
-      background: var(--card);
-      border: 2px solid var(--accent);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      z-index: 96;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .tutorial-card-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .tutorial-icono {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .tutorial-titulo {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .tutorial-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.48;
-    }
-
-    .tutorial-tip {
-      background: var(--card-2);
-      border-left: 3px solid var(--accent);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.8rem;
-      color: var(--text);
-    }
-
-    .tutorial-dots {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .tutorial-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: var(--border);
-      transition: width 0.2s ease, background-color 0.2s ease;
-    }
-
-    .tutorial-dot.activo {
-      width: 20px;
-      background: var(--accent);
-    }
-
-    .tutorial-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 2px;
-    }
-
-    .tutorial-nav-btns {
-      display: flex;
-      gap: 8px;
-    }
-
-    /* Modal de Centro de Ayuda */
-    .ayuda-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 85;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(2px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .ayuda-modal-backdrop.abierto {
-      display: flex;
-    }
-
-    .ayuda-modal {
-      max-width: 520px;
-      width: 100%;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .ayuda-modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .ayuda-guia-item {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 11px 12px;
-    }
-
-    .ayuda-guia-titulo {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--accent);
-      margin-bottom: 3px;
-    }
-
-    .ayuda-guia-texto {
-      font-size: 0.82rem;
-      color: var(--text);
-      line-height: 1.45;
-    }
   </style>
 </head>
 <body>
@@ -1318,8 +1297,8 @@
         <div class="sub">Modo local en celular · Todo en pesos ($)</div>
       </div>
       <div class="header-actions">
-        <button type="button" class="help-btn" id="btnAyuda" onclick="abrirCentroAyuda()" aria-label="Abrir ayuda y tutorial">
-          <span>❓</span>
+        <button type="button" class="help-btn" onclick="abrirModalAyuda()" aria-label="Abrir ayuda y tutorial">
+          <span>?</span>
           <span>Ayuda</span>
         </button>
         <button type="button" class="theme-btn" id="btnTema" onclick="toggleTema()" aria-label="Cambiar modo oscuro o claro">
@@ -1363,7 +1342,7 @@
 
     <!-- VISTA INICIO -->
     <div id="vistaInicio">
-      <section class="card saldo-box" id="tourSaldoBox">
+      <section class="card saldo-box" id="tourSaldo">
         <label for="disponibleInput">Plata disponible hoy ($)</label>
         <div class="saldo-input-row">
           <input type="number" id="disponibleInput" min="0" step="100" placeholder="Ej: 450000" />
@@ -1395,7 +1374,7 @@
         </div>
       </section>
 
-      <button type="button" class="toggle-form-btn" id="tourAgregarBtn" onclick="toggleFormularioGasto()">
+      <button type="button" class="toggle-form-btn" id="tourAgregar" onclick="toggleFormularioGasto()">
         <span>Agregar cuenta o gasto</span>
         <span class="plus-badge" id="toggleFormBadge">+ Abrir</span>
       </button>
@@ -1454,7 +1433,7 @@
         </form>
       </section>
 
-      <div id="tourListasWrap">
+      <div id="tourListas">
         <div class="section-title">
           <span>Pagar este mes (en orden)</span>
           <span class="badge b-green" id="cntPagar">0</span>
@@ -1538,8 +1517,57 @@
     </div>
   </div>
 
+  <!-- Overlay y tarjeta de tutorial paso a paso -->
+  <div class="tutorial-backdrop" id="tutorialBackdrop"></div>
+  <div class="tutorial-card" id="tutorialCard" role="dialog" aria-modal="true" aria-labelledby="tutorialTitulo">
+    <div class="tutorial-top-bar">
+      <span class="tutorial-step-tag" id="tutorialPasoTag">Paso 1 de 4</span>
+      <button type="button" class="tutorial-skip-btn" onclick="saltarTutorial()">Saltar tutorial ✕</button>
+    </div>
+    <div class="tutorial-title" id="tutorialTitulo"></div>
+    <div class="tutorial-desc" id="tutorialDesc"></div>
+    <div class="tutorial-footer">
+      <button type="button" id="btnTutorialPrev" onclick="pasoTutorialAnterior()">← Anterior</button>
+      <button type="button" class="primary" id="btnTutorialNext" onclick="pasoTutorialSiguiente()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- Modal de Ayuda -->
+  <div class="ayuda-modal-backdrop" id="ayudaModalBackdrop" onclick="cerrarModalAyuda(event)">
+    <div class="ayuda-modal-card" onclick="event.stopPropagation()">
+      <div class="ayuda-header">
+        <h2>Ayuda · Cómo usar Contador Personal</h2>
+        <button type="button" onclick="cerrarModalAyuda()" aria-label="Cerrar ayuda">✕</button>
+      </div>
+
+      <div class="ayuda-actions-top">
+        <button type="button" class="primary" onclick="iniciarTutorialDesdeAyuda()">Ver tutorial paso a paso</button>
+        <button type="button" onclick="cerrarModalAyuda()">Entendido</button>
+      </div>
+
+      <div class="ayuda-lista">
+        <div class="ayuda-item">
+          <div class="ayuda-item-titulo">1. Plata disponible y resumen mensual</div>
+          <div class="ayuda-item-texto">Cargá cuánto tenés disponible hoy y tocá <strong>Actualizar</strong>. Abajo ves cuánto falta pagar este mes, lo que ya pagaste y si te sobra o te falta plata.</div>
+        </div>
+        <div class="ayuda-item">
+          <div class="ayuda-item-titulo">2. Prioridades (1 a 5) y cuotas</div>
+          <div class="ayuda-item-texto">Ordená tus gastos de <strong>1 (Vital)</strong> a <strong>4 (Postergable)</strong>, o usá <strong>5 (Otros gastos)</strong> para topes/compras sin fecha de vencimiento. Si marcás <em>Es en cuotas</em>, lleva la cuenta de qué cuota vas pagando.</div>
+        </div>
+        <div class="ayuda-item">
+          <div class="ayuda-item-titulo">3. Marcar pagado y Mes siguiente</div>
+          <div class="ayuda-item-texto">Usá <strong>Marcar pagado</strong> para tachar lo abonado, o <strong>Pagado y mes siguiente</strong> para pagar y crear automáticamente la siguiente cuota/vencimiento del mes que viene. A los 15 días pasa solo al historial.</div>
+        </div>
+        <div class="ayuda-item">
+          <div class="ayuda-item-titulo">4. Deshacer, respaldos, Estadísticas y Calculadora</div>
+          <div class="ayuda-item-texto">Con <strong>↶ Deshacer</strong> revertís el último cambio; en el menú <strong>⋮</strong> exportás o importás copias en JSON; y en la barra inferior tenés el gráfico de <strong>Estadísticas</strong> por mes y la <strong>Calculadora</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Barra inferior fija de 3 pestañas -->
-  <nav class="bottom-nav" id="tourBottomNav" aria-label="Navegación principal">
+  <nav class="bottom-nav" id="tourNav" aria-label="Navegación principal">
     <div class="bottom-nav-inner">
       <button type="button" id="tabInicio" class="nav-tab-btn active" onclick="cambiarPestana('inicio')">
         <span>🏠</span>
@@ -1556,87 +1584,9 @@
     </div>
   </nav>
 
-  <!-- OVERLAY DE TUTORIAL GUIADO (PRIMERA VEZ O DESDE AYUDA) -->
-  <div class="tutorial-overlay" id="tutorialOverlay" role="dialog" aria-modal="true" aria-labelledby="tutorialTitulo">
-    <div class="tutorial-top-bar">
-      <span class="tutorial-step-pill" id="tutorialContador">Paso 1 de 4</span>
-      <button type="button" class="tutorial-skip-btn" onclick="cerrarTutorial(true)">
-        <span>Saltar tutorial</span>
-        <span>✕</span>
-      </button>
-    </div>
-
-    <div class="tutorial-card">
-      <div class="tutorial-card-header">
-        <div class="tutorial-icono" id="tutorialIcono">💰</div>
-        <div class="tutorial-titulo" id="tutorialTitulo">1. Tu plata disponible y resumen</div>
-      </div>
-      <div class="tutorial-desc" id="tutorialDesc"></div>
-      <div class="tutorial-tip" id="tutorialTip"></div>
-
-      <div class="tutorial-footer">
-        <div class="tutorial-dots" id="tutorialDots"></div>
-        <div class="tutorial-nav-btns">
-          <button type="button" id="btnTutAnterior" onclick="pasoTutorial(-1)">Anterior</button>
-          <button type="button" class="primary" id="btnTutSiguiente" onclick="pasoTutorial(1)">Siguiente →</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL DE AYUDA Y GUÍA RÁPIDA -->
-  <div class="ayuda-modal-backdrop" id="ayudaModalBackdrop" onclick="cerrarCentroAyuda()">
-    <div class="ayuda-modal" onclick="event.stopPropagation()">
-      <div class="ayuda-modal-top">
-        <div>
-          <div style="font-weight:800; font-size:1.05rem;">❓ Centro de Ayuda</div>
-          <div class="sub">Aprendé cómo organizar tus cuentas paso a paso</div>
-        </div>
-        <button type="button" onclick="cerrarCentroAyuda()" style="padding:6px 10px;">✕</button>
-      </div>
-
-      <button type="button" class="primary" style="width:100%; padding:11px;" onclick="reiniciarTutorialDesdeAyuda()">
-        ▶ Volver a ver el tutorial interactivo paso a paso
-      </button>
-
-      <div style="font-weight:800; font-size:0.88rem; color:var(--muted); margin-top:2px;">
-        Resumen rápido de cómo funciona:
-      </div>
-
-      <div class="ayuda-guia-item">
-        <div class="ayuda-guia-titulo">1. Plata disponible y alertas</div>
-        <div class="ayuda-guia-texto">
-          Escribí arriba cuánta plata tenés hoy y tocá <strong>Actualizar</strong>. El panel calcula solo cuánto te falta pagar este mes, cuánto ya pagaste y te avisa en rojo si te pasás de tu presupuesto.
-        </div>
-      </div>
-
-      <div class="ayuda-guia-item">
-        <div class="ayuda-guia-titulo">2. Prioridades (P1 a P5) y cuotas</div>
-        <div class="ayuda-guia-texto">
-          Al cargar un gasto elegís su prioridad: <strong>P1 Vital</strong> (servicios, comida), <strong>P2 Vencimientos/cuotas</strong>, <strong>P3 Casa</strong>, <strong>P4 Postergable</strong> o <strong>P5 Otros gastos</strong> (sin fecha de vencimiento). Si marcás <em>Es en cuotas</em>, lleva la cuenta automática (ej: 1 de 12).
-        </div>
-      </div>
-
-      <div class="ayuda-guia-item">
-        <div class="ayuda-guia-titulo">3. Marcar pagado y Mes siguiente</div>
-        <div class="ayuda-guia-texto">
-          • <strong>Marcar pagado:</strong> lo pinta en rojo como abonado y a los <strong>15 días</strong> lo archiva solo en el historial.<br />
-          • <strong>Pagado y mes siguiente:</strong> lo marca pagado este mes y crea automáticamente la cuota o vencimiento del próximo mes.
-        </div>
-      </div>
-
-      <div class="ayuda-guia-item">
-        <div class="ayuda-guia-titulo">4. Estadísticas, Calculadora y Respaldos</div>
-        <div class="ayuda-guia-texto">
-          Abajo tenés <strong>Estadísticas</strong> (gráfico circular + calendario de los 12 meses) y <strong>Calculadora</strong> (con botón para pasar el resultado directo a un gasto). Arriba en <strong>⋮</strong> podés exportar o importar una copia de seguridad en JSON.
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEY = "contador_personal_v1";
-    const TUTORIAL_VISTO_KEY = "contador_personal_tutorial_v1";
+    const TUTORIAL_KEY = "contador_personal_tutorial_v1";
     const PRIORIDAD_OTROS_GASTOS = 5;
     const DIAS_RETENCION_PAGADO = 15;
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
@@ -1650,36 +1600,30 @@
 
     const PASOS_TUTORIAL = [
       {
-        targetId: "tourSaldoBox",
-        icono: "💰",
-        titulo: "1. Tu plata disponible y resumen",
-        desc: "Ingresá acá cuánta plata tenés disponible hoy y tocá Actualizar. Abajo ves al instante cuánto falta pagar este mes, lo ya pagado y cuánto te sobra o falta.",
-        tip: "💡 Si los gastos del mes superan tu plata disponible, te aparece un aviso rojo automático."
+        targetId: "tourSaldo",
+        pestana: "inicio",
+        titulo: "1. Tu plata disponible y el resumen del mes",
+        desc: "Escribí acá la plata que tenés disponible hoy y tocá Actualizar. Debajo vas a ver cuánto te falta pagar este mes, lo ya pagado y si te sobra o te falta plata."
       },
       {
-        targetId: "tourAgregarBtn",
-        icono: "➕",
-        titulo: "2. Agregar cuentas, gastos o cuotas",
-        desc: "Tocá este botón para cargar un gasto nuevo, elegir su prioridad (Vital, Vencimiento, Casa, Postergable u Otros gastos) y activar si es una compra en cuotas.",
-        tip: "💡 La prioridad P5 (Otros gastos) sirve para topes como supermercado sin fecha de vencimiento."
+        targetId: "tourAgregar",
+        pestana: "inicio",
+        titulo: "2. Agregar cuentas, prioridades y cuotas",
+        desc: "Tocá este botón para cargar un gasto o cuenta. Elegí la prioridad (1 vital, 2 vencimientos/cuotas, 3 casa/necesario, 4 postergable o 5 otros gastos sin vencimiento) y marcá si va en cuotas."
       },
       {
-        targetId: "tourListasWrap",
-        icono: "✅",
-        titulo: "3. Pagar este mes y Mes siguiente",
-        desc: "Tus cuentas se ordenan solas por prioridad y fecha. Podés marcarlas como pagadas o usar «Pagado y mes siguiente» para que se genere sola la próxima cuota.",
-        tip: "💡 Lo pagado queda visible 15 días y después se archiva automáticamente en el historial."
+        targetId: "tourListas",
+        pestana: "inicio",
+        titulo: "3. Listas de este mes, pagos y mes siguiente",
+        desc: "Acá ves lo que toca pagar en orden. Podés tocar Marcar pagado o Pagado y mes siguiente (que pasa sola la cuota y suma 1 mes). Lo pagado queda 15 días y luego pasa al historial."
       },
       {
-        targetId: "tourBottomNav",
-        icono: "📊",
-        titulo: "4. Estadísticas, Calculadora y Ayuda",
-        desc: "En la barra de abajo tenés Estadísticas con el gráfico circular por mes y una Calculadora que pasa el resultado directo a un gasto. Arriba a la derecha tenés «Ayuda» para volver a ver esta guía.",
-        tip: "💡 También tenés el botón Deshacer y el menú ⋮ arriba para guardar copias de respaldo."
+        targetId: "tourNav",
+        pestana: "inicio",
+        titulo: "4. Deshacer, respaldos, Estadísticas y Calculadora",
+        desc: "Arriba tenés Deshacer y el menú ⋮ para exportar/importar copias. Abajo podés pasar a Estadísticas (gráfico circular y 12 meses) o usar la Calculadora y mandar el monto directo al gasto."
       }
     ];
-
-    let pasoTutorialActual = 0;
 
     const ejemploData = {
       tema: "dark",
@@ -1706,6 +1650,8 @@
     let modoGrafico = "apartado";
     let mesSeleccionadoIdx = null;
     let historialDeshacer = [];
+    let tutorialActivo = false;
+    let pasoTutorialActual = 0;
     let state = cargarEstado();
     configurarSoporteInstalablePWA();
     aplicarTema();
@@ -1718,125 +1664,110 @@
     let calcReiniciarSiguiente = false;
     let calcTextoExpr = "";
 
-    /* ==========================================
-       FUNCIONES DEL TUTORIAL Y CENTRO DE AYUDA
-       ========================================== */
-    function limpiarFocoTutorial() {
-      document.querySelectorAll(".tutorial-foco-activo").forEach(el => {
-        el.classList.remove("tutorial-foco-activo");
+    function limpiarResaltadoTutorial() {
+      document.querySelectorAll(".tutorial-highlight").forEach((el) => {
+        el.classList.remove("tutorial-highlight");
       });
     }
 
-    function iniciarTutorial(indice = 0) {
-      cerrarCentroAyuda();
-      if (pestanaActiva !== "inicio") {
-        cambiarPestana("inicio");
-      }
-      pasoTutorialActual = Math.max(0, Math.min(PASOS_TUTORIAL.length - 1, indice));
-      const overlay = document.getElementById("tutorialOverlay");
-      if (overlay) {
-        overlay.classList.add("activo");
-      }
-      renderPasoTutorial();
-    }
-
     function renderPasoTutorial() {
-      const paso = PASOS_TUTORIAL[pasoTutorialActual];
-      if (!paso) return;
+      const backdrop = document.getElementById("tutorialBackdrop");
+      const card = document.getElementById("tutorialCard");
+      if (!backdrop || !card) return;
 
-      limpiarFocoTutorial();
+      limpiarResaltadoTutorial();
 
-      const contadorEl = document.getElementById("tutorialContador");
-      const iconoEl = document.getElementById("tutorialIcono");
-      const tituloEl = document.getElementById("tutorialTitulo");
-      const descEl = document.getElementById("tutorialDesc");
-      const tipEl = document.getElementById("tutorialTip");
-      const dotsEl = document.getElementById("tutorialDots");
-      const btnAnt = document.getElementById("btnTutAnterior");
-      const btnSig = document.getElementById("btnTutSiguiente");
-
-      if (contadorEl) contadorEl.textContent = `Paso ${pasoTutorialActual + 1} de ${PASOS_TUTORIAL.length}`;
-      if (iconoEl) iconoEl.textContent = paso.icono;
-      if (tituloEl) tituloEl.textContent = paso.titulo;
-      if (descEl) descEl.textContent = paso.desc;
-      if (tipEl) tipEl.textContent = paso.tip;
-
-      if (dotsEl) {
-        dotsEl.innerHTML = PASOS_TUTORIAL.map((_, idx) =>
-          `<span class="tutorial-dot ${idx === pasoTutorialActual ? "activo" : ""}"></span>`
-        ).join("");
-      }
-
-      if (btnAnt) {
-        btnAnt.disabled = pasoTutorialActual === 0;
-      }
-      if (btnSig) {
-        btnSig.textContent = pasoTutorialActual === PASOS_TUTORIAL.length - 1
-          ? "¡Entendido! ✓"
-          : "Siguiente →";
-      }
-
-      const target = document.getElementById(paso.targetId);
-      if (target) {
-        target.classList.add("tutorial-foco-activo");
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }
-
-    function pasoTutorial(delta) {
-      const siguiente = pasoTutorialActual + delta;
-      if (siguiente < 0) return;
-      if (siguiente >= PASOS_TUTORIAL.length) {
-        cerrarTutorial(true);
+      if (!tutorialActivo) {
+        backdrop.classList.remove("active");
+        card.classList.remove("active");
         return;
       }
-      pasoTutorialActual = siguiente;
+
+      const paso = PASOS_TUTORIAL[pasoTutorialActual] || PASOS_TUTORIAL[0];
+      if (pestanaActiva !== paso.pestana) {
+        cambiarPestana(paso.pestana);
+      }
+
+      backdrop.classList.add("active");
+      card.classList.add("active");
+
+      document.getElementById("tutorialPasoTag").textContent = `Paso ${pasoTutorialActual + 1} de ${PASOS_TUTORIAL.length}`;
+      document.getElementById("tutorialTitulo").textContent = paso.titulo;
+      document.getElementById("tutorialDesc").textContent = paso.desc;
+
+      const btnPrev = document.getElementById("btnTutorialPrev");
+      const btnNext = document.getElementById("btnTutorialNext");
+      btnPrev.disabled = pasoTutorialActual === 0;
+      btnNext.textContent = pasoTutorialActual === PASOS_TUTORIAL.length - 1 ? "Finalizar ✓" : "Siguiente →";
+
+      const targetEl = document.getElementById(paso.targetId);
+      if (targetEl) {
+        targetEl.classList.add("tutorial-highlight");
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function iniciarTutorial(forzar = true) {
+      if (!forzar && localStorage.getItem(TUTORIAL_KEY) === "done") {
+        return;
+      }
+      menuAbiertoId = null;
+      menuCopiasAbierto = false;
+      actualizarEstadoMenuCopias();
+      cerrarModalAyuda();
+      tutorialActivo = true;
+      pasoTutorialActual = 0;
       renderPasoTutorial();
     }
 
-    function cerrarTutorial(marcarVisto = true) {
-      limpiarFocoTutorial();
-      const overlay = document.getElementById("tutorialOverlay");
-      if (overlay) {
-        overlay.classList.remove("activo");
-      }
-      if (marcarVisto) {
-        try {
-          localStorage.setItem(TUTORIAL_VISTO_KEY, "true");
-        } catch (e) {}
+    function finalizarTutorial() {
+      tutorialActivo = false;
+      limpiarResaltadoTutorial();
+      localStorage.setItem(TUTORIAL_KEY, "done");
+      renderPasoTutorial();
+    }
+
+    function saltarTutorial() {
+      finalizarTutorial();
+    }
+
+    function pasoTutorialSiguiente() {
+      if (pasoTutorialActual < PASOS_TUTORIAL.length - 1) {
+        pasoTutorialActual += 1;
+        renderPasoTutorial();
+      } else {
+        finalizarTutorial();
       }
     }
 
-    function verificarTutorialPrimeraVez() {
-      let yaVisto = false;
-      try {
-        yaVisto = localStorage.getItem(TUTORIAL_VISTO_KEY) === "true";
-      } catch (e) {}
-      if (!yaVisto) {
-        setTimeout(() => iniciarTutorial(0), 250);
+    function pasoTutorialAnterior() {
+      if (pasoTutorialActual > 0) {
+        pasoTutorialActual -= 1;
+        renderPasoTutorial();
       }
     }
 
-    function abrirCentroAyuda() {
-      menuCopiasAbierto = false;
+    function abrirModalAyuda() {
       menuAbiertoId = null;
+      menuCopiasAbierto = false;
       actualizarEstadoMenuCopias();
       const modal = document.getElementById("ayudaModalBackdrop");
       if (modal) {
-        modal.classList.add("abierto");
+        modal.classList.add("active");
       }
     }
 
-    function cerrarCentroAyuda() {
+    function cerrarModalAyuda(event) {
+      if (event && event.target && event.target.id !== "ayudaModalBackdrop") return;
       const modal = document.getElementById("ayudaModalBackdrop");
       if (modal) {
-        modal.classList.remove("abierto");
+        modal.classList.remove("active");
       }
     }
 
-    function reiniciarTutorialDesdeAyuda() {
-      cerrarCentroAyuda();
-      iniciarTutorial(0);
+    function iniciarTutorialDesdeAyuda() {
+      cerrarModalAyuda();
+      iniciarTutorial(true);
     }
 
     function configurarSoporteInstalablePWA() {
@@ -1935,18 +1866,21 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        const ayudaAbierta = document.getElementById("ayudaModalBackdrop")?.classList.contains("abierto");
-        if (ayudaAbierta) {
-          cerrarCentroAyuda();
+        if (tutorialActivo) {
+          saltarTutorial();
           return;
         }
-        const tutorialAbierto = document.getElementById("tutorialOverlay")?.classList.contains("activo");
-        if (tutorialAbierto) {
-          cerrarTutorial(true);
+        const modalAyuda = document.getElementById("ayudaModalBackdrop");
+        if (modalAyuda && modalAyuda.classList.contains("active")) {
+          cerrarModalAyuda();
           return;
         }
       }
-
+      if (tutorialActivo) {
+        if (e.key === "ArrowRight") pasoTutorialSiguiente();
+        if (e.key === "ArrowLeft") pasoTutorialAnterior();
+        return;
+      }
       if (pestanaActiva !== "calculadora") return;
       if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
       if (/^[0-9]$/.test(e.key)) {
@@ -3076,7 +3010,7 @@
               <circle cx="105" cy="105" r="48" fill="var(--card)" />
             </svg>
             <div class="pie-center-label">
-              <div class="pie-center-sub">Total mes</div>
+              <div class="pie-center-sub">${esVistaHistorica ? "Total mes" : "Total mes"}</div>
               <div class="pie-center-val">${fmtPesos(totalPeriodo)}</div>
             </div>
           </div>
@@ -3320,6 +3254,10 @@
       } else if (pestanaActiva === "calculadora") {
         renderCalculadora();
       }
+
+      if (tutorialActivo) {
+        renderPasoTutorial();
+      }
     }
 
     function renderVencimientoBadge(g, prefijoTexto) {
@@ -3512,7 +3450,7 @@
     }
 
     render();
-    verificarTutorialPrimeraVez();
+    setTimeout(() => iniciarTutorial(false), 120);
   </script>
 </body>
 </html>
