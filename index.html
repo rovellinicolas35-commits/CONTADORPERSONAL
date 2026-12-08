@@ -3,49 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" id="metaThemeColor" content="#0f172a" />
+  <meta name="theme-color" id="metaThemeColor" content="#020608" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Contador" />
   <title>Contador Personal</title>
   <link rel="manifest" id="pwaManifestLink" href="manifest.json" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111827'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='62'>🧮</text></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305110e'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='62'>🧮</text></svg>" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #162032;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #334155;
-      --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.14);
-      --green-text: #86efac;
+      --bg: #020607;
+      --card: rgba(12, 24, 22, 0.72);
+      --card-2: rgba(8, 17, 16, 0.84);
+      --hero-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(14, 116, 144, 0.24) 55%, rgba(6, 18, 17, 0.92) 100%);
+      --hero-border: rgba(52, 211, 153, 0.36);
+      --text: #f4fdf9;
+      --muted: #94b3ab;
+      --border: rgba(52, 211, 153, 0.18);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --green-text: #6ee7b7;
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
-      --amber-text: #fde047;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-text: #fcd34d;
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.16);
       --red-text: #fca5a5;
-      --red-card: rgba(127, 29, 29, 0.42);
-      --red-border: rgba(239, 68, 68, 0.65);
-      --accent: #38bdf8;
-      --menu-bg: #0b1220;
-      --menu-border: #475569;
-      --nav-bg: rgba(15, 23, 42, 0.94);
+      --red-card: rgba(127, 29, 29, 0.36);
+      --red-border: rgba(248, 113, 113, 0.45);
+      --accent: #34d399;
+      --accent-cyan: #22d3ee;
+      --menu-bg: #06110f;
+      --menu-border: rgba(52, 211, 153, 0.35);
+      --nav-bg: rgba(3, 9, 9, 0.86);
     }
 
     body.light-mode {
       --bg: #f1f5f9;
-      --card: #ffffff;
+      --card: rgba(255, 255, 255, 0.88);
       --card-2: #e2e8f0;
+      --hero-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(14, 165, 233, 0.14) 100%);
+      --hero-border: rgba(5, 150, 105, 0.3);
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
-      --green: #16a34a;
-      --green-bg: rgba(22, 163, 74, 0.14);
-      --green-text: #15803d;
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.14);
+      --green-text: #047857;
       --amber: #d97706;
       --amber-bg: rgba(245, 158, 11, 0.18);
       --amber-text: #b45309;
@@ -54,10 +59,11 @@
       --red-text: #b91c1c;
       --red-card: #fee2e2;
       --red-border: #f87171;
-      --accent: #0284c7;
+      --accent: #059669;
+      --accent-cyan: #0284c7;
       --menu-bg: #ffffff;
       --menu-border: #94a3b8;
-      --nav-bg: rgba(255, 255, 255, 0.95);
+      --nav-bg: rgba(255, 255, 255, 0.92);
     }
 
     * {
@@ -68,12 +74,20 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 4%, rgba(16, 185, 129, 0.14), transparent 42%),
+        radial-gradient(circle at 90% 14%, rgba(34, 211, 238, 0.11), transparent 40%),
+        var(--bg);
       color: var(--text);
       padding: 16px;
       padding-bottom: 88px;
       line-height: 1.4;
+      min-height: 100vh;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    body.light-mode {
+      background: var(--bg);
     }
 
     .app {
@@ -94,8 +108,9 @@
     }
 
     h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     .sub {
@@ -116,18 +131,19 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 8px 11px;
+      padding: 8px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 700;
       background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       color: var(--text);
       white-space: nowrap;
     }
 
     .help-btn {
-      border-color: rgba(56, 189, 248, 0.45);
+      border-color: rgba(52, 211, 153, 0.42);
       color: var(--accent);
     }
 
@@ -150,7 +166,7 @@
 
     .fecha-corta-abajo {
       font-size: 0.94rem;
-      color: var(--accent);
+      color: var(--accent-cyan);
       font-weight: 700;
     }
 
@@ -171,7 +187,7 @@
       font-size: 1.05rem;
       line-height: 1;
       font-weight: 800;
-      border-radius: 10px;
+      border-radius: 12px;
     }
 
     .toolbar-dots-btn.open {
@@ -188,19 +204,19 @@
       min-width: 175px;
       background: var(--menu-bg);
       border: 1px solid var(--menu-border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 6px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
     }
 
     .toolbar-dots-menu button {
       width: 100%;
       text-align: left;
       padding: 9px 11px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.85rem;
       background: transparent;
       border: none;
@@ -222,12 +238,13 @@
       cursor: pointer;
       border: 1px solid var(--border);
       background: var(--card);
+      backdrop-filter: blur(10px);
       color: var(--text);
-      border-radius: 10px;
-      padding: 9px 12px;
+      border-radius: 999px;
+      padding: 9px 14px;
       font-size: 0.85rem;
-      font-weight: 600;
-      transition: transform 0.06s ease, opacity 0.15s ease, background-color 0.2s ease;
+      font-weight: 700;
+      transition: transform 0.06s ease, opacity 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
     button:disabled {
@@ -240,15 +257,17 @@
     }
 
     button.primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+      color: #02120e;
+      border-color: rgba(110, 231, 183, 0.5);
+      font-weight: 800;
     }
 
     button.success {
-      background: var(--green);
-      color: #ffffff;
-      border-color: var(--green);
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #02120e;
+      border-color: rgba(110, 231, 183, 0.45);
+      font-weight: 800;
     }
 
     button.next-month {
@@ -268,38 +287,44 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 13px 16px;
+      border-radius: 18px;
       background: var(--card);
-      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(52, 211, 153, 0.28);
       color: var(--text);
       font-size: 0.94rem;
       font-weight: 700;
       margin-bottom: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     }
 
     .toggle-form-btn span.plus-badge {
-      background: rgba(56, 189, 248, 0.16);
+      background: rgba(16, 185, 129, 0.16);
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 8px;
-      padding: 3px 9px;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      border-radius: 999px;
+      padding: 3px 10px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .card {
       background: var(--card);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 20px;
+      padding: 15px;
       margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 
     .saldo-box {
+      background: var(--hero-bg);
+      border-color: var(--hero-border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
     .saldo-input-row {
@@ -313,7 +338,7 @@
       background: var(--red-bg);
       border: 1px solid var(--red-border);
       color: var(--red-text);
-      border-radius: 10px;
+      border-radius: 14px;
       padding: 10px 36px 10px 12px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -331,7 +356,7 @@
       font-weight: 800;
       line-height: 1;
       padding: 4px 6px;
-      border-radius: 6px;
+      border-radius: 8px;
     }
 
     .alerta-close-btn:hover {
@@ -343,9 +368,14 @@
       background: var(--card-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px 12px;
       font-size: 0.95rem;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .checkbox-row {
@@ -354,7 +384,7 @@
       gap: 9px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px 12px;
       cursor: pointer;
     }
@@ -377,59 +407,60 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       background: var(--card-2);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 14px;
       padding: 10px;
     }
 
     .cuota-pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(34, 211, 238, 0.35);
     }
 
     .ultima-cuota-pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
       background: var(--green-bg);
       color: var(--green-text);
-      border: 1px solid rgba(34, 197, 94, 0.45);
+      border: 1px solid rgba(16, 185, 129, 0.45);
     }
 
     .otro-gasto-pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
       background: rgba(168, 85, 247, 0.16);
-      color: #a855f7;
+      color: #c084fc;
       border: 1px solid rgba(168, 85, 247, 0.35);
     }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
+      gap: 9px;
       margin-top: 4px;
     }
 
     .stat {
       background: var(--card-2);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 15px;
+      padding: 11px 12px;
     }
 
     .stat.stat-pagado {
@@ -448,11 +479,12 @@
     .stat-label {
       font-size: 0.72rem;
       color: var(--muted);
+      font-weight: 600;
     }
 
     .stat-val {
-      font-size: 0.98rem;
-      font-weight: 700;
+      font-size: 1rem;
+      font-weight: 800;
       margin-top: 2px;
     }
 
@@ -471,11 +503,12 @@
       font-size: 0.78rem;
       color: var(--muted);
       margin-bottom: 4px;
+      font-weight: 600;
     }
 
     .section-title {
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       margin: 22px 0 10px;
       display: flex;
       justify-content: space-between;
@@ -494,31 +527,35 @@
 
     .badge {
       font-size: 0.72rem;
-      padding: 3px 8px;
+      padding: 3px 10px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .b-green {
       background: var(--green-bg);
       color: var(--green-text);
+      border: 1px solid rgba(16, 185, 129, 0.3);
     }
 
     .b-amber {
       background: var(--amber-bg);
       color: var(--amber-text);
+      border: 1px solid rgba(245, 158, 11, 0.3);
     }
 
     .item {
       position: relative;
       background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
     }
 
     .item.paid {
@@ -568,9 +605,10 @@
     }
 
     .item-amount {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1rem;
       white-space: nowrap;
+      color: var(--accent);
     }
 
     .dots-btn {
@@ -578,7 +616,7 @@
       border: 1px solid transparent;
       color: var(--muted);
       padding: 4px 8px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 1.05rem;
       line-height: 1;
       font-weight: 800;
@@ -599,12 +637,12 @@
       min-width: 132px;
       background: var(--menu-bg);
       border: 1px solid var(--menu-border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 5px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
     }
 
     .dots-menu button {
@@ -618,11 +656,11 @@
     }
 
     .dots-menu button.menu-edit {
-      color: var(--accent);
+      color: var(--accent-cyan);
     }
 
     .dots-menu button.menu-edit:hover {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(34, 211, 238, 0.14);
     }
 
     .dots-menu button.menu-delete {
@@ -647,8 +685,8 @@
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
       font-weight: 800;
       border: 1px solid transparent;
     }
@@ -656,7 +694,7 @@
     .venc-verde {
       background: var(--green-bg);
       color: var(--green-text);
-      border-color: rgba(34, 197, 94, 0.35);
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
     .venc-amarillo {
@@ -680,8 +718,8 @@
 
     .edit-box {
       background: var(--card-2);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 10px;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 14px;
       padding: 10px;
       margin-top: 4px;
       display: grid;
@@ -693,9 +731,10 @@
       color: var(--muted);
       font-size: 0.88rem;
       text-align: center;
-      padding: 14px;
+      padding: 16px;
       background: var(--card);
-      border-radius: 12px;
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
       border: 1px dashed var(--border);
     }
 
@@ -708,9 +747,10 @@
 
     .toast-aviso {
       background: var(--card);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--accent);
       color: var(--text);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 10px 14px;
       margin-bottom: 14px;
       font-size: 0.86rem;
@@ -774,7 +814,7 @@
       align-items: center;
       justify-content: center;
       padding: 8px 6px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 0.8rem;
       font-weight: 800;
       background: var(--card-2);
@@ -792,7 +832,7 @@
     .mes-chip.mes-actual {
       background: var(--green-bg);
       color: var(--green-text);
-      border-color: rgba(34, 197, 94, 0.55);
+      border-color: rgba(16, 185, 129, 0.55);
     }
 
     .mes-chip.seleccionado {
@@ -814,7 +854,7 @@
       flex-wrap: wrap;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 12px;
     }
@@ -833,7 +873,7 @@
       gap: 10px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px 12px;
     }
 
@@ -869,22 +909,22 @@
       gap: 6px;
       background: var(--card-2);
       padding: 4px;
-      border-radius: 10px;
+      border-radius: 999px;
       border: 1px solid var(--border);
     }
 
     .modo-grafico-btns button {
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 0.78rem;
       border: none;
       background: transparent;
       color: var(--muted);
-      border-radius: 7px;
+      border-radius: 999px;
     }
 
     .modo-grafico-btns button.active {
       background: var(--accent);
-      color: #ffffff;
+      color: #02120e;
     }
 
     .pie-wrapper {
@@ -930,7 +970,7 @@
       width: 100%;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 10px 12px;
       font-size: 0.84rem;
       color: var(--text);
@@ -949,7 +989,7 @@
       gap: 10px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 9px 12px;
       font-size: 0.86rem;
     }
@@ -995,7 +1035,7 @@
     .calc-visor {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px 14px;
       margin-bottom: 12px;
       text-align: right;
@@ -1027,18 +1067,18 @@
       padding: 13px 8px;
       font-size: 1rem;
       font-weight: 800;
-      border-radius: 11px;
+      border-radius: 14px;
     }
 
     .calc-btn.op {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--accent-cyan);
+      border-color: rgba(34, 211, 238, 0.35);
     }
 
     .calc-btn.igual {
       background: var(--green);
-      color: #ffffff;
+      color: #02120e;
       border-color: var(--green);
     }
 
@@ -1047,8 +1087,8 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(2, 6, 23, 0.86);
-      backdrop-filter: blur(3px);
+      background: rgba(1, 5, 6, 0.88);
+      backdrop-filter: blur(4px);
       display: none;
     }
 
@@ -1061,7 +1101,7 @@
       z-index: 62 !important;
       outline: 3px solid var(--accent) !important;
       outline-offset: 4px;
-      box-shadow: 0 0 0 6px rgba(2, 6, 23, 0.9), 0 12px 30px rgba(0, 0, 0, 0.65) !important;
+      box-shadow: 0 0 0 6px rgba(1, 5, 6, 0.92), 0 12px 30px rgba(0, 0, 0, 0.75) !important;
     }
 
     .tutorial-card {
@@ -1072,12 +1112,12 @@
       width: calc(100% - 28px);
       max-width: 512px;
       z-index: 65;
-      background: #0b1220;
-      color: #f8fafc;
-      border: 1px solid #38bdf8;
-      border-radius: 16px;
+      background: #05110e;
+      color: #f4fdf9;
+      border: 1px solid #34d399;
+      border-radius: 18px;
       padding: 14px;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.85);
       display: none;
     }
 
@@ -1092,25 +1132,25 @@
       gap: 8px;
       margin-bottom: 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid #1e293b;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.22);
     }
 
     .tutorial-step-tag {
       font-size: 0.74rem;
       font-weight: 800;
-      color: #38bdf8;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 3px 9px;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
     .tutorial-skip-btn {
-      background: #1e293b;
+      background: #14221f;
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.55);
       padding: 6px 11px;
-      border-radius: 9px;
+      border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 800;
     }
@@ -1122,18 +1162,18 @@
     .tutorial-title {
       font-size: 1.02rem;
       font-weight: 800;
-      color: #f8fafc;
+      color: #f4fdf9;
       margin-bottom: 6px;
     }
 
     .tutorial-desc {
       font-size: 0.88rem;
-      color: #e2e8f0;
+      color: #e2f1ec;
       line-height: 1.45;
       margin-bottom: 12px;
-      background: #111b2e;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
+      background: #091a16;
+      border: 1px solid rgba(52, 211, 153, 0.2);
+      border-radius: 12px;
       padding: 10px 12px;
     }
 
@@ -1145,23 +1185,23 @@
     }
 
     .tutorial-card button {
-      background: #162032;
-      color: #f8fafc;
-      border-color: #334155;
+      background: #0d231e;
+      color: #f4fdf9;
+      border-color: rgba(52, 211, 153, 0.32);
     }
 
     .tutorial-card button.primary {
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #38bdf8;
+      background: #10b981;
+      color: #02120e;
+      border-color: #6ee7b7;
     }
 
     .ayuda-modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 70;
-      background: rgba(2, 6, 23, 0.86);
-      backdrop-filter: blur(3px);
+      background: rgba(1, 5, 6, 0.88);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1177,12 +1217,12 @@
       max-width: 520px;
       max-height: 86vh;
       overflow-y: auto;
-      background: #0b1220;
-      color: #f8fafc;
-      border: 1px solid #334155;
-      border-radius: 16px;
+      background: #05110e;
+      color: #f4fdf9;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 18px;
       padding: 16px;
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85);
     }
 
     .ayuda-header {
@@ -1192,13 +1232,13 @@
       gap: 10px;
       margin-bottom: 12px;
       padding-bottom: 10px;
-      border-bottom: 1px solid #1e293b;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.22);
     }
 
     .ayuda-header h2 {
       font-size: 1.05rem;
       font-weight: 800;
-      color: #f8fafc;
+      color: #f4fdf9;
     }
 
     .ayuda-actions-top {
@@ -1209,15 +1249,15 @@
 
     .ayuda-actions-top button {
       flex: 1;
-      background: #162032;
-      color: #f8fafc;
-      border-color: #334155;
+      background: #0d231e;
+      color: #f4fdf9;
+      border-color: rgba(52, 211, 153, 0.32);
     }
 
     .ayuda-actions-top button.primary {
-      background: #0284c7;
-      color: #ffffff;
-      border-color: #38bdf8;
+      background: #10b981;
+      color: #02120e;
+      border-color: #6ee7b7;
     }
 
     .ayuda-lista {
@@ -1227,22 +1267,22 @@
     }
 
     .ayuda-item {
-      background: #111b2e;
-      border: 1px solid #1e293b;
-      border-radius: 11px;
+      background: #091a16;
+      border: 1px solid rgba(52, 211, 153, 0.18);
+      border-radius: 13px;
       padding: 10px 12px;
     }
 
     .ayuda-item-titulo {
       font-size: 0.88rem;
       font-weight: 800;
-      color: #38bdf8;
+      color: #34d399;
       margin-bottom: 3px;
     }
 
     .ayuda-item-texto {
       font-size: 0.82rem;
-      color: #e2e8f0;
+      color: #e2f1ec;
       line-height: 1.42;
     }
 
@@ -1254,7 +1294,7 @@
       bottom: 0;
       z-index: 30;
       background: var(--nav-bg);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 8px 14px;
     }
@@ -1273,7 +1313,7 @@
       justify-content: center;
       gap: 5px;
       padding: 10px 8px;
-      border-radius: 12px;
+      border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
@@ -1283,8 +1323,8 @@
     }
 
     .nav-tab-btn.active {
-      background: var(--card);
-      border-color: var(--border);
+      background: rgba(16, 185, 129, 0.15);
+      border-color: rgba(52, 211, 153, 0.42);
       color: var(--accent);
     }
   </style>
@@ -1591,7 +1631,7 @@
     const DIAS_RETENCION_PAGADO = 15;
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
     const MAX_HISTORIAL_DESHACER = 20;
-    const PALETA_CIRCULO = ["#38bdf8", "#22c55e", "#f59e0b", "#a855f7", "#ef4444", "#ec4899", "#14b8a6", "#eab308"];
+    const PALETA_CIRCULO = ["#10b981", "#22d3ee", "#f59e0b", "#a855f7", "#ef4444", "#ec4899", "#34d399", "#eab308"];
     const NOMBRES_MESES_CORTOS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
     const NOMBRES_MESES_LARGOS = [
       "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
@@ -1772,7 +1812,7 @@
 
     function configurarSoporteInstalablePWA() {
       const esClaro = state?.tema === "light";
-      const bgColor = esClaro ? "#f1f5f9" : "#0f172a";
+      const bgColor = esClaro ? "#f1f5f9" : "#020607";
       const manifestObj = {
         name: "Contador Personal",
         short_name: "Contador",
@@ -1783,7 +1823,7 @@
         theme_color: bgColor,
         icons: [
           {
-            src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23111827'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='62'>🧮</text></svg>",
+            src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305110e'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='62'>🧮</text></svg>",
             sizes: "192x192 512x512",
             type: "image/svg+xml",
             purpose: "any maskable"
@@ -1991,7 +2031,7 @@
       const metaTheme = document.getElementById("metaThemeColor");
       if (icono) icono.textContent = esClaro ? "🌙" : "☀️";
       if (texto) texto.textContent = esClaro ? "Modo oscuro" : "Modo claro";
-      if (metaTheme) metaTheme.setAttribute("content", esClaro ? "#f1f5f9" : "#0f172a");
+      if (metaTheme) metaTheme.setAttribute("content", esClaro ? "#f1f5f9" : "#020607");
     }
 
     function toggleTema() {
