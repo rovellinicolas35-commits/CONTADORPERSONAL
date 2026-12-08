@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" id="metaThemeColor" content="#020608" />
+  <meta name="theme-color" id="metaThemeColor" content="#020607" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Contador" />
@@ -14,12 +14,12 @@
   <style>
     :root {
       --bg: #020607;
-      --card: rgba(12, 24, 22, 0.72);
-      --card-2: rgba(8, 17, 16, 0.84);
-      --hero-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(14, 116, 144, 0.24) 55%, rgba(6, 18, 17, 0.92) 100%);
+      --card: #0a1413;
+      --card-2: #060e0d;
+      --hero-bg: linear-gradient(135deg, #0d2b25 0%, #0b2430 55%, #071312 100%);
       --hero-border: rgba(52, 211, 153, 0.36);
       --text: #f4fdf9;
-      --muted: #94b3ab;
+      --muted: #8eaea6;
       --border: rgba(52, 211, 153, 0.18);
       --green: #10b981;
       --green-bg: rgba(16, 185, 129, 0.16);
@@ -30,20 +30,20 @@
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.16);
       --red-text: #fca5a5;
-      --red-card: rgba(127, 29, 29, 0.36);
+      --red-card: #220c0e;
       --red-border: rgba(248, 113, 113, 0.45);
       --accent: #34d399;
       --accent-cyan: #22d3ee;
       --menu-bg: #06110f;
       --menu-border: rgba(52, 211, 153, 0.35);
-      --nav-bg: rgba(3, 9, 9, 0.86);
+      --nav-bg: rgba(10, 22, 21, 0.78);
     }
 
     body.light-mode {
       --bg: #f1f5f9;
-      --card: rgba(255, 255, 255, 0.88);
+      --card: #ffffff;
       --card-2: #e2e8f0;
-      --hero-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(14, 165, 233, 0.14) 100%);
+      --hero-bg: linear-gradient(135deg, #d1fae5 0%, #e0f2fe 100%);
       --hero-border: rgba(5, 150, 105, 0.3);
       --text: #0f172a;
       --muted: #475569;
@@ -63,31 +63,31 @@
       --accent-cyan: #0284c7;
       --menu-bg: #ffffff;
       --menu-border: #94a3b8;
-      --nav-bg: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.85);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background:
-        radial-gradient(circle at 12% 4%, rgba(16, 185, 129, 0.14), transparent 42%),
-        radial-gradient(circle at 90% 14%, rgba(34, 211, 238, 0.11), transparent 40%),
-        var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 2%, rgba(16, 185, 129, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.10), transparent 36%);
       color: var(--text);
       padding: 16px;
-      padding-bottom: 88px;
+      padding-bottom: 104px;
       line-height: 1.4;
       min-height: 100vh;
-      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     body.light-mode {
-      background: var(--bg);
+      background-image: none;
     }
 
     .app {
@@ -136,7 +136,6 @@
       font-size: 0.82rem;
       font-weight: 700;
       background: var(--card);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       color: var(--text);
       white-space: nowrap;
@@ -238,13 +237,12 @@
       cursor: pointer;
       border: 1px solid var(--border);
       background: var(--card);
-      backdrop-filter: blur(10px);
       color: var(--text);
       border-radius: 999px;
       padding: 9px 14px;
       font-size: 0.85rem;
       font-weight: 700;
-      transition: transform 0.06s ease, opacity 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.08s ease, opacity 0.15s ease;
     }
 
     button:disabled {
@@ -253,7 +251,7 @@
     }
 
     button:active:not(:disabled) {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     button.primary {
@@ -289,14 +287,17 @@
       align-items: center;
       padding: 13px 16px;
       border-radius: 18px;
-      background: var(--card);
-      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, #0d1d1b 0%, #081211 100%);
       border: 1px solid rgba(52, 211, 153, 0.28);
       color: var(--text);
       font-size: 0.94rem;
       font-weight: 700;
       margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    body.light-mode .toggle-form-btn {
+      background: #ffffff;
     }
 
     .toggle-form-btn span.plus-badge {
@@ -310,13 +311,16 @@
     }
 
     .card {
-      background: var(--card);
-      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, #0d1a19 0%, #081110 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 15px;
       margin-bottom: 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    body.light-mode .card {
+      background: #ffffff;
     }
 
     .saldo-box {
@@ -456,11 +460,14 @@
     }
 
     .stat {
-      background: var(--card-2);
-      backdrop-filter: blur(8px);
+      background: rgba(5, 14, 13, 0.78);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 11px 12px;
+    }
+
+    body.light-mode .stat {
+      background: rgba(255, 255, 255, 0.85);
     }
 
     .stat.stat-pagado {
@@ -546,16 +553,20 @@
 
     .item {
       position: relative;
-      background: var(--card);
-      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, #0d1a19 0%, #081110 100%);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+      contain: content;
+    }
+
+    body.light-mode .item {
+      background: #ffffff;
     }
 
     .item.paid {
@@ -733,7 +744,6 @@
       text-align: center;
       padding: 16px;
       background: var(--card);
-      backdrop-filter: blur(10px);
       border-radius: 16px;
       border: 1px dashed var(--border);
     }
@@ -747,7 +757,6 @@
 
     .toast-aviso {
       background: var(--card);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--accent);
       color: var(--text);
       border-radius: 14px;
@@ -1088,7 +1097,6 @@
       inset: 0;
       z-index: 60;
       background: rgba(1, 5, 6, 0.88);
-      backdrop-filter: blur(4px);
       display: none;
     }
 
@@ -1201,7 +1209,6 @@
       inset: 0;
       z-index: 70;
       background: rgba(1, 5, 6, 0.88);
-      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1286,46 +1293,75 @@
       line-height: 1.42;
     }
 
-    /* Barra inferior fija de 3 pestañas */
-    .bottom-nav {
+    /* Barra inferior flotante tipo cápsula translúcida (como la imagen) */
+    .bottom-nav-wrap {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: 14px;
       z-index: 30;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .bottom-nav {
+      pointer-events: auto;
+      max-width: 440px;
+      margin: 0 auto;
       background: var(--nav-bg);
+      -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      padding: 8px 14px;
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 999px;
+      padding: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    body.light-mode .bottom-nav {
+      border-color: rgba(5, 150, 105, 0.25);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.15);
     }
 
     .bottom-nav-inner {
-      max-width: 540px;
-      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 4px;
     }
 
     .nav-tab-btn {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      padding: 10px 8px;
+      gap: 3px;
+      padding: 7px 6px;
       border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.72rem;
       font-weight: 700;
+      line-height: 1.1;
       white-space: nowrap;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .nav-tab-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
     }
 
     .nav-tab-btn.active {
-      background: rgba(16, 185, 129, 0.15);
-      border-color: rgba(52, 211, 153, 0.42);
-      color: var(--accent);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26) 0%, rgba(34, 211, 238, 0.22) 100%);
+      border-color: rgba(110, 231, 183, 0.35);
+      color: #6ee7b7;
+    }
+
+    body.light-mode .nav-tab-btn.active {
+      background: rgba(5, 150, 105, 0.14);
+      border-color: rgba(5, 150, 105, 0.3);
+      color: #059669;
     }
   </style>
 </head>
@@ -1606,23 +1642,43 @@
     </div>
   </div>
 
-  <!-- Barra inferior fija de 3 pestañas -->
-  <nav class="bottom-nav" id="tourNav" aria-label="Navegación principal">
-    <div class="bottom-nav-inner">
-      <button type="button" id="tabInicio" class="nav-tab-btn active" onclick="cambiarPestana('inicio')">
-        <span>🏠</span>
-        <span>Inicio</span>
-      </button>
-      <button type="button" id="tabEstadisticas" class="nav-tab-btn" onclick="cambiarPestana('estadisticas')">
-        <span>◔</span>
-        <span>Estadísticas</span>
-      </button>
-      <button type="button" id="tabCalculadora" class="nav-tab-btn" onclick="cambiarPestana('calculadora')">
-        <span>🧮</span>
-        <span>Calculadora</span>
-      </button>
-    </div>
-  </nav>
+  <!-- Barra inferior flotante circular translúcida -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" id="tourNav" aria-label="Navegación principal">
+      <div class="bottom-nav-inner">
+        <button type="button" id="tabInicio" class="nav-tab-btn active" onclick="cambiarPestana('inicio')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20h14V9.5" />
+            <path d="M9.5 20v-6h5v6" />
+          </svg>
+          <span>Inicio</span>
+        </button>
+        <button type="button" id="tabEstadisticas" class="nav-tab-btn" onclick="cambiarPestana('estadisticas')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+            <path d="M22 12A10 10 0 0 0 12 2v10z" />
+          </svg>
+          <span>Estadísticas</span>
+        </button>
+        <button type="button" id="tabCalculadora" class="nav-tab-btn" onclick="cambiarPestana('calculadora')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="3" />
+            <line x1="8" y1="6" x2="16" y2="6" />
+            <line x1="8" y1="11" x2="8.01" y2="11" />
+            <line x1="12" y1="11" x2="12.01" y2="11" />
+            <line x1="16" y1="11" x2="16.01" y2="11" />
+            <line x1="8" y1="15" x2="8.01" y2="15" />
+            <line x1="12" y1="15" x2="12.01" y2="15" />
+            <line x1="16" y1="15" x2="16.01" y2="15" />
+            <line x1="8" y1="19" x2="12" y2="19" />
+            <line x1="16" y1="19" x2="16.01" y2="19" />
+          </svg>
+          <span>Calculadora</span>
+        </button>
+      </div>
+    </nav>
+  </div>
 
   <script>
     const STORAGE_KEY = "contador_personal_v1";
@@ -1957,7 +2013,7 @@
       } else if (pestanaActiva === "calculadora") {
         renderCalculadora();
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
 
     function seleccionarMesCalendario(idx) {
@@ -3050,7 +3106,7 @@
               <circle cx="105" cy="105" r="48" fill="var(--card)" />
             </svg>
             <div class="pie-center-label">
-              <div class="pie-center-sub">${esVistaHistorica ? "Total mes" : "Total mes"}</div>
+              <div class="pie-center-sub">Total mes</div>
               <div class="pie-center-val">${fmtPesos(totalPeriodo)}</div>
             </div>
           </div>
