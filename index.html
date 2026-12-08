@@ -27,6 +27,9 @@
       --amber: #f59e0b;
       --amber-bg: rgba(245, 158, 11, 0.16);
       --amber-text: #fcd34d;
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.16);
+      --cyan-text: #67e8f9;
       --red: #ef4444;
       --red-bg: rgba(239, 68, 68, 0.16);
       --red-text: #fca5a5;
@@ -34,60 +37,12 @@
       --red-border: rgba(248, 113, 113, 0.45);
       --accent: #34d399;
       --accent-cyan: #22d3ee;
-      --btn-text: #02120e;
       --menu-bg: #06110f;
       --menu-border: rgba(52, 211, 153, 0.35);
       --nav-bg: rgba(10, 22, 21, 0.78);
-      --glow-1: rgba(16, 185, 129, 0.14);
-      --glow-2: rgba(34, 211, 238, 0.10);
     }
 
-    body[data-estilo="cian"] {
-      --bg: #030712;
-      --card: #091326;
-      --card-2: #050b18;
-      --hero-bg: linear-gradient(135deg, #0b2545 0%, #091b38 58%, #050d1c 100%);
-      --hero-border: rgba(56, 189, 248, 0.38);
-      --text: #f0f9ff;
-      --muted: #93a8c4;
-      --border: rgba(56, 189, 248, 0.2);
-      --green: #0ea5e9;
-      --green-bg: rgba(14, 165, 233, 0.16);
-      --green-text: #7dd3fc;
-      --accent: #38bdf8;
-      --accent-cyan: #818cf8;
-      --btn-text: #04101c;
-      --menu-bg: #060e1f;
-      --menu-border: rgba(56, 189, 248, 0.35);
-      --nav-bg: rgba(9, 19, 38, 0.82);
-      --glow-1: rgba(56, 189, 248, 0.14);
-      --glow-2: rgba(129, 140, 248, 0.10);
-    }
-
-    body[data-estilo="ambar"] {
-      --bg: #0b0703;
-      --card: #171009;
-      --card-2: #0e0905;
-      --hero-bg: linear-gradient(135deg, #2d1b09 0%, #221308 58%, #100904 100%);
-      --hero-border: rgba(251, 191, 36, 0.36);
-      --text: #fffbeb;
-      --muted: #b8a384;
-      --border: rgba(251, 191, 36, 0.2);
-      --green: #f59e0b;
-      --green-bg: rgba(245, 158, 11, 0.16);
-      --green-text: #fcd34d;
-      --accent: #fbbf24;
-      --accent-cyan: #fb7185;
-      --btn-text: #1a1002;
-      --menu-bg: #120c06;
-      --menu-border: rgba(251, 191, 36, 0.35);
-      --nav-bg: rgba(23, 16, 9, 0.82);
-      --glow-1: rgba(251, 191, 36, 0.14);
-      --glow-2: rgba(251, 113, 133, 0.10);
-    }
-
-    body.light-mode,
-    body[data-estilo="claro"] {
+    body.light-mode {
       --bg: #f1f5f9;
       --card: #ffffff;
       --card-2: #e2e8f0;
@@ -102,6 +57,9 @@
       --amber: #d97706;
       --amber-bg: rgba(245, 158, 11, 0.18);
       --amber-text: #b45309;
+      --cyan: #0284c7;
+      --cyan-bg: rgba(2, 132, 199, 0.14);
+      --cyan-text: #0369a1;
       --red: #dc2626;
       --red-bg: rgba(220, 38, 38, 0.14);
       --red-text: #b91c1c;
@@ -109,12 +67,9 @@
       --red-border: #f87171;
       --accent: #059669;
       --accent-cyan: #0284c7;
-      --btn-text: #ffffff;
       --menu-bg: #ffffff;
       --menu-border: #94a3b8;
-      --nav-bg: rgba(255, 255, 255, 0.86);
-      --glow-1: transparent;
-      --glow-2: transparent;
+      --nav-bg: rgba(255, 255, 255, 0.85);
     }
 
     * {
@@ -128,8 +83,8 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 2%, var(--glow-1), transparent 38%),
-        radial-gradient(circle at 88% 12%, var(--glow-2), transparent 36%);
+        radial-gradient(circle at 15% 2%, rgba(16, 185, 129, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(34, 211, 238, 0.10), transparent 36%);
       color: var(--text);
       padding: 16px;
       padding-bottom: 104px;
@@ -137,8 +92,7 @@
       min-height: 100vh;
     }
 
-    body.light-mode,
-    body[data-estilo="claro"] {
+    body.light-mode {
       background-image: none;
     }
 
@@ -153,12 +107,10 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
     .header-main {
       flex: 1;
-      min-width: 170px;
     }
 
     h1 {
@@ -187,7 +139,7 @@
       font-weight: 800;
       background: var(--green-bg);
       color: var(--green-text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .offline-pill.sin-red {
@@ -200,19 +152,17 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
       flex-shrink: 0;
     }
 
-    .style-btn,
     .theme-btn,
     .help-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 7px 11px;
+      padding: 8px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 700;
       background: var(--card);
       border: 1px solid var(--border);
@@ -220,96 +170,9 @@
       white-space: nowrap;
     }
 
-    .style-btn {
-      background: var(--green-bg);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
     .help-btn {
-      border-color: var(--border);
+      border-color: rgba(52, 211, 153, 0.42);
       color: var(--accent);
-    }
-
-    /* Panel de 4 estilos */
-    .estilos-panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-    }
-
-    .estilos-panel.abierto {
-      display: block;
-    }
-
-    .estilos-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .estilos-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .estilo-card {
-      text-align: left;
-      border-radius: 14px;
-      padding: 10px;
-      background: var(--card-2);
-      border: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .estilo-card.activo {
-      border-color: var(--accent);
-    }
-
-    .estilo-preview {
-      height: 48px;
-      border-radius: 10px;
-      padding: 7px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .preview-barras {
-      display: flex;
-      gap: 4px;
-    }
-
-    .preview-barra {
-      height: 6px;
-      border-radius: 999px;
-      flex: 1;
-    }
-
-    .estilo-nombre {
-      font-size: 0.8rem;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-      width: 100%;
-    }
-
-    .estilo-tag {
-      font-size: 0.66rem;
-      color: var(--accent);
-      font-weight: 800;
     }
 
     .fecha-franja {
@@ -340,7 +203,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .toolbar-menu-wrap {
@@ -399,6 +262,99 @@
       background: var(--red-bg);
     }
 
+    /* Pestañas de 3 ingresos / bolsillos entre Deshacer y Plata disponible */
+    .wallets-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .wallet-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+      min-height: 64px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .wallet-tab.active {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.20) 0%, rgba(10, 20, 19, 0.96) 100%);
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    body.light-mode .wallet-tab.active {
+      background: linear-gradient(180deg, #d1fae5 0%, #ffffff 100%);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .wallet-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .wallet-tab-name {
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.18;
+      word-break: break-word;
+    }
+
+    .wallet-edit-icon {
+      font-size: 0.72rem;
+      opacity: 0.78;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .wallet-tab-amount {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .wallet-tab:not(.active) .wallet-tab-amount {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .wallet-rename-box {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+    }
+
+    .wallet-rename-box input {
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    .wallet-rename-box button {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
     button {
       cursor: pointer;
       border: 1px solid var(--border);
@@ -421,16 +377,16 @@
     }
 
     button.primary {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-cyan) 100%);
-      color: var(--btn-text);
-      border-color: transparent;
+      background: linear-gradient(135deg, #10b981 0%, #0ea5e9 100%);
+      color: #02120e;
+      border-color: rgba(110, 231, 183, 0.5);
       font-weight: 800;
     }
 
     button.success {
-      background: linear-gradient(135deg, var(--green) 0%, var(--accent) 100%);
-      color: var(--btn-text);
-      border-color: transparent;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #02120e;
+      border-color: rgba(110, 231, 183, 0.45);
       font-weight: 800;
     }
 
@@ -438,6 +394,12 @@
       background: var(--amber-bg);
       color: var(--amber-text);
       border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    button.postpone-month {
+      background: var(--cyan-bg);
+      color: var(--cyan-text);
+      border-color: rgba(6, 182, 212, 0.45);
     }
 
     button.danger-soft {
@@ -453,8 +415,8 @@
       align-items: center;
       padding: 13px 16px;
       border-radius: 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #0d1d1b 0%, #081211 100%);
+      border: 1px solid rgba(52, 211, 153, 0.28);
       color: var(--text);
       font-size: 0.94rem;
       font-weight: 700;
@@ -462,10 +424,14 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
+    body.light-mode .toggle-form-btn {
+      background: #ffffff;
+    }
+
     .toggle-form-btn span.plus-badge {
-      background: var(--green-bg);
+      background: rgba(16, 185, 129, 0.16);
       color: var(--accent);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(52, 211, 153, 0.38);
       border-radius: 999px;
       padding: 3px 10px;
       font-size: 0.78rem;
@@ -473,12 +439,16 @@
     }
 
     .card {
-      background: var(--card);
+      background: linear-gradient(180deg, #0d1a19 0%, #081110 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 15px;
       margin-bottom: 16px;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+    }
+
+    body.light-mode .card {
+      background: #ffffff;
     }
 
     .saldo-box {
@@ -487,6 +457,27 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
+    }
+
+    .saldo-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .saldo-header-row label {
+      margin-bottom: 0;
+    }
+
+    .wallet-active-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .saldo-input-row {
@@ -569,7 +560,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
       background: var(--card-2);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: 14px;
       padding: 10px;
     }
@@ -586,6 +577,18 @@
       border: 1px solid rgba(34, 211, 238, 0.35);
     }
 
+    .mes-por-medio-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
     .ultima-cuota-pill {
       display: inline-flex;
       align-items: center;
@@ -595,7 +598,7 @@
       font-weight: 800;
       background: var(--green-bg);
       color: var(--green-text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(16, 185, 129, 0.45);
     }
 
     .otro-gasto-pill {
@@ -618,10 +621,14 @@
     }
 
     .stat {
-      background: var(--card-2);
+      background: rgba(5, 14, 13, 0.78);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 11px 12px;
+    }
+
+    body.light-mode .stat {
+      background: rgba(255, 255, 255, 0.85);
     }
 
     .stat.stat-pagado {
@@ -696,7 +703,7 @@
     .b-green {
       background: var(--green-bg);
       color: var(--green-text);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(16, 185, 129, 0.3);
     }
 
     .b-amber {
@@ -707,7 +714,7 @@
 
     .item {
       position: relative;
-      background: var(--card);
+      background: linear-gradient(180deg, #0d1a19 0%, #081110 100%);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
@@ -717,6 +724,10 @@
       gap: 10px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
       contain: content;
+    }
+
+    body.light-mode .item {
+      background: #ffffff;
     }
 
     .item.paid {
@@ -821,7 +832,7 @@
     }
 
     .dots-menu button.menu-edit:hover {
-      background: var(--card-2);
+      background: rgba(34, 211, 238, 0.14);
     }
 
     .dots-menu button.menu-delete {
@@ -855,7 +866,7 @@
     .venc-verde {
       background: var(--green-bg);
       color: var(--green-text);
-      border-color: var(--border);
+      border-color: rgba(16, 185, 129, 0.35);
     }
 
     .venc-amarillo {
@@ -870,6 +881,7 @@
       border-color: rgba(239, 68, 68, 0.55);
     }
 
+    /* Fila horizontal de 3 botones: Pagado compacto + Pagado y mes siguiente + Pasar al mes siguiente */
     .item-actions {
       display: flex;
       gap: 8px;
@@ -877,9 +889,32 @@
       flex-wrap: wrap;
     }
 
+    .item-actions-triple {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .item-actions-triple button {
+      padding: 8px 8px;
+      font-size: 0.76rem;
+      line-height: 1.15;
+      border-radius: 12px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-actions-triple button.btn-pagado-compact {
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+
     .edit-box {
       background: var(--card-2);
-      border: 1px solid var(--accent);
+      border: 1px solid rgba(52, 211, 153, 0.4);
       border-radius: 14px;
       padding: 10px;
       margin-top: 4px;
@@ -991,7 +1026,7 @@
     .mes-chip.mes-actual {
       background: var(--green-bg);
       color: var(--green-text);
-      border-color: var(--accent);
+      border-color: rgba(16, 185, 129, 0.55);
     }
 
     .mes-chip.seleccionado {
@@ -1083,7 +1118,7 @@
 
     .modo-grafico-btns button.active {
       background: var(--accent);
-      color: var(--btn-text);
+      color: #02120e;
     }
 
     .pie-wrapper {
@@ -1230,14 +1265,14 @@
     }
 
     .calc-btn.op {
-      background: var(--green-bg);
+      background: rgba(34, 211, 238, 0.14);
       color: var(--accent-cyan);
-      border-color: var(--border);
+      border-color: rgba(34, 211, 238, 0.35);
     }
 
     .calc-btn.igual {
       background: var(--green);
-      color: var(--btn-text);
+      color: #02120e;
       border-color: var(--green);
     }
 
@@ -1527,10 +1562,15 @@
       background: var(--nav-bg);
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(52, 211, 153, 0.28);
       border-radius: 999px;
       padding: 6px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    body.light-mode .bottom-nav {
+      border-color: rgba(5, 150, 105, 0.25);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.15);
     }
 
     .bottom-nav-inner {
@@ -1564,13 +1604,19 @@
     }
 
     .nav-tab-btn.active {
-      background: var(--green-bg);
-      border-color: var(--accent);
-      color: var(--accent);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26) 0%, rgba(34, 211, 238, 0.22) 100%);
+      border-color: rgba(110, 231, 183, 0.35);
+      color: #6ee7b7;
+    }
+
+    body.light-mode .nav-tab-btn.active {
+      background: rgba(5, 150, 105, 0.14);
+      border-color: rgba(5, 150, 105, 0.3);
+      color: #059669;
     }
   </style>
 </head>
-<body data-estilo="esmeralda">
+<body>
   <div class="app">
     <header>
       <div class="header-main">
@@ -1581,10 +1627,6 @@
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" class="style-btn" id="btnEstilo" aria-expanded="false" onclick="togglePanelEstilos()">
-          <span>🎨</span>
-          <span>Estilo</span>
-        </button>
         <button type="button" class="help-btn" onclick="abrirModalAyuda()" aria-label="Abrir ayuda y tutorial">
           <span>?</span>
           <span>Ayuda</span>
@@ -1595,14 +1637,6 @@
         </button>
       </div>
     </header>
-
-    <section class="estilos-panel" id="panelEstilos">
-      <div class="estilos-head">
-        <strong style="font-size:0.9rem;">Elegí uno de los 4 estilos</strong>
-        <button type="button" onclick="togglePanelEstilos(false)" style="padding:4px 9px; font-size:0.74rem;">Cerrar ✕</button>
-      </div>
-      <div class="estilos-grid" id="grillaEstilos"></div>
-    </section>
 
     <div class="fecha-franja">
       <div class="fecha-debajo-sub" id="fechaDebajoSub">--</div>
@@ -1636,10 +1670,21 @@
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)" />
     </div>
 
+    <!-- 3 PESTAÑAS INDEPENDIENTES ENTRE DESHACER Y PLATA DISPONIBLE -->
+    <div class="wallets-bar" id="walletsBar" role="tablist" aria-label="Bolsillos o sueldos"></div>
+    <div class="wallet-rename-box" id="walletRenameBox" style="display:none;">
+      <input type="text" id="walletRenameInput" maxlength="28" placeholder="Nombre de la pestaña..." onkeydown="manejarTeclaRenombrarPestana(event)" />
+      <button type="button" class="primary" onclick="guardarNombrePestana()">Guardar</button>
+      <button type="button" onclick="cancelarRenombrarPestana()">Cancelar</button>
+    </div>
+
     <!-- VISTA INICIO -->
     <div id="vistaInicio">
       <section class="card saldo-box" id="tourSaldo">
-        <label for="disponibleInput">Plata disponible hoy ($)</label>
+        <div class="saldo-header-row">
+          <label for="disponibleInput" id="labelDisponiblePestana">Plata disponible hoy ($)</label>
+          <span class="wallet-active-pill" id="pillPestanaActiva">Plata del mes</span>
+        </div>
         <div class="saldo-input-row">
           <input type="number" id="disponibleInput" min="0" step="100" placeholder="Ej: 450000" />
           <button type="button" class="primary" onclick="guardarDisponible()">Actualizar</button>
@@ -1676,7 +1721,7 @@
       </button>
 
       <section class="card" id="panelAgregarGasto" style="display:none;">
-        <div style="font-weight:700; margin-bottom:10px;">Nueva cuenta o gasto</div>
+        <div style="font-weight:700; margin-bottom:10px;">Nueva cuenta o gasto en <span id="formNombrePestana" style="color:var(--accent);">Plata del mes</span></div>
         <form id="gastoForm" class="form-grid" onsubmit="agregarGasto(event)">
           <div class="full">
             <label for="nombre">Concepto</label>
@@ -1720,6 +1765,13 @@
               <label for="cuotaTotal">Total de cuotas</label>
               <input type="number" id="cuotaTotal" min="1" step="1" value="12" placeholder="Ej: 12" />
             </div>
+          </div>
+
+          <div class="full">
+            <label class="checkbox-row" for="mesPorMedio">
+              <input type="checkbox" id="mesPorMedio" />
+              <span>Un mes sí y un mes no (salta 2 meses al renovar)</span>
+            </label>
           </div>
 
           <div class="full item-actions" style="justify-content: stretch;">
@@ -1851,20 +1903,20 @@
 
       <div class="ayuda-lista">
         <div class="ayuda-item">
-          <div class="ayuda-item-titulo">1. Plata disponible y resumen mensual</div>
-          <div class="ayuda-item-texto">Cargá cuánto tenés disponible hoy y tocá <strong>Actualizar</strong>. Abajo ves cuánto falta pagar este mes, lo que ya pagaste y si te sobra o te falta plata.</div>
+          <div class="ayuda-item-titulo">1. Tres pestañas de ingresos independientes</div>
+          <div class="ayuda-item-texto">Usá las 3 pestañas arriba de <strong>Plata disponible</strong> (por ejemplo: <em>Plata del mes</em>, <em>Asignación</em> y <em>Extra / Otro</em>) para separar cada ingreso con sus propias cuentas. Tocá el lápiz <strong>✎</strong> o hacé doble toque para cambiarles el nombre.</div>
         </div>
         <div class="ayuda-item">
-          <div class="ayuda-item-titulo">2. Prioridades (1 a 5) y cuotas</div>
-          <div class="ayuda-item-texto">Ordená tus gastos de <strong>1 (Vital)</strong> a <strong>4 (Postergable)</strong>, o usá <strong>5 (Otros gastos)</strong> para topes/compras sin fecha de vencimiento. Si marcás <em>Es en cuotas</em>, lleva la cuenta de qué cuota vas pagando.</div>
+          <div class="ayuda-item-titulo">2. Prioridades (1 a 5), cuotas y mes por medio</div>
+          <div class="ayuda-item-texto">Ordená tus gastos de <strong>1 (Vital)</strong> a <strong>5 (Otros gastos)</strong>, marcá si va en cuotas o tildá <em>Un mes sí y un mes no</em> para cuentas bimestrales.</div>
         </div>
         <div class="ayuda-item">
-          <div class="ayuda-item-titulo">3. Marcar pagado y Mes siguiente</div>
-          <div class="ayuda-item-texto">Usá <strong>Marcar pagado</strong> para tachar lo abonado, o <strong>Pagado y mes siguiente</strong> para pagar y crear automáticamente la siguiente cuota/vencimiento del mes que viene. A los 15 días pasa solo al historial.</div>
+          <div class="ayuda-item-titulo">3. Pagado, Pagado y mes siguiente, o Pasar al mes siguiente</div>
+          <div class="ayuda-item-texto">Usá <strong>Pagado</strong> para abonar este mes, <strong>Pagado y mes siguiente</strong> para abonar y generar la próxima fecha/cuota, o <strong>Pasar al mes siguiente</strong> para postergar el vencimiento sin cambiar el número de cuota.</div>
         </div>
         <div class="ayuda-item">
-          <div class="ayuda-item-titulo">4. Estilos, modo offline y calculadora</div>
-          <div class="ayuda-item-texto">Elegí entre 4 estilos desde <strong>Estilo</strong>, usá la app sin conexión y revisá las últimas 4 cuentas en la <strong>Calculadora</strong>.</div>
+          <div class="ayuda-item-titulo">4. Uso sin internet, historial de calculadora y respaldos</div>
+          <div class="ayuda-item-texto">Todo queda guardado localmente para usar sin conexión. En la <strong>Calculadora</strong> se guardan las últimas 4 cuentas para volver a usarlas cuando quieras.</div>
         </div>
       </div>
     </div>
@@ -1923,62 +1975,78 @@
       "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
     ];
 
-    const ESTILOS_APP = [
-      { id: "esmeralda", nombre: "Estilo 1 · Esmeralda", bg: "#020607", hero: "#0d2b25", acento: "#34d399", acento2: "#22d3ee" },
-      { id: "cian", nombre: "Estilo 2 · Cian Nocturno", bg: "#030712", hero: "#0b2545", acento: "#38bdf8", acento2: "#818cf8" },
-      { id: "ambar", nombre: "Estilo 3 · Ámbar Cálido", bg: "#0b0703", hero: "#2d1b09", acento: "#fbbf24", acento2: "#fb7185" },
-      { id: "claro", nombre: "Estilo 4 · Papel Claro", bg: "#f1f5f9", hero: "#d1fae5", acento: "#059669", acento2: "#0284c7" }
-    ];
-
     const PASOS_TUTORIAL = [
+      {
+        targetId: "walletsBar",
+        pestana: "inicio",
+        titulo: "1. Tus 3 pestañas de sueldos o ingresos",
+        desc: "Acá podés separar cada ingreso (por ejemplo: Plata del mes, Asignación y Extra / Otro). Cada pestaña tiene su propia plata disponible y sus propias cuentas. Tocá ✎ para cambiarle el nombre."
+      },
       {
         targetId: "tourSaldo",
         pestana: "inicio",
-        titulo: "1. Tu plata disponible y el resumen del mes",
-        desc: "Escribí acá la plata que tenés disponible hoy y tocá Actualizar. Debajo vas a ver cuánto te falta pagar este mes, lo ya pagado y si te sobra o te falta plata."
-      },
-      {
-        targetId: "tourAgregar",
-        pestana: "inicio",
-        titulo: "2. Agregar cuentas, prioridades y cuotas",
-        desc: "Tocá este botón para cargar un gasto o cuenta. Elegí la prioridad (1 vital, 2 vencimientos/cuotas, 3 casa/necesario, 4 postergable o 5 otros gastos sin vencimiento) y marcá si va en cuotas."
+        titulo: "2. Plata disponible y resumen de la pestaña",
+        desc: "Escribí cuánto tenés disponible en la pestaña elegida y tocá Actualizar. Debajo ves cuánto falta pagar este mes, lo ya pagado y si te sobra o te falta plata."
       },
       {
         targetId: "tourListas",
         pestana: "inicio",
-        titulo: "3. Listas de este mes, pagos y mes siguiente",
-        desc: "Acá ves lo que toca pagar en orden. Podés tocar Marcar pagado o Pagado y mes siguiente (que pasa sola la cuota y suma 1 mes). Lo pagado queda 15 días y luego pasa al historial."
+        titulo: "3. Pagado, Pagado y mes siguiente o Pasar al mes siguiente",
+        desc: "Cada cuenta tiene los 3 botones en fila: Pagado, Pagado y mes siguiente (avanza cuota y suma 1 o 2 meses) y Pasar al mes siguiente (posterga al mes que viene sin tocar cuotas)."
       },
       {
         targetId: "tourNav",
         pestana: "inicio",
-        titulo: "4. Estilos, estadísticas y calculadora",
-        desc: "Arriba tenés Estilo para elegir entre 4 temas, Ayuda y Deshacer. Abajo tenés Inicio, Estadísticas y la Calculadora con las últimas 4 cuentas."
+        titulo: "4. Deshacer, respaldos, Estadísticas y Calculadora",
+        desc: "Arriba tenés Deshacer y el menú ⋮ para exportar/importar copias. Abajo podés pasar a Estadísticas o usar la Calculadora y mandar el monto directo al gasto."
       }
     ];
 
     const ejemploData = {
       tema: "dark",
-      estilo: "esmeralda",
-      disponible: 250000,
-      historialMensual: {},
+      pestanaActivaId: "w1",
       historialCalculadora: [],
-      gastos: [
-        { id: 1, nombre: "Naranja X", monto: 65000, vencimiento: "2026-12-10", prioridad: 2, esCuota: true, cuotaActual: 1, cuotaTotal: 6, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 2, nombre: "MercadoPago", monto: 48000, vencimiento: "2026-12-12", prioridad: 2, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 3, nombre: "Alimento perros + comida básica", monto: 85000, vencimiento: "2026-12-08", prioridad: 1, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 4, nombre: "Internet / Fibra", monto: 38000, vencimiento: "2026-12-14", prioridad: 1, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 5, nombre: "Supermercado (tope)", monto: 100000, vencimiento: "", prioridad: 5, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 6, nombre: "Materiales obra / arreglos", monto: 75000, vencimiento: "2026-12-22", prioridad: 3, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
-        { id: 7, nombre: "Gustos / compras no urgentes", monto: 45000, vencimiento: "2026-12-28", prioridad: 4, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null }
+      pestanas: [
+        {
+          id: "w1",
+          nombre: "Plata del mes",
+          disponible: 250000,
+          historialMensual: {},
+          gastos: [
+            { id: 1, nombre: "Naranja X", monto: 65000, vencimiento: "2026-12-10", prioridad: 2, esCuota: true, cuotaActual: 1, cuotaTotal: 6, mesPorMedio: false, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+            { id: 2, nombre: "MercadoPago", monto: 48000, vencimiento: "2026-12-12", prioridad: 2, esCuota: false, cuotaActual: null, cuotaTotal: null, mesPorMedio: false, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+            { id: 3, nombre: "Alimento perros + comida básica", monto: 85000, vencimiento: "2026-12-08", prioridad: 1, esCuota: false, cuotaActual: null, cuotaTotal: null, mesPorMedio: false, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+            { id: 4, nombre: "Internet / Fibra", monto: 38000, vencimiento: "2026-12-14", prioridad: 1, esCuota: false, cuotaActual: null, cuotaTotal: null, mesPorMedio: false, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+            { id: 5, nombre: "Supermercado (tope)", monto: 100000, vencimiento: "", prioridad: 5, esCuota: false, cuotaActual: null, cuotaTotal: null, mesPorMedio: false, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null }
+          ]
+        },
+        {
+          id: "w2",
+          nombre: "Asignación",
+          disponible: 95000,
+          historialMensual: {},
+          gastos: [
+            { id: 201, nombre: "Ropa / calzado", monto: 42000, vencimiento: "2026-12-15", prioridad: 3, esCuota: false, cuotaActual: null, cuotaTotal: null, mesPorMedio: false, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
+            { id: 202, nombre: "Garrafa / agua (mes por medio)", monto: 28000, vencimiento: "2026-12-20", prioridad: 1, esCuota: false, cuotaActual: null, cuotaTotal: null, mesPorMedio: true, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null }
+          ]
+        },
+        {
+          id: "w3",
+          nombre: "Extra / Otro",
+          disponible: 60000,
+          historialMensual: {},
+          gastos: [
+            { id: 301, nombre: "Materiales obra / arreglos", monto: 35000, vencimiento: "2026-12-22", prioridad: 3, esCuota: false, cuotaActual: null, cuotaTotal: null, mesPorMedio: false, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null }
+          ]
+        }
       ]
     };
 
     let editandoId = null;
     let menuAbiertoId = null;
     let menuCopiasAbierto = false;
-    let panelEstilosAbierto = false;
     let formularioAbierto = false;
+    let renombrandoPestanaId = null;
     let avisoCuotaMsg = "";
     let alertaOcultaClave = null;
     let pestanaActiva = "inicio";
@@ -1998,6 +2066,84 @@
     let calcOperadorPendiente = null;
     let calcReiniciarSiguiente = false;
     let calcTextoExpr = "";
+
+    function getPestanaActual() {
+      if (!Array.isArray(state.pestanas) || !state.pestanas.length) {
+        state.pestanas = structuredClone(ejemploData.pestanas);
+      }
+      const encontrada = state.pestanas.find(p => p.id === state.pestanaActivaId);
+      if (encontrada) return encontrada;
+      state.pestanaActivaId = state.pestanas[0].id;
+      return state.pestanas[0];
+    }
+
+    function seleccionarPestana(id) {
+      if (state.pestanaActivaId === id) return;
+      state.pestanaActivaId = id;
+      editandoId = null;
+      menuAbiertoId = null;
+      renombrandoPestanaId = null;
+      alertaOcultaClave = null;
+      mesSeleccionadoIdx = null;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function abrirRenombrarPestana(id, event) {
+      if (event) event.stopPropagation();
+      const target = state.pestanas.find(p => p.id === id);
+      if (!target) return;
+      if (state.pestanaActivaId !== id) {
+        state.pestanaActivaId = id;
+      }
+      renombrandoPestanaId = id;
+      render();
+      setTimeout(() => {
+        const inp = document.getElementById("walletRenameInput");
+        if (inp) {
+          inp.value = target.nombre;
+          inp.focus();
+          inp.select();
+        }
+      }, 20);
+    }
+
+    function manejarTeclaRenombrarPestana(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        guardarNombrePestana();
+      } else if (event.key === "Escape") {
+        event.preventDefault();
+        cancelarRenombrarPestana();
+      }
+    }
+
+    function guardarNombrePestana() {
+      if (!renombrandoPestanaId) return;
+      const target = state.pestanas.find(p => p.id === renombrandoPestanaId);
+      const inp = document.getElementById("walletRenameInput");
+      if (!target || !inp) {
+        renombrandoPestanaId = null;
+        render();
+        return;
+      }
+      const nuevoNombre = inp.value.trim();
+      if (!nuevoNombre) {
+        alert("Escribí un nombre para la pestaña.");
+        return;
+      }
+      if (nuevoNombre !== target.nombre) {
+        registrarUndo(`renombrar pestaña a "${nuevoNombre}"`);
+        target.nombre = nuevoNombre;
+      }
+      renombrandoPestanaId = null;
+      guardarEstado();
+    }
+
+    function cancelarRenombrarPestana() {
+      renombrandoPestanaId = null;
+      render();
+    }
 
     function actualizarIndicadorConexion() {
       const pill = document.getElementById("estadoConexionPill");
@@ -2064,9 +2210,7 @@
       }
       menuAbiertoId = null;
       menuCopiasAbierto = false;
-      panelEstilosAbierto = false;
       actualizarEstadoMenuCopias();
-      renderPanelEstilos();
       cerrarModalAyuda();
       tutorialActivo = true;
       pasoTutorialActual = 0;
@@ -2103,9 +2247,7 @@
     function abrirModalAyuda() {
       menuAbiertoId = null;
       menuCopiasAbierto = false;
-      panelEstilosAbierto = false;
       actualizarEstadoMenuCopias();
-      renderPanelEstilos();
       const modal = document.getElementById("ayudaModalBackdrop");
       if (modal) {
         modal.classList.add("active");
@@ -2126,7 +2268,7 @@
     }
 
     function configurarSoporteInstalablePWA() {
-      const esClaro = state?.tema === "light" || state?.estilo === "claro";
+      const esClaro = state?.tema === "light";
       const bgColor = esClaro ? "#f1f5f9" : "#020607";
       const manifestObj = {
         name: "Contador Personal",
@@ -2248,10 +2390,6 @@
           cerrarModalAyuda();
           return;
         }
-        if (panelEstilosAbierto) {
-          togglePanelEstilos(false);
-          return;
-        }
       }
       if (tutorialActivo) {
         if (e.key === "ArrowRight") pasoTutorialSiguiente();
@@ -2341,6 +2479,7 @@
       editandoId = null;
       menuAbiertoId = null;
       menuCopiasAbierto = false;
+      renombrandoPestanaId = null;
       avisoCuotaMsg = "";
       alertaOcultaClave = null;
       state = ultimo.snapshot;
@@ -2360,59 +2499,8 @@
         : "No hay cambios para deshacer";
     }
 
-    function togglePanelEstilos(forzar) {
-      panelEstilosAbierto = typeof forzar === "boolean" ? forzar : !panelEstilosAbierto;
-      renderPanelEstilos();
-    }
-
-    function renderPanelEstilos() {
-      const panel = document.getElementById("panelEstilos");
-      const btn = document.getElementById("btnEstilo");
-      if (panel) panel.classList.toggle("abierto", panelEstilosAbierto);
-      if (btn) btn.setAttribute("aria-expanded", String(panelEstilosAbierto));
-
-      const grilla = document.getElementById("grillaEstilos");
-      if (!grilla) return;
-
-      const actual = state.estilo || "esmeralda";
-      grilla.innerHTML = ESTILOS_APP.map((est) => {
-        const activa = est.id === actual;
-        return `
-          <button
-            type="button"
-            class="estilo-card ${activa ? "activo" : ""}"
-            onclick="seleccionarEstiloApp('${est.id}')"
-          >
-            <div class="estilo-preview" style="background:${est.hero};">
-              <div style="width:45%; height:5px; border-radius:999px; background:${est.acento};"></div>
-              <div class="preview-barras">
-                <span class="preview-barra" style="background:${est.acento};"></span>
-                <span class="preview-barra" style="background:${est.acento2};"></span>
-                <span class="preview-barra" style="background:${est.bg};"></span>
-              </div>
-            </div>
-            <div class="estilo-nombre">
-              <span>${escapeHtml(est.nombre)}</span>
-              ${activa ? `<span class="estilo-tag">Activo</span>` : ""}
-            </div>
-          </button>
-        `;
-      }).join("");
-    }
-
-    function seleccionarEstiloApp(estiloId) {
-      if (!ESTILOS_APP.some(e => e.id === estiloId)) return;
-      state.estilo = estiloId;
-      state.tema = estiloId === "claro" ? "light" : "dark";
-      aplicarTema();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      render();
-    }
-
     function aplicarTema() {
-      const estiloId = ESTILOS_APP.some(e => e.id === state.estilo) ? state.estilo : "esmeralda";
-      const esClaro = state.tema === "light" || estiloId === "claro";
-      document.body.setAttribute("data-estilo", estiloId);
+      const esClaro = state.tema === "light";
       document.body.classList.toggle("light-mode", esClaro);
       const icono = document.getElementById("iconoTema");
       const texto = document.getElementById("textoTema");
@@ -2420,21 +2508,12 @@
       if (icono) icono.textContent = esClaro ? "🌙" : "☀️";
       if (texto) texto.textContent = esClaro ? "Modo oscuro" : "Modo claro";
       if (metaTheme) metaTheme.setAttribute("content", esClaro ? "#f1f5f9" : "#020607");
-      renderPanelEstilos();
     }
 
     function toggleTema() {
-      const esClaroAhora = document.body.classList.contains("light-mode");
-      if (esClaroAhora) {
-        state.tema = "dark";
-        state.estilo = state.estilo === "claro" ? "esmeralda" : (state.estilo || "esmeralda");
-      } else {
-        state.tema = "light";
-        state.estilo = "claro";
-      }
+      state.tema = state.tema === "light" ? "dark" : "light";
       aplicarTema();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      render();
     }
 
     function mostrarAvisoCuota(mensaje) {
@@ -2585,16 +2664,16 @@
       return `${y}-${String(m).padStart(2, "0")}`;
     }
 
-    function archivarGastoEnHistorial(gasto) {
-      if (!state.historialMensual || typeof state.historialMensual !== "object") {
-        state.historialMensual = {};
+    function archivarGastoEnHistorial(gasto, pestana = getPestanaActual()) {
+      if (!pestana.historialMensual || typeof pestana.historialMensual !== "object") {
+        pestana.historialMensual = {};
       }
       const fechaRef = gasto.pagadoEn || gasto.vencimiento || fechaHoyISO();
       const claveMes = claveMesDesdeFecha(fechaRef);
-      if (!Array.isArray(state.historialMensual[claveMes])) {
-        state.historialMensual[claveMes] = [];
+      if (!Array.isArray(pestana.historialMensual[claveMes])) {
+        pestana.historialMensual[claveMes] = [];
       }
-      state.historialMensual[claveMes].push({
+      pestana.historialMensual[claveMes].push({
         id: `${gasto.id}-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
         nombre: gasto.nombre,
         monto: Number(gasto.monto) || 0,
@@ -2616,6 +2695,7 @@
       return {
         esMesSiguiente: estaPagado ? false : Boolean(g.esMesSiguiente),
         idMesSiguienteGenerado: g.idMesSiguienteGenerado || null,
+        mesPorMedio: Boolean(g.mesPorMedio),
         pagado: estaPagado,
         pagadoEn: estaPagado ? (g.pagadoEn || fechaHoyISO()) : null,
         ...g,
@@ -2627,49 +2707,64 @@
       };
     }
 
+    function normalizarPestana(p, idx = 0) {
+      const defaults = ["Plata del mes", "Asignación", "Extra / Otro"];
+      return {
+        id: String(p?.id || `w${idx + 1}`),
+        nombre: String(p?.nombre || defaults[idx] || `Pestaña ${idx + 1}`).trim() || (defaults[idx] || `Pestaña ${idx + 1}`),
+        disponible: Number(p?.disponible) || 0,
+        historialMensual: (p?.historialMensual && typeof p.historialMensual === "object")
+          ? p.historialMensual
+          : {},
+        gastos: Array.isArray(p?.gastos) ? p.gastos.map(normalizarGasto) : []
+      };
+    }
+
     function aplicarAutomatizacionTemporal() {
       const hoy = getInicioDiaLocal(new Date());
       let huboCambios = false;
-
-      if (!state.historialMensual || typeof state.historialMensual !== "object") {
-        state.historialMensual = {};
-        huboCambios = true;
-      }
 
       if (!Array.isArray(state.historialCalculadora)) {
         state.historialCalculadora = [];
         huboCambios = true;
       }
 
-      if (!ESTILOS_APP.some(e => e.id === state.estilo)) {
-        state.estilo = state.tema === "light" ? "claro" : "esmeralda";
+      if (!Array.isArray(state.pestanas) || !state.pestanas.length) {
+        state.pestanas = structuredClone(ejemploData.pestanas);
         huboCambios = true;
       }
 
-      const restantes = [];
-      for (const g of state.gastos) {
-        if (g.pagado) {
-          if (!g.pagadoEn) {
-            g.pagadoEn = fechaHoyISO();
-            huboCambios = true;
-          }
-          const diasPagado = diasTranscurridosDesde(g.pagadoEn);
-          if (diasPagado >= DIAS_RETENCION_PAGADO) {
-            archivarGastoEnHistorial(g);
-            huboCambios = true;
-            continue;
-          }
+      for (const pest of state.pestanas) {
+        if (!pest.historialMensual || typeof pest.historialMensual !== "object") {
+          pest.historialMensual = {};
+          huboCambios = true;
         }
-        restantes.push(g);
-      }
-      state.gastos = restantes;
 
-      for (const g of state.gastos) {
-        if (!g.pagado && g.esMesSiguiente && g.vencimiento) {
-          const vence = parseFechaLocal(g.vencimiento);
-          if (vence && vence <= hoy) {
-            g.esMesSiguiente = false;
-            huboCambios = true;
+        const restantes = [];
+        for (const g of pest.gastos) {
+          if (g.pagado) {
+            if (!g.pagadoEn) {
+              g.pagadoEn = fechaHoyISO();
+              huboCambios = true;
+            }
+            const diasPagado = diasTranscurridosDesde(g.pagadoEn);
+            if (diasPagado >= DIAS_RETENCION_PAGADO) {
+              archivarGastoEnHistorial(g, pest);
+              huboCambios = true;
+              continue;
+            }
+          }
+          restantes.push(g);
+        }
+        pest.gastos = restantes;
+
+        for (const g of pest.gastos) {
+          if (!g.pagado && g.esMesSiguiente && g.vencimiento) {
+            const vence = parseFechaLocal(g.vencimiento);
+            if (vence && vence <= hoy) {
+              g.esMesSiguiente = false;
+              huboCambios = true;
+            }
           }
         }
       }
@@ -2679,28 +2774,53 @@
       }
     }
 
+    function migrarDesdeFormatoAnterior(parsed) {
+      const pestanasBase = [
+        normalizarPestana({
+          id: "w1",
+          nombre: "Plata del mes",
+          disponible: Number(parsed.disponible) || 0,
+          historialMensual: parsed.historialMensual || {},
+          gastos: Array.isArray(parsed.gastos) ? parsed.gastos : []
+        }, 0),
+        normalizarPestana({ id: "w2", nombre: "Asignación", disponible: 0, historialMensual: {}, gastos: [] }, 1),
+        normalizarPestana({ id: "w3", nombre: "Extra / Otro", disponible: 0, historialMensual: {}, gastos: [] }, 2)
+      ];
+
+      return {
+        tema: parsed.tema === "light" ? "light" : "dark",
+        pestanaActivaId: "w1",
+        historialCalculadora: Array.isArray(parsed.historialCalculadora)
+          ? parsed.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
+          : [],
+        pestanas: pestanasBase
+      };
+    }
+
     function cargarEstado() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.gastos)) {
-            const temaVal = parsed.tema === "light" ? "light" : "dark";
-            const estiloVal = ESTILOS_APP.some(e => e.id === parsed.estilo)
-              ? parsed.estilo
-              : (temaVal === "light" ? "claro" : "esmeralda");
+          if (parsed && Array.isArray(parsed.pestanas) && parsed.pestanas.length > 0) {
+            const pestanasNorm = parsed.pestanas.slice(0, 3).map((p, idx) => normalizarPestana(p, idx));
+            while (pestanasNorm.length < 3) {
+              pestanasNorm.push(normalizarPestana({}, pestanasNorm.length));
+            }
+            const activaId = pestanasNorm.some(p => p.id === parsed.pestanaActivaId)
+              ? parsed.pestanaActivaId
+              : pestanasNorm[0].id;
             return {
-              tema: temaVal,
-              estilo: estiloVal,
-              disponible: Number(parsed.disponible) || 0,
-              historialMensual: (parsed.historialMensual && typeof parsed.historialMensual === "object")
-                ? parsed.historialMensual
-                : {},
+              tema: parsed.tema === "light" ? "light" : "dark",
+              pestanaActivaId: activaId,
               historialCalculadora: Array.isArray(parsed.historialCalculadora)
                 ? parsed.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
                 : [],
-              gastos: parsed.gastos.map(normalizarGasto)
+              pestanas: pestanasNorm
             };
+          }
+          if (parsed && Array.isArray(parsed.gastos)) {
+            return migrarDesdeFormatoAnterior(parsed);
           }
         }
       } catch (e) {}
@@ -2784,7 +2904,7 @@
       };
     }
 
-    function sumarUnMesMismoDia(fechaStr) {
+    function sumarMesesMismoDia(fechaStr, cantidadMeses = 1) {
       if (!fechaStr) return "";
       const partes = String(fechaStr).split("-");
       if (partes.length !== 3) return fechaStr;
@@ -2795,8 +2915,9 @@
 
       if (!anio || !mes || !dia) return fechaStr;
 
-      const nuevoAnio = mes === 12 ? anio + 1 : anio;
-      const nuevoMes = mes === 12 ? 1 : mes + 1;
+      const totalMeses = (anio * 12 + (mes - 1)) + Math.max(1, Number(cantidadMeses) || 1);
+      const nuevoAnio = Math.floor(totalMeses / 12);
+      const nuevoMes = (totalMeses % 12) + 1;
 
       const ultimoDiaMesSiguiente = new Date(nuevoAnio, nuevoMes, 0).getDate();
       const diaAjustado = Math.min(dia, ultimoDiaMesSiguiente);
@@ -2824,21 +2945,24 @@
     }
 
     function guardarDisponible() {
+      const pest = getPestanaActual();
       const val = Number(document.getElementById("disponibleInput").value);
       const nuevoSaldo = isNaN(val) || val < 0 ? 0 : val;
-      if (nuevoSaldo === Number(state.disponible)) return;
-      registrarUndo("actualizar disponible");
-      state.disponible = nuevoSaldo;
+      if (nuevoSaldo === Number(pest.disponible)) return;
+      registrarUndo(`actualizar disponible en "${pest.nombre}"`);
+      pest.disponible = nuevoSaldo;
       guardarEstado();
     }
 
     function agregarGasto(e) {
       e.preventDefault();
+      const pest = getPestanaActual();
       const nombre = document.getElementById("nombre").value.trim();
       const monto = Number(document.getElementById("monto").value);
       const prioridad = Number(document.getElementById("prioridad").value);
       const sinVenc = esOtroGasto(prioridad);
       const vencimiento = sinVenc ? "" : document.getElementById("vencimiento").value;
+      const mesPorMedio = Boolean(document.getElementById("mesPorMedio")?.checked);
 
       const esCuota = Boolean(document.getElementById("esCuota").checked);
       let cuotaActual = null;
@@ -2856,7 +2980,7 @@
       }
 
       registrarUndo(`agregar "${nombre}"`);
-      state.gastos.push({
+      pest.gastos.push({
         id: Date.now(),
         nombre,
         monto,
@@ -2865,6 +2989,7 @@
         esCuota,
         cuotaActual,
         cuotaTotal,
+        mesPorMedio,
         pagado: false,
         pagadoEn: null,
         esMesSiguiente: false,
@@ -2902,7 +3027,8 @@
     }
 
     function guardarEdicion(id) {
-      const item = state.gastos.find(g => g.id === id);
+      const pest = getPestanaActual();
+      const item = pest.gastos.find(g => g.id === id);
       if (!item) return;
 
       const nombreInput = document.getElementById(`edit-nombre-${id}`);
@@ -2912,6 +3038,7 @@
       const esCuotaInput = document.getElementById(`edit-cuota-${id}`);
       const cuotaActualInput = document.getElementById(`edit-cuota-actual-${id}`);
       const cuotaTotalInput = document.getElementById(`edit-cuota-total-${id}`);
+      const mesPorMedioInput = document.getElementById(`edit-mes-por-medio-${id}`);
 
       const nuevoNombre = nombreInput ? nombreInput.value.trim() : item.nombre;
       const nuevoMonto = montoInput ? Number(montoInput.value) : item.monto;
@@ -2944,6 +3071,7 @@
       item.esCuota = esCuota;
       item.cuotaActual = cuotaActual;
       item.cuotaTotal = cuotaTotal;
+      item.mesPorMedio = Boolean(mesPorMedioInput?.checked);
 
       editandoId = null;
       guardarEstado();
@@ -2951,7 +3079,8 @@
 
     function togglePagado(id) {
       menuAbiertoId = null;
-      const item = state.gastos.find(g => g.id === id);
+      const pest = getPestanaActual();
+      const item = pest.gastos.find(g => g.id === id);
       if (!item) return;
 
       const vaAPagar = !item.pagado;
@@ -2966,7 +3095,7 @@
         }
       } else {
         if (item.idMesSiguienteGenerado != null) {
-          state.gastos = state.gastos.filter(g => g.id !== item.idMesSiguienteGenerado);
+          pest.gastos = pest.gastos.filter(g => g.id !== item.idMesSiguienteGenerado);
           item.idMesSiguienteGenerado = null;
         }
         item.pagadoEn = null;
@@ -2981,7 +3110,8 @@
 
     function pagadoYMesSiguiente(id) {
       menuAbiertoId = null;
-      const item = state.gastos.find(g => g.id === id);
+      const pest = getPestanaActual();
+      const item = pest.gastos.find(g => g.id === id);
       if (!item || item.pagado) return;
 
       registrarUndo(`pagar y pasar "${item.nombre}"`);
@@ -2993,7 +3123,7 @@
 
       if (infoCuotaSig.completada) {
         if (item.idMesSiguienteGenerado != null) {
-          state.gastos = state.gastos.filter(g => g.id !== item.idMesSiguienteGenerado);
+          pest.gastos = pest.gastos.filter(g => g.id !== item.idMesSiguienteGenerado);
           item.idMesSiguienteGenerado = null;
         }
         mostrarAvisoCuota(`¡Última cuota completada (${item.cuotaTotal} de ${item.cuotaTotal}) en "${item.nombre}"! Ya no se pasa al mes siguiente.`);
@@ -3002,9 +3132,10 @@
         return;
       }
 
-      const nuevaFecha = item.vencimiento ? sumarUnMesMismoDia(item.vencimiento) : "";
+      const saltoMeses = item.mesPorMedio ? 2 : 1;
+      const nuevaFecha = item.vencimiento ? sumarMesesMismoDia(item.vencimiento, saltoMeses) : "";
       const copiaExistente = item.idMesSiguienteGenerado != null
-        ? state.gastos.find(g => g.id === item.idMesSiguienteGenerado)
+        ? pest.gastos.find(g => g.id === item.idMesSiguienteGenerado)
         : null;
 
       if (copiaExistente) {
@@ -3015,12 +3146,13 @@
         copiaExistente.esCuota = infoCuotaSig.esCuota;
         copiaExistente.cuotaActual = infoCuotaSig.cuotaActual;
         copiaExistente.cuotaTotal = infoCuotaSig.cuotaTotal;
+        copiaExistente.mesPorMedio = Boolean(item.mesPorMedio);
         copiaExistente.pagado = false;
         copiaExistente.pagadoEn = null;
         copiaExistente.esMesSiguiente = true;
       } else {
         const nuevoId = Date.now() + Math.floor(Math.random() * 1000);
-        state.gastos.push({
+        pest.gastos.push({
           id: nuevoId,
           nombre: item.nombre,
           monto: item.monto,
@@ -3029,12 +3161,17 @@
           esCuota: infoCuotaSig.esCuota,
           cuotaActual: infoCuotaSig.cuotaActual,
           cuotaTotal: infoCuotaSig.cuotaTotal,
+          mesPorMedio: Boolean(item.mesPorMedio),
           pagado: false,
           pagadoEn: null,
           esMesSiguiente: true,
           idMesSiguienteGenerado: null
         });
         item.idMesSiguienteGenerado = nuevoId;
+      }
+
+      if (item.mesPorMedio) {
+        mostrarAvisoCuota(`"${item.nombre}" está configurado un mes sí y un mes no: el próximo vencimiento quedó agendado dentro de 2 meses.`);
       }
 
       if (editandoId === id) {
@@ -3044,12 +3181,38 @@
       guardarEstado();
     }
 
+    function postergarAlMesSiguiente(id) {
+      menuAbiertoId = null;
+      const pest = getPestanaActual();
+      const item = pest.gastos.find(g => g.id === id);
+      if (!item || item.pagado) return;
+
+      registrarUndo(`pasar al mes siguiente "${item.nombre}"`);
+      if (item.vencimiento) {
+        item.vencimiento = sumarMesesMismoDia(item.vencimiento, 1);
+      }
+      item.esMesSiguiente = true;
+
+      if (editandoId === id) {
+        editandoId = null;
+      }
+
+      if (item.esCuota && item.cuotaTotal) {
+        mostrarAvisoCuota(`Se pasó "${item.nombre}" al mes siguiente manteniendo intacta la cuota ${item.cuotaActual} de ${item.cuotaTotal}.`);
+      } else {
+        mostrarAvisoCuota(`Se pasó "${item.nombre}" al mes siguiente sin marcarlo como pagado.`);
+      }
+
+      guardarEstado();
+    }
+
     function nuevoMesLimpiarPagados() {
       menuAbiertoId = null;
       editandoId = null;
-      const pagadosActuales = state.gastos.filter(g => g.pagado);
+      const pest = getPestanaActual();
+      const pagadosActuales = pest.gastos.filter(g => g.pagado);
       const cantidadPagados = pagadosActuales.length;
-      const cantidadSiguiente = state.gastos.filter(g => !g.pagado && g.esMesSiguiente).length;
+      const cantidadSiguiente = pest.gastos.filter(g => !g.pagado && g.esMesSiguiente).length;
 
       if (cantidadPagados === 0 && cantidadSiguiente === 0) {
         alert("No hay ítems pagados para archivar ni cuentas en Mes siguiente para pasar.");
@@ -3057,16 +3220,16 @@
       }
 
       const ok = confirm(
-        `¿Iniciar nuevo mes?\n• Se archivarán ${cantidadPagados} cuenta(s)/gasto(s) ya pagados en el historial del mes.\n• ${cantidadSiguiente} ítem(s) de "Mes siguiente" pasarán a este mes.`
+        `¿Iniciar nuevo mes en "${pest.nombre}"?\n• Se archivarán ${cantidadPagados} cuenta(s)/gasto(s) ya pagados en el historial del mes.\n• ${cantidadSiguiente} ítem(s) de "Mes siguiente" pasarán a este mes.`
       );
       if (!ok) return;
 
-      registrarUndo("nuevo mes / archivar pagados");
+      registrarUndo(`nuevo mes / archivar pagados en "${pest.nombre}"`);
       for (const pagadoItem of pagadosActuales) {
-        archivarGastoEnHistorial(pagadoItem);
+        archivarGastoEnHistorial(pagadoItem, pest);
       }
 
-      state.gastos = state.gastos
+      pest.gastos = pest.gastos
         .filter(g => !g.pagado)
         .map(g => ({
           ...g,
@@ -3079,7 +3242,8 @@
 
     function pasarAEsteMes(id) {
       menuAbiertoId = null;
-      const item = state.gastos.find(g => g.id === id);
+      const pest = getPestanaActual();
+      const item = pest.gastos.find(g => g.id === id);
       if (!item) return;
       registrarUndo(`pasar "${item.nombre}" a este mes`);
       item.esMesSiguiente = false;
@@ -3088,13 +3252,14 @@
 
     function borrarGasto(id) {
       menuAbiertoId = null;
-      const item = state.gastos.find(g => g.id === id);
+      const pest = getPestanaActual();
+      const item = pest.gastos.find(g => g.id === id);
       if (!item) return;
       registrarUndo(`borrar "${item.nombre}"`);
       if (item.idMesSiguienteGenerado != null) {
-        state.gastos = state.gastos.filter(g => g.id !== id && g.id !== item.idMesSiguienteGenerado);
+        pest.gastos = pest.gastos.filter(g => g.id !== id && g.id !== item.idMesSiguienteGenerado);
       } else {
-        state.gastos = state.gastos.filter(g => g.id !== id);
+        pest.gastos = pest.gastos.filter(g => g.id !== id);
       }
       if (editandoId === id) {
         editandoId = null;
@@ -3107,15 +3272,13 @@
       editandoId = null;
       menuAbiertoId = null;
       menuCopiasAbierto = false;
-      panelEstilosAbierto = false;
+      renombrandoPestanaId = null;
       avisoCuotaMsg = "";
       alertaOcultaClave = null;
       mesSeleccionadoIdx = null;
       const temaActual = state.tema;
-      const estiloActual = state.estilo;
       state = structuredClone(ejemploData);
       state.tema = temaActual;
-      state.estilo = estiloActual;
       aplicarTema();
       guardarEstado();
     }
@@ -3137,31 +3300,35 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (parsed && Array.isArray(parsed.gastos)) {
+          if (parsed && (Array.isArray(parsed.pestanas) || Array.isArray(parsed.gastos))) {
             registrarUndo("importar copia");
             editandoId = null;
             menuAbiertoId = null;
             menuCopiasAbierto = false;
-            panelEstilosAbierto = false;
+            renombrandoPestanaId = null;
             avisoCuotaMsg = "";
             alertaOcultaClave = null;
             mesSeleccionadoIdx = null;
-            const temaVal = parsed.tema === "light" ? "light" : (state.tema || "dark");
-            const estiloVal = ESTILOS_APP.some(e => e.id === parsed.estilo)
-              ? parsed.estilo
-              : (temaVal === "light" ? "claro" : (state.estilo || "esmeralda"));
-            state = {
-              tema: temaVal,
-              estilo: estiloVal,
-              disponible: Number(parsed.disponible) || 0,
-              historialMensual: (parsed.historialMensual && typeof parsed.historialMensual === "object")
-                ? parsed.historialMensual
-                : {},
-              historialCalculadora: Array.isArray(parsed.historialCalculadora)
-                ? parsed.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
-                : [],
-              gastos: parsed.gastos.map(normalizarGasto)
-            };
+
+            if (Array.isArray(parsed.pestanas) && parsed.pestanas.length > 0) {
+              const pestanasNorm = parsed.pestanas.slice(0, 3).map((p, idx) => normalizarPestana(p, idx));
+              while (pestanasNorm.length < 3) {
+                pestanasNorm.push(normalizarPestana({}, pestanasNorm.length));
+              }
+              state = {
+                tema: parsed.tema === "light" ? "light" : (state.tema || "dark"),
+                pestanaActivaId: pestanasNorm.some(p => p.id === parsed.pestanaActivaId) ? parsed.pestanaActivaId : pestanasNorm[0].id,
+                historialCalculadora: Array.isArray(parsed.historialCalculadora)
+                  ? parsed.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
+                  : [],
+                pestanas: pestanasNorm
+              };
+            } else {
+              const migrado = migrarDesdeFormatoAnterior(parsed);
+              migrado.tema = parsed.tema === "light" ? "light" : (state.tema || "dark");
+              state = migrado;
+            }
+
             aplicarTema();
             guardarEstado();
           }
@@ -3193,19 +3360,20 @@
     }
 
     function obtenerDatosMesActual() {
-      const pagadosEsteMes = state.gastos
+      const pest = getPestanaActual();
+      const pagadosEsteMes = pest.gastos
         .filter(g => Boolean(g.pagado))
         .sort(ordenarPorPrioridadYFecha);
 
-      const agendadosMesSiguiente = state.gastos
+      const agendadosMesSiguiente = pest.gastos
         .filter(g => !g.pagado && Boolean(g.esMesSiguiente))
         .sort(ordenarPorPrioridadYFecha);
 
-      const pendientesActivos = state.gastos
+      const pendientesActivos = pest.gastos
         .filter(g => !g.pagado && !g.esMesSiguiente)
         .sort(ordenarPorPrioridadYFecha);
 
-      let saldoRestante = Number(state.disponible) || 0;
+      let saldoRestante = Number(pest.disponible) || 0;
       const pagarPendientes = [];
       const postergadosPorPresupuesto = [];
 
@@ -3262,12 +3430,13 @@
     }
 
     function obtenerItemsParaMesCalendario(anio, mesIdx) {
+      const pest = getPestanaActual();
       const hoy = getInicioDiaLocal(new Date());
       const mesActualIdx = hoy.getMonth();
       const anioActual = hoy.getFullYear();
       const claveMes = `${anio}-${String(mesIdx + 1).padStart(2, "0")}`;
-      const archivados = Array.isArray(state.historialMensual?.[claveMes])
-        ? state.historialMensual[claveMes]
+      const archivados = Array.isArray(pest.historialMensual?.[claveMes])
+        ? pest.historialMensual[claveMes]
         : [];
 
       const items = archivados.map(it => ({
@@ -3293,13 +3462,14 @@
     }
 
     function renderGrillaDoceMeses() {
+      const pest = getPestanaActual();
       const hoy = getInicioDiaLocal(new Date());
       const anioActual = hoy.getFullYear();
       const mesActualIdx = hoy.getMonth();
 
       const tituloAnio = document.getElementById("tituloCalendarioAnio");
       if (tituloAnio) {
-        tituloAnio.textContent = `Calendario ${anioActual}`;
+        tituloAnio.textContent = `Calendario ${anioActual} · ${pest.nombre}`;
       }
 
       const grilla = document.getElementById("grillaDoceMeses");
@@ -3341,6 +3511,7 @@
     function renderEstadisticas() {
       renderGrillaDoceMeses();
 
+      const pest = getPestanaActual();
       const cont = document.getElementById("contenidoEstadisticas");
       if (!cont) return;
 
@@ -3349,14 +3520,14 @@
       const mesActualIdx = hoy.getMonth();
 
       let esVistaHistorica = false;
-      let tituloVista = "¿En qué se va la plata este mes?";
+      let tituloVista = `¿En qué se va la plata en ${pest.nombre}?`;
       let subtituloVista = "Calculado solo sobre lo de este mes";
       let itemsFuente = [];
 
       if (mesSeleccionadoIdx !== null && mesSeleccionadoIdx >= 0 && mesSeleccionadoIdx <= 11) {
         esVistaHistorica = true;
         const nombreMes = NOMBRES_MESES_LARGOS[mesSeleccionadoIdx];
-        tituloVista = `${nombreMes} ${anioActual}`;
+        tituloVista = `${nombreMes} ${anioActual} · ${pest.nombre}`;
         if (mesSeleccionadoIdx < mesActualIdx) {
           subtituloVista = "Mes ya pasado · Detalle de lo gastado";
         } else if (mesSeleccionadoIdx === mesActualIdx) {
@@ -3402,7 +3573,7 @@
           <div class="empty">
             ${esVistaHistorica
               ? `No hay gastos registrados en ${escapeHtml(NOMBRES_MESES_LARGOS[mesSeleccionadoIdx])} ${anioActual}.`
-              : "Cargá cuentas o gastos en este mes para ver el círculo de colores."}
+              : "Cargá cuentas o gastos en esta pestaña para ver el círculo de colores."}
           </div>
         `;
         return;
@@ -3733,14 +3904,52 @@
       setTimeout(() => document.getElementById("nombre")?.focus(), 60);
     }
 
+    function renderPestanasBolsillos() {
+      const bar = document.getElementById("walletsBar");
+      const renameBox = document.getElementById("walletRenameBox");
+      if (!bar) return;
+
+      const activa = getPestanaActual();
+      bar.innerHTML = state.pestanas.map(p => {
+        const esActiva = p.id === activa.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${esActiva}"
+            class="wallet-tab ${esActiva ? "active" : ""}"
+            onclick="seleccionarPestana('${p.id}')"
+            ondblclick="abrirRenombrarPestana('${p.id}', event)"
+            title="Tocá para cambiar · Doble toque o ✎ para renombrar"
+          >
+            <div class="wallet-tab-top">
+              <span class="wallet-tab-name">${escapeHtml(p.nombre)}</span>
+              ${esActiva ? `<span class="wallet-edit-icon" onclick="abrirRenombrarPestana('${p.id}', event)" title="Cambiar nombre">✎</span>` : ""}
+            </div>
+            <div class="wallet-tab-amount">${fmtPesos(p.disponible)}</div>
+          </button>
+        `;
+      }).join("");
+
+      if (renameBox) {
+        renameBox.style.display = renombrandoPestanaId ? "flex" : "none";
+      }
+
+      const pillActiva = document.getElementById("pillPestanaActiva");
+      if (pillActiva) pillActiva.textContent = activa.nombre;
+      const formPest = document.getElementById("formNombrePestana");
+      if (formPest) formPest.textContent = activa.nombre;
+    }
+
     function render() {
+      const pest = getPestanaActual();
       actualizarIndicadorConexion();
       actualizarBotonDeshacer();
       actualizarEstadoMenuCopias();
-      renderPanelEstilos();
       renderAvisoCuota();
       actualizarFechaDebajoSub();
-      document.getElementById("disponibleInput").value = state.disponible;
+      renderPestanasBolsillos();
+      document.getElementById("disponibleInput").value = pest.disponible;
 
       const {
         pagadosEsteMes,
@@ -3752,7 +3961,7 @@
       const totalFaltaPagarEsteMes = pagarPendientes.reduce((acc, x) => acc + Number(x.monto), 0);
       const totalYaPagadoEsteMes = pagadosEsteMes.reduce((acc, x) => acc + Number(x.monto), 0);
       const totalComprometidoEsteMes = totalYaPagadoEsteMes + totalFaltaPagarEsteMes;
-      const disponibleNum = Number(state.disponible) || 0;
+      const disponibleNum = Number(pest.disponible) || 0;
       const diferenciaEsteMes = disponibleNum - totalComprometidoEsteMes;
 
       document.getElementById("stDisponible").textContent = fmtPesos(disponibleNum);
@@ -3768,11 +3977,11 @@
       if (alertaEl && alertaTextoEl) {
         if (diferenciaEsteMes < 0) {
           const excedente = Math.abs(diferenciaEsteMes);
-          const claveAlerta = `${disponibleNum}|${totalComprometidoEsteMes}`;
+          const claveAlerta = `${pest.id}|${disponibleNum}|${totalComprometidoEsteMes}`;
           alertaEl.dataset.claveActual = claveAlerta;
           if (alertaOcultaClave !== claveAlerta) {
             alertaEl.style.display = "block";
-            alertaTextoEl.textContent = `🚨 Te pasaste de tu plata disponible este mes por ${fmtPesos(excedente)} (total de este mes: ${fmtPesos(totalComprometidoEsteMes)}).`;
+            alertaTextoEl.textContent = `🚨 Te pasaste en "${pest.nombre}" por ${fmtPesos(excedente)} (total de este mes: ${fmtPesos(totalComprometidoEsteMes)}).`;
           } else {
             alertaEl.style.display = "none";
           }
@@ -3815,14 +4024,20 @@
     }
 
     function renderCuotaBadge(g) {
-      if (!g.esCuota || !g.cuotaTotal) return "";
-      const actual = g.cuotaActual || 1;
-      const total = g.cuotaTotal || 1;
-      const ultima = esUltimaCuota(g);
-      return `
-        <span class="cuota-pill">Cuota ${actual} de ${total}</span>
-        ${ultima ? `<span class="ultima-cuota-pill">¡Última cuota!</span>` : ""}
-      `;
+      const badges = [];
+      if (g.esCuota && g.cuotaTotal) {
+        const actual = g.cuotaActual || 1;
+        const total = g.cuotaTotal || 1;
+        const ultima = esUltimaCuota(g);
+        badges.push(`<span class="cuota-pill">Cuota ${actual} de ${total}</span>`);
+        if (ultima) {
+          badges.push(`<span class="ultima-cuota-pill">¡Última cuota!</span>`);
+        }
+      }
+      if (g.mesPorMedio) {
+        badges.push(`<span class="mes-por-medio-pill">Mes por medio</span>`);
+      }
+      return badges.join(" ");
     }
 
     function textoRestantePagado(pagadoEn) {
@@ -3902,6 +4117,16 @@
               <input type="number" id="edit-cuota-total-${g.id}" min="1" step="1" value="${g.cuotaTotal || 12}" />
             </div>
           </div>
+          <div class="full">
+            <label class="checkbox-row" for="edit-mes-por-medio-${g.id}">
+              <input
+                type="checkbox"
+                id="edit-mes-por-medio-${g.id}"
+                ${g.mesPorMedio ? "checked" : ""}
+              />
+              <span>Un mes sí y un mes no</span>
+            </label>
+          </div>
           <div class="full item-actions">
             <button type="button" onclick="cancelarEdicion()">Cancelar</button>
             <button type="button" class="primary" onclick="guardarEdicion(${g.id})">Guardar cambios</button>
@@ -3936,14 +4161,17 @@
             ${g.pagado ? `<span>· ${escapeHtml(textoRestantePagado(g.pagadoEn))}</span>` : ""}
           </div>
           ${renderFormularioEdicion(g)}
-          <div class="item-actions">
-            ${!g.pagado ? `
-              <button type="button" class="success" onclick="togglePagado(${g.id})">Marcar pagado</button>
+          ${!g.pagado ? `
+            <div class="item-actions-triple">
+              <button type="button" class="success btn-pagado-compact" onclick="togglePagado(${g.id})">Pagado</button>
               <button type="button" class="next-month" onclick="pagadoYMesSiguiente(${g.id})">Pagado y mes siguiente</button>
-            ` : `
+              <button type="button" class="postpone-month" onclick="postergarAlMesSiguiente(${g.id})">Pasar al mes siguiente</button>
+            </div>
+          ` : `
+            <div class="item-actions">
               <button type="button" onclick="togglePagado(${g.id})">Desmarcar</button>
-            `}
-          </div>
+            </div>
+          `}
         </div>
       `).join("");
     }
@@ -3974,8 +4202,11 @@
             ${g.esMesSiguiente ? `
               <button type="button" class="primary" onclick="pasarAEsteMes(${g.id})">Mover a este mes</button>
             ` : `
-              <button type="button" class="success" onclick="togglePagado(${g.id})">Marcar pagado</button>
-              <button type="button" class="next-month" onclick="pagadoYMesSiguiente(${g.id})">Pagado y mes siguiente</button>
+              <div class="item-actions-triple">
+                <button type="button" class="success btn-pagado-compact" onclick="togglePagado(${g.id})">Pagado</button>
+                <button type="button" class="next-month" onclick="pagadoYMesSiguiente(${g.id})">Pagado y mes siguiente</button>
+                <button type="button" class="postpone-month" onclick="postergarAlMesSiguiente(${g.id})">Pasar al mes siguiente</button>
+              </div>
             `}
           </div>
         </div>
