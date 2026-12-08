@@ -262,7 +262,7 @@
       background: var(--red-bg);
     }
 
-    /* Pestañas de 3 ingresos / bolsillos entre Deshacer y Plata disponible */
+    /* Pestañas dinámicas (hasta 3) con X para quitar y + para volver a agregar */
     .wallets-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -271,18 +271,19 @@
     }
 
     .wallet-tab {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 10px 6px;
+      padding: 12px 14px 10px 8px;
       border-radius: 16px;
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
       text-align: center;
-      min-height: 64px;
+      min-height: 66px;
       transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
     }
 
@@ -297,6 +298,36 @@
       background: linear-gradient(180deg, #d1fae5 0%, #ffffff 100%);
       border-color: var(--accent);
       color: var(--text);
+    }
+
+    .wallet-close-btn {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    body.light-mode .wallet-close-btn {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .wallet-close-btn:hover {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border-color: rgba(239, 68, 68, 0.45);
     }
 
     .wallet-tab-top {
@@ -316,7 +347,7 @@
 
     .wallet-edit-icon {
       font-size: 0.72rem;
-      opacity: 0.78;
+      opacity: 0.82;
       color: var(--accent);
       flex-shrink: 0;
     }
@@ -333,23 +364,67 @@
       font-weight: 700;
     }
 
+    .wallet-add-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 66px;
+      border-radius: 16px;
+      background: transparent;
+      border: 1px dashed rgba(52, 211, 153, 0.42);
+      color: var(--accent);
+      padding: 8px 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .wallet-add-slot:hover {
+      background: var(--green-bg);
+      border-color: var(--accent);
+    }
+
+    .wallet-add-plus {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .wallet-add-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
     .wallet-rename-box {
       display: flex;
-      gap: 7px;
-      align-items: center;
+      flex-direction: column;
+      gap: 8px;
       background: var(--card);
       border: 1px solid var(--accent);
       border-radius: 14px;
-      padding: 8px 10px;
+      padding: 10px;
       margin-bottom: 14px;
     }
 
-    .wallet-rename-box input {
+    .wallet-rename-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .wallet-rename-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .wallet-rename-row input {
       padding: 8px 10px;
       font-size: 0.88rem;
     }
 
-    .wallet-rename-box button {
+    .wallet-rename-row button {
       padding: 8px 12px;
       font-size: 0.8rem;
       white-space: nowrap;
@@ -1670,12 +1745,15 @@
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarJSON(event)" />
     </div>
 
-    <!-- 3 PESTAÑAS INDEPENDIENTES ENTRE DESHACER Y PLATA DISPONIBLE -->
+    <!-- PESTAÑAS INDEPENDIENTES ENTRE DESHACER Y PLATA DISPONIBLE (CON X Y +) -->
     <div class="wallets-bar" id="walletsBar" role="tablist" aria-label="Bolsillos o sueldos"></div>
     <div class="wallet-rename-box" id="walletRenameBox" style="display:none;">
-      <input type="text" id="walletRenameInput" maxlength="28" placeholder="Nombre de la pestaña..." onkeydown="manejarTeclaRenombrarPestana(event)" />
-      <button type="button" class="primary" onclick="guardarNombrePestana()">Guardar</button>
-      <button type="button" onclick="cancelarRenombrarPestana()">Cancelar</button>
+      <div class="wallet-rename-title" id="walletRenameTitle">Cambiar nombre de la pestaña</div>
+      <div class="wallet-rename-row">
+        <input type="text" id="walletRenameInput" maxlength="28" placeholder="Ej: Asignación, Sueldo, Extra..." onkeydown="manejarTeclaRenombrarPestana(event)" />
+        <button type="button" class="primary" onclick="guardarNombrePestana()">Guardar</button>
+        <button type="button" onclick="cancelarRenombrarPestana()">Cancelar</button>
+      </div>
     </div>
 
     <!-- VISTA INICIO -->
@@ -1903,8 +1981,8 @@
 
       <div class="ayuda-lista">
         <div class="ayuda-item">
-          <div class="ayuda-item-titulo">1. Tres pestañas de ingresos independientes</div>
-          <div class="ayuda-item-texto">Usá las 3 pestañas arriba de <strong>Plata disponible</strong> (por ejemplo: <em>Plata del mes</em>, <em>Asignación</em> y <em>Extra / Otro</em>) para separar cada ingreso con sus propias cuentas. Tocá el lápiz <strong>✎</strong> o hacé doble toque para cambiarles el nombre.</div>
+          <div class="ayuda-item-titulo">1. Pestañas de ingresos personalizables (1 a 3)</div>
+          <div class="ayuda-item-texto">Usá las pestañas arriba de <strong>Plata disponible</strong> (por ejemplo: <em>Plata del mes</em>, <em>Asignación</em> y <em>Extra / Otro</em>) para separar cada ingreso. Si no necesitás alguna, tocala en la <strong>✕</strong> para quitarla, y cuando quieras volver a sumarla tocá el botón <strong>+</strong>.</div>
         </div>
         <div class="ayuda-item">
           <div class="ayuda-item-titulo">2. Prioridades (1 a 5), cuotas y mes por medio</div>
@@ -1963,6 +2041,7 @@
   <script>
     const STORAGE_KEY = "contador_personal_v1";
     const TUTORIAL_KEY = "contador_personal_tutorial_v1";
+    const MAX_PESTANAS = 3;
     const LIMITE_HISTORIAL_CALC = 4;
     const PRIORIDAD_OTROS_GASTOS = 5;
     const DIAS_RETENCION_PAGADO = 15;
@@ -1979,8 +2058,8 @@
       {
         targetId: "walletsBar",
         pestana: "inicio",
-        titulo: "1. Tus 3 pestañas de sueldos o ingresos",
-        desc: "Acá podés separar cada ingreso (por ejemplo: Plata del mes, Asignación y Extra / Otro). Cada pestaña tiene su propia plata disponible y sus propias cuentas. Tocá ✎ para cambiarle el nombre."
+        titulo: "1. Tus pestañas de sueldos o ingresos (hasta 3)",
+        desc: "Acá podés separar cada ingreso (Plata del mes, Asignación, Extra / Otro). Podés quitar las que no necesites con la ✕ y volver a agregarlas tocando el + con el nombre que quieras."
       },
       {
         targetId: "tourSaldo",
@@ -2047,6 +2126,7 @@
     let menuCopiasAbierto = false;
     let formularioAbierto = false;
     let renombrandoPestanaId = null;
+    let creandoPestanaNueva = false;
     let avisoCuotaMsg = "";
     let alertaOcultaClave = null;
     let pestanaActiva = "inicio";
@@ -2069,7 +2149,7 @@
 
     function getPestanaActual() {
       if (!Array.isArray(state.pestanas) || !state.pestanas.length) {
-        state.pestanas = structuredClone(ejemploData.pestanas);
+        state.pestanas = [normalizarPestana({ id: "w1", nombre: "Plata del mes", disponible: 0, historialMensual: {}, gastos: [] }, 0)];
       }
       const encontrada = state.pestanas.find(p => p.id === state.pestanaActivaId);
       if (encontrada) return encontrada;
@@ -2083,10 +2163,62 @@
       editandoId = null;
       menuAbiertoId = null;
       renombrandoPestanaId = null;
+      creandoPestanaNueva = false;
       alertaOcultaClave = null;
       mesSeleccionadoIdx = null;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       render();
+    }
+
+    function eliminarPestana(id, event) {
+      if (event) event.stopPropagation();
+      if (!Array.isArray(state.pestanas) || state.pestanas.length <= 1) return;
+
+      const target = state.pestanas.find(p => p.id === id);
+      if (!target) return;
+
+      const tieneDatos = (Number(target.disponible) || 0) > 0 || (Array.isArray(target.gastos) && target.gastos.length > 0);
+      if (tieneDatos) {
+        const ok = confirm(`¿Quitar la pestaña "${target.nombre}"? (Podés recuperarla con el botón Deshacer).`);
+        if (!ok) return;
+      }
+
+      registrarUndo(`quitar pestaña "${target.nombre}"`);
+      const idxEliminado = state.pestanas.findIndex(p => p.id === id);
+      state.pestanas = state.pestanas.filter(p => p.id !== id);
+
+      if (state.pestanaActivaId === id) {
+        const siguienteIdx = Math.min(idxEliminado, state.pestanas.length - 1);
+        state.pestanaActivaId = state.pestanas[siguienteIdx].id;
+      }
+
+      if (renombrandoPestanaId === id) {
+        renombrandoPestanaId = null;
+      }
+      creandoPestanaNueva = false;
+      editandoId = null;
+      menuAbiertoId = null;
+      alertaOcultaClave = null;
+      mesSeleccionadoIdx = null;
+      guardarEstado();
+    }
+
+    function abrirCrearPestana() {
+      if (!Array.isArray(state.pestanas) || state.pestanas.length >= MAX_PESTANAS) return;
+      renombrandoPestanaId = null;
+      creandoPestanaNueva = true;
+      render();
+      setTimeout(() => {
+        const inp = document.getElementById("walletRenameInput");
+        if (inp) {
+          const sugeridos = ["Plata del mes", "Asignación", "Extra / Otro"];
+          const usados = new Set(state.pestanas.map(p => p.nombre.toLowerCase()));
+          const sugerido = sugeridos.find(s => !usados.has(s.toLowerCase())) || "";
+          inp.value = sugerido;
+          inp.focus();
+          inp.select();
+        }
+      }, 20);
     }
 
     function abrirRenombrarPestana(id, event) {
@@ -2096,6 +2228,7 @@
       if (state.pestanaActivaId !== id) {
         state.pestanaActivaId = id;
       }
+      creandoPestanaNueva = false;
       renombrandoPestanaId = id;
       render();
       setTimeout(() => {
@@ -2119,19 +2252,55 @@
     }
 
     function guardarNombrePestana() {
+      const inp = document.getElementById("walletRenameInput");
+      if (!inp) {
+        renombrandoPestanaId = null;
+        creandoPestanaNueva = false;
+        render();
+        return;
+      }
+
+      const nuevoNombre = inp.value.trim();
+      if (!nuevoNombre) {
+        alert("Escribí un nombre para la pestaña.");
+        inp.focus();
+        return;
+      }
+
+      if (creandoPestanaNueva) {
+        if (state.pestanas.length >= MAX_PESTANAS) {
+          creandoPestanaNueva = false;
+          render();
+          return;
+        }
+        registrarUndo(`agregar pestaña "${nuevoNombre}"`);
+        const nuevoId = "w" + Date.now();
+        state.pestanas.push(normalizarPestana({
+          id: nuevoId,
+          nombre: nuevoNombre,
+          disponible: 0,
+          historialMensual: {},
+          gastos: []
+        }, state.pestanas.length));
+        state.pestanaActivaId = nuevoId;
+        creandoPestanaNueva = false;
+        renombrandoPestanaId = null;
+        editandoId = null;
+        menuAbiertoId = null;
+        alertaOcultaClave = null;
+        mesSeleccionadoIdx = null;
+        guardarEstado();
+        return;
+      }
+
       if (!renombrandoPestanaId) return;
       const target = state.pestanas.find(p => p.id === renombrandoPestanaId);
-      const inp = document.getElementById("walletRenameInput");
-      if (!target || !inp) {
+      if (!target) {
         renombrandoPestanaId = null;
         render();
         return;
       }
-      const nuevoNombre = inp.value.trim();
-      if (!nuevoNombre) {
-        alert("Escribí un nombre para la pestaña.");
-        return;
-      }
+
       if (nuevoNombre !== target.nombre) {
         registrarUndo(`renombrar pestaña a "${nuevoNombre}"`);
         target.nombre = nuevoNombre;
@@ -2142,6 +2311,7 @@
 
     function cancelarRenombrarPestana() {
       renombrandoPestanaId = null;
+      creandoPestanaNueva = false;
       render();
     }
 
@@ -2303,7 +2473,7 @@
 
       if ("serviceWorker" in navigator && window.Blob && window.URL && location.protocol === "https:") {
         const swCode = `
-          const CACHE_NAME = "contador-personal-offline-v3";
+          const CACHE_NAME = "contador-personal-offline-v4";
           self.addEventListener("install", (event) => {
             event.waitUntil(
               caches.open(CACHE_NAME).then((cache) => {
@@ -2480,6 +2650,7 @@
       menuAbiertoId = null;
       menuCopiasAbierto = false;
       renombrandoPestanaId = null;
+      creandoPestanaNueva = false;
       avisoCuotaMsg = "";
       alertaOcultaClave = null;
       state = ultimo.snapshot;
@@ -2730,7 +2901,7 @@
       }
 
       if (!Array.isArray(state.pestanas) || !state.pestanas.length) {
-        state.pestanas = structuredClone(ejemploData.pestanas);
+        state.pestanas = [normalizarPestana({ id: "w1", nombre: "Plata del mes", disponible: 0, historialMensual: {}, gastos: [] }, 0)];
         huboCambios = true;
       }
 
@@ -2782,9 +2953,7 @@
           disponible: Number(parsed.disponible) || 0,
           historialMensual: parsed.historialMensual || {},
           gastos: Array.isArray(parsed.gastos) ? parsed.gastos : []
-        }, 0),
-        normalizarPestana({ id: "w2", nombre: "Asignación", disponible: 0, historialMensual: {}, gastos: [] }, 1),
-        normalizarPestana({ id: "w3", nombre: "Extra / Otro", disponible: 0, historialMensual: {}, gastos: [] }, 2)
+        }, 0)
       ];
 
       return {
@@ -2803,10 +2972,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.pestanas) && parsed.pestanas.length > 0) {
-            const pestanasNorm = parsed.pestanas.slice(0, 3).map((p, idx) => normalizarPestana(p, idx));
-            while (pestanasNorm.length < 3) {
-              pestanasNorm.push(normalizarPestana({}, pestanasNorm.length));
-            }
+            const pestanasNorm = parsed.pestanas.slice(0, MAX_PESTANAS).map((p, idx) => normalizarPestana(p, idx));
             const activaId = pestanasNorm.some(p => p.id === parsed.pestanaActivaId)
               ? parsed.pestanaActivaId
               : pestanasNorm[0].id;
@@ -3273,6 +3439,7 @@
       menuAbiertoId = null;
       menuCopiasAbierto = false;
       renombrandoPestanaId = null;
+      creandoPestanaNueva = false;
       avisoCuotaMsg = "";
       alertaOcultaClave = null;
       mesSeleccionadoIdx = null;
@@ -3306,15 +3473,13 @@
             menuAbiertoId = null;
             menuCopiasAbierto = false;
             renombrandoPestanaId = null;
+            creandoPestanaNueva = false;
             avisoCuotaMsg = "";
             alertaOcultaClave = null;
             mesSeleccionadoIdx = null;
 
             if (Array.isArray(parsed.pestanas) && parsed.pestanas.length > 0) {
-              const pestanasNorm = parsed.pestanas.slice(0, 3).map((p, idx) => normalizarPestana(p, idx));
-              while (pestanasNorm.length < 3) {
-                pestanasNorm.push(normalizarPestana({}, pestanasNorm.length));
-              }
+              const pestanasNorm = parsed.pestanas.slice(0, MAX_PESTANAS).map((p, idx) => normalizarPestana(p, idx));
               state = {
                 tema: parsed.tema === "light" ? "light" : (state.tema || "dark"),
                 pestanaActivaId: pestanasNorm.some(p => p.id === parsed.pestanaActivaId) ? parsed.pestanaActivaId : pestanasNorm[0].id,
@@ -3907,32 +4072,69 @@
     function renderPestanasBolsillos() {
       const bar = document.getElementById("walletsBar");
       const renameBox = document.getElementById("walletRenameBox");
+      const renameTitle = document.getElementById("walletRenameTitle");
       if (!bar) return;
 
       const activa = getPestanaActual();
-      bar.innerHTML = state.pestanas.map(p => {
+      const puedeBorrar = state.pestanas.length > 1;
+      const puedeAgregar = state.pestanas.length < MAX_PESTANAS;
+
+      const tabsHtml = state.pestanas.map(p => {
         const esActiva = p.id === activa.id;
         return `
-          <button
-            type="button"
+          <div
             role="tab"
+            tabindex="0"
             aria-selected="${esActiva}"
             class="wallet-tab ${esActiva ? "active" : ""}"
             onclick="seleccionarPestana('${p.id}')"
             ondblclick="abrirRenombrarPestana('${p.id}', event)"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();seleccionarPestana('${p.id}');}"
             title="Tocá para cambiar · Doble toque o ✎ para renombrar"
           >
+            ${puedeBorrar ? `
+              <span
+                role="button"
+                tabindex="0"
+                class="wallet-close-btn"
+                onclick="eliminarPestana('${p.id}', event)"
+                onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();eliminarPestana('${p.id}', event);}"
+                aria-label="Quitar pestaña ${escapeHtml(p.nombre)}"
+                title="Quitar esta pestaña"
+              >✕</span>
+            ` : ""}
             <div class="wallet-tab-top">
               <span class="wallet-tab-name">${escapeHtml(p.nombre)}</span>
               ${esActiva ? `<span class="wallet-edit-icon" onclick="abrirRenombrarPestana('${p.id}', event)" title="Cambiar nombre">✎</span>` : ""}
             </div>
             <div class="wallet-tab-amount">${fmtPesos(p.disponible)}</div>
-          </button>
+          </div>
         `;
       }).join("");
 
+      const addSlotHtml = puedeAgregar ? `
+        <button
+          type="button"
+          class="wallet-add-slot"
+          onclick="abrirCrearPestana()"
+          aria-label="Agregar nueva pestaña de ingreso"
+          title="Agregar otra pestaña de ingreso"
+        >
+          <span class="wallet-add-plus">+</span>
+          <span class="wallet-add-label">Agregar</span>
+        </button>
+      ` : "";
+
+      bar.innerHTML = tabsHtml + addSlotHtml;
+
       if (renameBox) {
-        renameBox.style.display = renombrandoPestanaId ? "flex" : "none";
+        const mostrarBox = Boolean(renombrandoPestanaId || creandoPestanaNueva);
+        renameBox.style.display = mostrarBox ? "flex" : "none";
+        if (renameTitle) {
+          renameTitle.textContent = creandoPestanaNueva
+            ? "Nombre de la nueva pestaña"
+            : "Cambiar nombre de la pestaña";
+        }
       }
 
       const pillActiva = document.getElementById("pillPestanaActiva");
