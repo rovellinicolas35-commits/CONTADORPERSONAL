@@ -117,6 +117,29 @@
       color: var(--muted);
       font-size: 0.82rem;
       margin-top: 2px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .offline-pill.sin-red {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border-color: rgba(245, 158, 11, 0.45);
     }
 
     .header-actions {
@@ -1040,7 +1063,7 @@
       font-weight: 700;
     }
 
-    /* Calculadora integrada */
+    /* Calculadora integrada + historial */
     .calc-visor {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -1089,6 +1112,72 @@
       background: var(--green);
       color: #02120e;
       border-color: var(--green);
+    }
+
+    .calc-historial-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .calc-historial-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .calc-historial-titulo {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .calc-historial-limpiar {
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      border-radius: 999px;
+    }
+
+    .calc-historial-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .calc-historial-item {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.82rem;
+    }
+
+    .calc-historial-op {
+      color: var(--muted);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .calc-historial-res {
+      color: var(--accent);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .calc-historial-vacio {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 8px 4px;
     }
 
     /* Tutorial y Modal de Ayuda con fondo oscuro firme */
@@ -1293,7 +1382,7 @@
       line-height: 1.42;
     }
 
-    /* Barra inferior flotante tipo cápsula translúcida (como la imagen) */
+    /* Barra inferior flotante circular translúcida */
     .bottom-nav-wrap {
       position: fixed;
       left: 0;
@@ -1370,7 +1459,10 @@
     <header>
       <div class="header-main">
         <h1>Contador Personal</h1>
-        <div class="sub">Modo local en celular · Todo en pesos ($)</div>
+        <div class="sub">
+          <span>Guardado local · Todo en pesos ($)</span>
+          <span class="offline-pill" id="estadoConexionPill">● Offline listo</span>
+        </div>
       </div>
       <div class="header-actions">
         <button type="button" class="help-btn" onclick="abrirModalAyuda()" aria-label="Abrir ayuda y tutorial">
@@ -1550,7 +1642,7 @@
     <div id="vistaCalculadora" style="display:none;">
       <section class="card">
         <div style="font-weight:800; font-size:1.02rem; margin-bottom:2px;">Calculadora rápida</div>
-        <div class="sub" style="margin-bottom:12px;">Hacé tus cuentas acá mismo y pasá el monto al gasto</div>
+        <div class="sub" style="margin-bottom:12px;">Hacé tus cuentas sin conexión y tocá cualquiera de las últimas 4 para reusarla</div>
 
         <div class="calc-visor">
           <div class="calc-expr" id="calcExpr"></div>
@@ -1582,6 +1674,14 @@
           <button type="button" class="calc-btn" onclick="calcDigito('0')">0</button>
           <button type="button" class="calc-btn" onclick="calcDigito('.')">,</button>
           <button type="button" class="calc-btn igual" onclick="calcIgual()">=</button>
+        </div>
+
+        <div class="calc-historial-box">
+          <div class="calc-historial-head">
+            <span class="calc-historial-titulo" id="calcHistorialTitulo">Últimas 4 cuentas</span>
+            <button type="button" class="calc-historial-limpiar" id="btnLimpiarHistorialCalc" onclick="limpiarHistorialCalc()" disabled>Borrar historial</button>
+          </div>
+          <div class="calc-historial-lista" id="calcHistorialLista"></div>
         </div>
 
         <div style="margin-top:12px; display:flex; gap:8px;">
@@ -1635,8 +1735,8 @@
           <div class="ayuda-item-texto">Usá <strong>Marcar pagado</strong> para tachar lo abonado, o <strong>Pagado y mes siguiente</strong> para pagar y crear automáticamente la siguiente cuota/vencimiento del mes que viene. A los 15 días pasa solo al historial.</div>
         </div>
         <div class="ayuda-item">
-          <div class="ayuda-item-titulo">4. Deshacer, respaldos, Estadísticas y Calculadora</div>
-          <div class="ayuda-item-texto">Con <strong>↶ Deshacer</strong> revertís el último cambio; en el menú <strong>⋮</strong> exportás o importás copias en JSON; y en la barra inferior tenés el gráfico de <strong>Estadísticas</strong> por mes y la <strong>Calculadora</strong>.</div>
+          <div class="ayuda-item-titulo">4. Uso sin internet, historial de calculadora y respaldos</div>
+          <div class="ayuda-item-texto">Todo queda guardado localmente y cacheado para usar sin conexión. En la <strong>Calculadora</strong> se guardan las últimas 4 cuentas para volver a usarlas cuando quieras.</div>
         </div>
       </div>
     </div>
@@ -1683,6 +1783,7 @@
   <script>
     const STORAGE_KEY = "contador_personal_v1";
     const TUTORIAL_KEY = "contador_personal_tutorial_v1";
+    const LIMITE_HISTORIAL_CALC = 4;
     const PRIORIDAD_OTROS_GASTOS = 5;
     const DIAS_RETENCION_PAGADO = 15;
     const MS_POR_DIA = 1000 * 60 * 60 * 24;
@@ -1725,6 +1826,7 @@
       tema: "dark",
       disponible: 250000,
       historialMensual: {},
+      historialCalculadora: [],
       gastos: [
         { id: 1, nombre: "Naranja X", monto: 65000, vencimiento: "2026-12-10", prioridad: 2, esCuota: true, cuotaActual: 1, cuotaTotal: 6, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
         { id: 2, nombre: "MercadoPago", monto: 48000, vencimiento: "2026-12-12", prioridad: 2, esCuota: false, cuotaActual: null, cuotaTotal: null, pagado: false, pagadoEn: null, esMesSiguiente: false, idMesSiguienteGenerado: null },
@@ -1759,6 +1861,22 @@
     let calcOperadorPendiente = null;
     let calcReiniciarSiguiente = false;
     let calcTextoExpr = "";
+
+    function actualizarIndicadorConexion() {
+      const pill = document.getElementById("estadoConexionPill");
+      if (!pill) return;
+      const online = typeof navigator !== "undefined" ? navigator.onLine : true;
+      if (online) {
+        pill.className = "offline-pill";
+        pill.textContent = "● Offline listo";
+      } else {
+        pill.className = "offline-pill sin-red";
+        pill.textContent = "● Sin señal · Modo local";
+      }
+    }
+
+    window.addEventListener("online", actualizarIndicadorConexion);
+    window.addEventListener("offline", actualizarIndicadorConexion);
 
     function limpiarResaltadoTutorial() {
       document.querySelectorAll(".tutorial-highlight").forEach((el) => {
@@ -1902,17 +2020,35 @@
 
       if ("serviceWorker" in navigator && window.Blob && window.URL && location.protocol === "https:") {
         const swCode = `
-          const CACHE_NAME = "contador-personal-pwa-v1";
+          const CACHE_NAME = "contador-personal-offline-v2";
           self.addEventListener("install", (event) => {
-            self.skipWaiting();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => {
+                const base = self.registration.scope || "./";
+                return cache.addAll([base, new Request(base, { cache: "reload" })]).catch(() => {});
+              }).then(() => self.skipWaiting())
+            );
           });
           self.addEventListener("activate", (event) => {
-            event.waitUntil(self.clients.claim());
+            event.waitUntil(
+              caches.keys().then((keys) => Promise.all(
+                keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+              )).then(() => self.clients.claim())
+            );
           });
           self.addEventListener("fetch", (event) => {
             if (event.request.method !== "GET") return;
             event.respondWith(
-              fetch(event.request).catch(() => caches.match(event.request))
+              caches.match(event.request).then((cached) => {
+                const redPromise = fetch(event.request).then((res) => {
+                  if (res && res.ok && res.type === "basic") {
+                    const copia = res.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copia)).catch(() => {});
+                  }
+                  return res;
+                }).catch(() => cached);
+                return cached || redPromise;
+              })
             );
           });
         `;
@@ -2295,6 +2431,11 @@
         huboCambios = true;
       }
 
+      if (!Array.isArray(state.historialCalculadora)) {
+        state.historialCalculadora = [];
+        huboCambios = true;
+      }
+
       const restantes = [];
       for (const g of state.gastos) {
         if (g.pagado) {
@@ -2340,6 +2481,9 @@
               historialMensual: (parsed.historialMensual && typeof parsed.historialMensual === "object")
                 ? parsed.historialMensual
                 : {},
+              historialCalculadora: Array.isArray(parsed.historialCalculadora)
+                ? parsed.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
+                : [],
               gastos: parsed.gastos.map(normalizarGasto)
             };
           }
@@ -2789,6 +2933,9 @@
               historialMensual: (parsed.historialMensual && typeof parsed.historialMensual === "object")
                 ? parsed.historialMensual
                 : {},
+              historialCalculadora: Array.isArray(parsed.historialCalculadora)
+                ? parsed.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
+                : [],
               gastos: parsed.gastos.map(normalizarGasto)
             };
             aplicarTema();
@@ -3106,7 +3253,7 @@
               <circle cx="105" cy="105" r="48" fill="var(--card)" />
             </svg>
             <div class="pie-center-label">
-              <div class="pie-center-sub">Total mes</div>
+              <div class="pie-center-sub">${esVistaHistorica ? "Total mes" : "Total mes"}</div>
               <div class="pie-center-val">${fmtPesos(totalPeriodo)}</div>
             </div>
           </div>
@@ -3124,7 +3271,7 @@
       `;
     }
 
-    // Funciones de la calculadora
+    // Funciones de la calculadora + historial de últimas cuentas
     function formatearNumeroCalc(valorStr) {
       if (valorStr === "Error") return "Error";
       if (valorStr === "" || valorStr === "-") return valorStr;
@@ -3137,11 +3284,81 @@
       return enteroFmt;
     }
 
+    function registrarCuentaEnHistorial(operacionTexto, resultadoStr) {
+      if (!Array.isArray(state.historialCalculadora)) {
+        state.historialCalculadora = [];
+      }
+      state.historialCalculadora.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        operacion: operacionTexto,
+        resultado: resultadoStr
+      });
+      if (state.historialCalculadora.length > LIMITE_HISTORIAL_CALC) {
+        state.historialCalculadora = state.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function usarCuentaDeHistorial(idx) {
+      const lista = Array.isArray(state.historialCalculadora) ? state.historialCalculadora : [];
+      const item = lista[idx];
+      if (!item) return;
+      calcActual = String(item.resultado);
+      calcAcumulado = null;
+      calcOperadorPendiente = null;
+      calcReiniciarSiguiente = false;
+      calcTextoExpr = item.operacion;
+      renderCalculadora();
+    }
+
+    function limpiarHistorialCalc() {
+      if (!Array.isArray(state.historialCalculadora) || !state.historialCalculadora.length) return;
+      state.historialCalculadora = [];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderCalculadora();
+    }
+
+    function renderHistorialCalc() {
+      const tituloEl = document.getElementById("calcHistorialTitulo");
+      const btnLimpiar = document.getElementById("btnLimpiarHistorialCalc");
+      const listaEl = document.getElementById("calcHistorialLista");
+      if (!listaEl) return;
+
+      const items = Array.isArray(state.historialCalculadora)
+        ? state.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
+        : [];
+
+      if (tituloEl) {
+        tituloEl.textContent = `Últimas ${LIMITE_HISTORIAL_CALC} cuentas`;
+      }
+      if (btnLimpiar) {
+        btnLimpiar.disabled = items.length === 0;
+      }
+
+      if (!items.length) {
+        listaEl.innerHTML = `<div class="calc-historial-vacio">Todavía no hay cuentas guardadas. Tocá "=" para guardar las últimas ${LIMITE_HISTORIAL_CALC}.</div>`;
+        return;
+      }
+
+      listaEl.innerHTML = items.map((it, idx) => `
+        <button
+          type="button"
+          class="calc-historial-item"
+          onclick="usarCuentaDeHistorial(${idx})"
+          title="Tocar para volver a poner este resultado en pantalla"
+        >
+          <span class="calc-historial-op">${escapeHtml(it.operacion)}</span>
+          <span class="calc-historial-res">${escapeHtml(formatearNumeroCalc(String(it.resultado)))}</span>
+        </button>
+      `).join("");
+    }
+
     function renderCalculadora() {
       const exprEl = document.getElementById("calcExpr");
       const panEl = document.getElementById("calcPantalla");
       if (exprEl) exprEl.textContent = calcTextoExpr;
       if (panEl) panEl.textContent = formatearNumeroCalc(calcActual);
+      renderHistorialCalc();
     }
 
     function calcDigito(dig) {
@@ -3260,13 +3477,15 @@
       if (isNaN(segundoNum)) return;
 
       const res = operarValores(calcAcumulado, segundoNum, calcOperadorPendiente);
-      calcTextoExpr = `${formatearNumeroCalc(String(calcAcumulado))} ${simboloOperador(calcOperadorPendiente)} ${formatearNumeroCalc(String(segundoNum))} =`;
+      const opTexto = `${formatearNumeroCalc(String(calcAcumulado))} ${simboloOperador(calcOperadorPendiente)} ${formatearNumeroCalc(String(segundoNum))}`;
+      calcTextoExpr = `${opTexto} =`;
 
       if (!isFinite(res) || isNaN(res)) {
         calcActual = "Error";
       } else {
         const redondeado = Math.round(res * 100) / 100;
         calcActual = String(redondeado);
+        registrarCuentaEnHistorial(opTexto, calcActual);
       }
 
       calcAcumulado = null;
@@ -3291,6 +3510,7 @@
     }
 
     function render() {
+      actualizarIndicadorConexion();
       actualizarBotonDeshacer();
       actualizarEstadoMenuCopias();
       renderAvisoCuota();
