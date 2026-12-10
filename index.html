@@ -262,7 +262,6 @@
       background: var(--red-bg);
     }
 
-    /* Pestañas dinámicas (hasta 3) con X para quitar y + para volver a agregar */
     .wallets-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -956,7 +955,6 @@
       border-color: rgba(239, 68, 68, 0.55);
     }
 
-    /* Fila horizontal de 3 botones: Pagado compacto + Pagado y mes siguiente + Pasar al mes siguiente */
     .item-actions {
       display: flex;
       gap: 8px;
@@ -1030,7 +1028,6 @@
       gap: 10px;
     }
 
-    /* Grilla compacta de los 12 meses */
     .calendario-meses-box {
       margin-bottom: 16px;
     }
@@ -1163,7 +1160,6 @@
       white-space: nowrap;
     }
 
-    /* Pestaña Estadísticas y Gráfico Circular */
     .stats-header-row {
       display: flex;
       justify-content: space-between;
@@ -1298,6 +1294,166 @@
       color: var(--muted);
       margin-left: 5px;
       font-weight: 700;
+    }
+
+    /* Sección Súper (Lista de compras) */
+    .super-form {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .super-resumen-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .super-stat {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 12px;
+    }
+
+    .super-stat.destacado {
+      background: var(--green-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .super-stat-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .super-stat.destacado .super-stat-label {
+      color: var(--green-text);
+    }
+
+    .super-stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .super-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .super-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .super-item.comprado {
+      background: var(--green-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .super-check-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      background: var(--card);
+      border: 2px solid var(--border);
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .super-item.comprado .super-check-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #02120e;
+    }
+
+    .super-item-info {
+      min-width: 0;
+    }
+
+    .super-item-nombre {
+      font-weight: 700;
+      font-size: 0.94rem;
+      word-break: break-word;
+    }
+
+    .super-item.comprado .super-item-nombre {
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .super-item-estado {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .super-item.comprado .super-item-estado {
+      color: var(--green-text);
+    }
+
+    .super-precio-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px 8px;
+      width: 104px;
+    }
+
+    .super-precio-wrap span {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .super-precio-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .super-precio-input:focus {
+      outline: none;
+    }
+
+    .super-del-btn {
+      padding: 6px 9px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+    }
+
+    .super-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     /* Calculadora integrada + historial */
@@ -1632,7 +1788,7 @@
 
     .bottom-nav {
       pointer-events: auto;
-      max-width: 440px;
+      max-width: 470px;
       margin: 0 auto;
       background: var(--nav-bg);
       -webkit-backdrop-filter: blur(14px);
@@ -1650,8 +1806,8 @@
 
     .bottom-nav-inner {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3px;
     }
 
     .nav-tab-btn {
@@ -1660,12 +1816,12 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 7px 6px;
+      padding: 7px 4px;
       border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       font-weight: 700;
       line-height: 1.1;
       white-space: nowrap;
@@ -1673,8 +1829,8 @@
     }
 
     .nav-tab-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       display: block;
     }
 
@@ -1896,6 +2052,51 @@
       </section>
     </div>
 
+    <!-- VISTA SÚPER (LISTA DE COMPRAS) -->
+    <div id="vistaSuper" style="display:none;">
+      <section class="card">
+        <div style="font-weight:800; font-size:1.02rem; margin-bottom:2px;">Lista del Súper</div>
+        <div class="sub" style="margin-bottom:12px;">Armá tu lista con precio opcional, tildá lo que agarres y cargá el precio en el momento</div>
+
+        <form class="super-form" onsubmit="agregarProductoSuper(event)">
+          <div>
+            <label for="superNombre">Producto</label>
+            <input type="text" id="superNombre" required placeholder="Ej: Puré de tomate, fideos, caldito..." />
+          </div>
+          <div>
+            <label for="superPrecio">Precio (opcional)</label>
+            <input type="number" id="superPrecio" min="0" step="1" placeholder="$ Opcional" />
+          </div>
+          <button type="submit" class="primary" style="padding:10px 14px;">+ Agregar</button>
+        </form>
+
+        <div class="super-resumen-grid">
+          <div class="super-stat destacado">
+            <div class="super-stat-label" id="superLabelTildado">Total tildado (0)</div>
+            <div class="super-stat-val" id="superTotalTildado">$ 0</div>
+          </div>
+          <div class="super-stat">
+            <div class="super-stat-label" id="superLabelLista">Total de la lista (0)</div>
+            <div class="super-stat-val" id="superTotalLista">$ 0</div>
+          </div>
+        </div>
+
+        <div class="super-lista" id="superLista"></div>
+
+        <div class="super-footer-actions">
+          <button type="button" class="primary" style="flex:1;" onclick="pasarCompraAGasto()">
+            Pasar total a gasto
+          </button>
+          <button type="button" onclick="limpiarTildadosSuper()">
+            Limpiar tildados
+          </button>
+          <button type="button" class="danger-soft" onclick="vaciarListaSuper()">
+            Vaciar lista
+          </button>
+        </div>
+      </section>
+    </div>
+
     <!-- VISTA CALCULADORA -->
     <div id="vistaCalculadora" style="display:none;">
       <section class="card">
@@ -1993,8 +2194,8 @@
           <div class="ayuda-item-texto">Usá <strong>Pagado</strong> para abonar este mes, <strong>Pagado y mes siguiente</strong> para abonar y generar la próxima fecha/cuota, o <strong>Pasar al mes siguiente</strong> para postergar el vencimiento sin cambiar el número de cuota.</div>
         </div>
         <div class="ayuda-item">
-          <div class="ayuda-item-titulo">4. Uso sin internet, historial de calculadora y respaldos</div>
-          <div class="ayuda-item-texto">Todo queda guardado localmente para usar sin conexión. En la <strong>Calculadora</strong> se guardan las últimas 4 cuentas para volver a usarlas cuando quieras.</div>
+          <div class="ayuda-item-titulo">4. Súper, historial de calculadora y respaldos</div>
+          <div class="ayuda-item-texto">En <strong>Súper</strong> armás tu lista sin precio obligatorio, tildás lo que llevás sin que desaparezca y ponés el precio ahí mismo para sumar el total. Todo queda guardado localmente.</div>
         </div>
       </div>
     </div>
@@ -2018,6 +2219,14 @@
             <path d="M22 12A10 10 0 0 0 12 2v10z" />
           </svg>
           <span>Estadísticas</span>
+        </button>
+        <button type="button" id="tabSuper" class="nav-tab-btn" onclick="cambiarPestana('super')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span>Súper</span>
         </button>
         <button type="button" id="tabCalculadora" class="nav-tab-btn" onclick="cambiarPestana('calculadora')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2076,8 +2285,8 @@
       {
         targetId: "tourNav",
         pestana: "inicio",
-        titulo: "4. Deshacer, respaldos, Estadísticas y Calculadora",
-        desc: "Arriba tenés Deshacer y el menú ⋮ para exportar/importar copias. Abajo podés pasar a Estadísticas o usar la Calculadora y mandar el monto directo al gasto."
+        titulo: "4. Súper, Estadísticas, Calculadora y respaldos",
+        desc: "En la barra de abajo tenés Inicio, Estadísticas, Súper (tu lista de compras con tilde y precio opcional) y Calculadora. Arriba tenés Deshacer y copias de seguridad."
       }
     ];
 
@@ -2085,6 +2294,11 @@
       tema: "dark",
       pestanaActivaId: "w1",
       historialCalculadora: [],
+      listaSuper: [
+        { id: 1001, nombre: "Puré de tomate", precio: null, comprado: false },
+        { id: 1002, nombre: "Fideos", precio: null, comprado: false },
+        { id: 1003, nombre: "Caldito", precio: null, comprado: false }
+      ],
       pestanas: [
         {
           id: "w1",
@@ -2586,23 +2800,224 @@
 
     function cambiarPestana(nuevaPestana) {
       if (nuevaPestana === "estadisticas") pestanaActiva = "estadisticas";
+      else if (nuevaPestana === "super") pestanaActiva = "super";
       else if (nuevaPestana === "calculadora") pestanaActiva = "calculadora";
       else pestanaActiva = "inicio";
 
       document.getElementById("vistaInicio").style.display = pestanaActiva === "inicio" ? "block" : "none";
       document.getElementById("vistaEstadisticas").style.display = pestanaActiva === "estadisticas" ? "block" : "none";
+      document.getElementById("vistaSuper").style.display = pestanaActiva === "super" ? "block" : "none";
       document.getElementById("vistaCalculadora").style.display = pestanaActiva === "calculadora" ? "block" : "none";
 
       document.getElementById("tabInicio").classList.toggle("active", pestanaActiva === "inicio");
       document.getElementById("tabEstadisticas").classList.toggle("active", pestanaActiva === "estadisticas");
+      document.getElementById("tabSuper").classList.toggle("active", pestanaActiva === "super");
       document.getElementById("tabCalculadora").classList.toggle("active", pestanaActiva === "calculadora");
 
       if (pestanaActiva === "estadisticas") {
         renderEstadisticas();
+      } else if (pestanaActiva === "super") {
+        renderSuper();
       } else if (pestanaActiva === "calculadora") {
         renderCalculadora();
       }
       window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    // Funciones de la sección Súper (Lista de compras)
+    function normalizarItemSuper(it, idx = 0) {
+      const precioNum = (it?.precio === null || it?.precio === undefined || it?.precio === "")
+        ? null
+        : Math.max(0, Number(it.precio) || 0);
+      return {
+        id: it?.id || (Date.now() + idx),
+        nombre: String(it?.nombre || "").trim() || "Producto",
+        precio: precioNum,
+        comprado: Boolean(it?.comprado)
+      };
+    }
+
+    function agregarProductoSuper(e) {
+      e.preventDefault();
+      const nombreInput = document.getElementById("superNombre");
+      const precioInput = document.getElementById("superPrecio");
+      const nombre = (nombreInput?.value || "").trim();
+      if (!nombre) return;
+
+      const rawPrecio = precioInput?.value;
+      const precio = (rawPrecio === "" || rawPrecio === null || rawPrecio === undefined)
+        ? null
+        : Math.max(0, Number(rawPrecio) || 0);
+
+      if (!Array.isArray(state.listaSuper)) {
+        state.listaSuper = [];
+      }
+
+      registrarUndo(`agregar "${nombre}" al súper`);
+      state.listaSuper.push({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        nombre,
+        precio,
+        comprado: false
+      });
+
+      nombreInput.value = "";
+      precioInput.value = "";
+      nombreInput.focus();
+      guardarEstado();
+    }
+
+    function toggleCompradoSuper(id) {
+      if (!Array.isArray(state.listaSuper)) return;
+      const item = state.listaSuper.find(x => x.id === id);
+      if (!item) return;
+      registrarUndo(item.comprado ? `destildar "${item.nombre}"` : `tildar "${item.nombre}"`);
+      item.comprado = !item.comprado;
+      guardarEstado();
+    }
+
+    function actualizarPrecioSuper(id, valorStr) {
+      if (!Array.isArray(state.listaSuper)) return;
+      const item = state.listaSuper.find(x => x.id === id);
+      if (!item) return;
+
+      const limpio = String(valorStr ?? "").trim();
+      const nuevoPrecio = limpio === "" ? null : Math.max(0, Number(limpio) || 0);
+      if (item.precio === nuevoPrecio) return;
+
+      item.precio = nuevoPrecio;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      actualizarTotalesSuperUI();
+    }
+
+    function borrarProductoSuper(id) {
+      if (!Array.isArray(state.listaSuper)) return;
+      const item = state.listaSuper.find(x => x.id === id);
+      if (!item) return;
+      registrarUndo(`quitar "${item.nombre}" del súper`);
+      state.listaSuper = state.listaSuper.filter(x => x.id !== id);
+      guardarEstado();
+    }
+
+    function limpiarTildadosSuper() {
+      if (!Array.isArray(state.listaSuper)) return;
+      const hayTildados = state.listaSuper.some(x => x.comprado);
+      if (!hayTildados) return;
+      registrarUndo("limpiar productos tildados del súper");
+      state.listaSuper = state.listaSuper.filter(x => !x.comprado);
+      guardarEstado();
+    }
+
+    function vaciarListaSuper() {
+      if (!Array.isArray(state.listaSuper) || !state.listaSuper.length) return;
+      const ok = confirm("¿Vaciar toda la lista del súper?");
+      if (!ok) return;
+      registrarUndo("vaciar lista del súper");
+      state.listaSuper = [];
+      guardarEstado();
+    }
+
+    function actualizarTotalesSuperUI() {
+      const lista = Array.isArray(state.listaSuper) ? state.listaSuper : [];
+      const tildados = lista.filter(x => x.comprado);
+      const totalTildado = tildados.reduce((acc, x) => acc + (Number(x.precio) || 0), 0);
+      const totalLista = lista.reduce((acc, x) => acc + (Number(x.precio) || 0), 0);
+
+      const lblTild = document.getElementById("superLabelTildado");
+      const valTild = document.getElementById("superTotalTildado");
+      const lblLista = document.getElementById("superLabelLista");
+      const valLista = document.getElementById("superTotalLista");
+
+      if (lblTild) lblTild.textContent = `Total tildado (${tildados.length})`;
+      if (valTild) valTild.textContent = fmtPesos(totalTildado);
+      if (lblLista) lblLista.textContent = `Total de la lista (${lista.length})`;
+      if (valLista) valLista.textContent = fmtPesos(totalLista);
+    }
+
+    function pasarCompraAGasto() {
+      const lista = Array.isArray(state.listaSuper) ? state.listaSuper : [];
+      const tildados = lista.filter(x => x.comprado);
+      const base = tildados.length > 0 ? tildados : lista;
+      const monto = Math.round(base.reduce((acc, x) => acc + (Number(x.precio) || 0), 0));
+
+      if (!monto || monto <= 0) {
+        alert("Cargá algún precio en la lista primero para pasar el total.");
+        return;
+      }
+
+      cambiarPestana("inicio");
+      toggleFormularioGasto(true);
+      const nombreInput = document.getElementById("nombre");
+      const prioInput = document.getElementById("prioridad");
+      const montoInput = document.getElementById("monto");
+
+      if (prioInput) {
+        prioInput.value = String(PRIORIDAD_OTROS_GASTOS);
+        sincronizarCamposFormulario();
+      }
+      if (nombreInput && !nombreInput.value.trim()) {
+        nombreInput.value = "Supermercado";
+      }
+      if (montoInput) {
+        montoInput.value = String(monto);
+      }
+      setTimeout(() => document.getElementById("nombre")?.focus(), 60);
+    }
+
+    function renderSuper() {
+      const listaEl = document.getElementById("superLista");
+      if (!listaEl) return;
+
+      const lista = Array.isArray(state.listaSuper) ? state.listaSuper : [];
+      actualizarTotalesSuperUI();
+
+      if (!lista.length) {
+        listaEl.innerHTML = `<div class="empty">Tu lista del súper está vacía. Agregá productos arriba (el precio es opcional).</div>`;
+        return;
+      }
+
+      listaEl.innerHTML = lista.map(item => {
+        const precioVal = (item.precio === null || item.precio === undefined) ? "" : String(item.precio);
+        const estadoTexto = item.comprado
+          ? (item.precio !== null ? "Tildado · Listo" : "Tildado · Sin precio aún")
+          : (item.precio !== null ? "Pendiente · Con precio" : "Pendiente · Precio opcional");
+
+        return `
+          <div class="super-item ${item.comprado ? "comprado" : ""}">
+            <button
+              type="button"
+              class="super-check-btn"
+              onclick="toggleCompradoSuper(${item.id})"
+              aria-label="${item.comprado ? "Destildar" : "Tildar"} ${escapeHtml(item.nombre)}"
+              title="${item.comprado ? "Quitar tilde" : "Marcar como comprado"}"
+            >✓</button>
+            <div class="super-item-info">
+              <div class="super-item-nombre">${escapeHtml(item.nombre)}</div>
+              <div class="super-item-estado">${escapeHtml(estadoTexto)}</div>
+            </div>
+            <div class="super-precio-wrap">
+              <span>$</span>
+              <input
+                type="number"
+                class="super-precio-input"
+                min="0"
+                step="1"
+                value="${escapeHtml(precioVal)}"
+                placeholder="Precio"
+                aria-label="Precio de ${escapeHtml(item.nombre)}"
+                oninput="actualizarPrecioSuper(${item.id}, this.value)"
+              />
+            </div>
+            <button
+              type="button"
+              class="danger-soft super-del-btn"
+              onclick="borrarProductoSuper(${item.id})"
+              aria-label="Borrar ${escapeHtml(item.nombre)}"
+              title="Borrar producto"
+            >✕</button>
+          </div>
+        `;
+      }).join("");
     }
 
     function seleccionarMesCalendario(idx) {
@@ -2900,6 +3315,13 @@
         huboCambios = true;
       }
 
+      if (!Array.isArray(state.listaSuper)) {
+        state.listaSuper = [];
+        huboCambios = true;
+      } else {
+        state.listaSuper = state.listaSuper.map((it, i) => normalizarItemSuper(it, i));
+      }
+
       if (!Array.isArray(state.pestanas) || !state.pestanas.length) {
         state.pestanas = [normalizarPestana({ id: "w1", nombre: "Plata del mes", disponible: 0, historialMensual: {}, gastos: [] }, 0)];
         huboCambios = true;
@@ -2962,6 +3384,9 @@
         historialCalculadora: Array.isArray(parsed.historialCalculadora)
           ? parsed.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
           : [],
+        listaSuper: Array.isArray(parsed.listaSuper)
+          ? parsed.listaSuper.map((it, i) => normalizarItemSuper(it, i))
+          : structuredClone(ejemploData.listaSuper),
         pestanas: pestanasBase
       };
     }
@@ -2982,6 +3407,9 @@
               historialCalculadora: Array.isArray(parsed.historialCalculadora)
                 ? parsed.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
                 : [],
+              listaSuper: Array.isArray(parsed.listaSuper)
+                ? parsed.listaSuper.map((it, i) => normalizarItemSuper(it, i))
+                : structuredClone(ejemploData.listaSuper),
               pestanas: pestanasNorm
             };
           }
@@ -3478,6 +3906,10 @@
             alertaOcultaClave = null;
             mesSeleccionadoIdx = null;
 
+            const listaSuperImportada = Array.isArray(parsed.listaSuper)
+              ? parsed.listaSuper.map((it, i) => normalizarItemSuper(it, i))
+              : (Array.isArray(state.listaSuper) ? state.listaSuper : structuredClone(ejemploData.listaSuper));
+
             if (Array.isArray(parsed.pestanas) && parsed.pestanas.length > 0) {
               const pestanasNorm = parsed.pestanas.slice(0, MAX_PESTANAS).map((p, idx) => normalizarPestana(p, idx));
               state = {
@@ -3486,11 +3918,13 @@
                 historialCalculadora: Array.isArray(parsed.historialCalculadora)
                   ? parsed.historialCalculadora.slice(0, LIMITE_HISTORIAL_CALC)
                   : [],
+                listaSuper: listaSuperImportada,
                 pestanas: pestanasNorm
               };
             } else {
               const migrado = migrarDesdeFormatoAnterior(parsed);
               migrado.tema = parsed.tema === "light" ? "light" : (state.tema || "dark");
+              migrado.listaSuper = listaSuperImportada;
               state = migrado;
             }
 
@@ -4203,6 +4637,8 @@
 
       if (pestanaActiva === "estadisticas") {
         renderEstadisticas();
+      } else if (pestanaActiva === "super") {
+        renderSuper();
       } else if (pestanaActiva === "calculadora") {
         renderCalculadora();
       }
