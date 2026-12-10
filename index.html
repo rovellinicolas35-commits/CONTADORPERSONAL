@@ -1347,14 +1347,15 @@
     }
 
     .super-item {
-      display: grid;
-      grid-template-columns: auto 1fr auto auto;
+      position: relative;
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 11px 12px;
+      border-radius: 12px;
+      padding: 12px 24px 8px 10px;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -1363,15 +1364,23 @@
       border-color: rgba(16, 185, 129, 0.45);
     }
 
+    .super-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+
     .super-check-btn {
-      width: 28px;
-      height: 28px;
+      width: 22px;
+      height: 22px;
       padding: 0;
-      border-radius: 9px;
+      border-radius: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.8rem;
       font-weight: 900;
       background: var(--card);
       border: 2px solid var(--border);
@@ -1391,7 +1400,8 @@
 
     .super-item-nombre {
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
+      line-height: 1.25;
       word-break: break-word;
     }
 
@@ -1400,30 +1410,20 @@
       opacity: 0.85;
     }
 
-    .super-item-estado {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .super-item.comprado .super-item-estado {
-      color: var(--green-text);
-    }
-
     .super-precio-wrap {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 4px 8px;
-      width: 104px;
+      border-radius: 8px;
+      padding: 3px 6px;
+      width: 96px;
+      flex-shrink: 0;
     }
 
     .super-precio-wrap span {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       color: var(--accent);
     }
@@ -1432,8 +1432,8 @@
       width: 100%;
       background: transparent;
       border: none;
-      padding: 4px 2px;
-      font-size: 0.88rem;
+      padding: 3px 2px;
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--text);
       text-align: right;
@@ -1444,9 +1444,18 @@
     }
 
     .super-del-btn {
-      padding: 6px 9px;
-      border-radius: 10px;
-      font-size: 0.78rem;
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 17px;
+      height: 17px;
+      padding: 0;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .super-footer-actions {
@@ -1920,7 +1929,7 @@
           <span class="wallet-active-pill" id="pillPestanaActiva">Plata del mes</span>
         </div>
         <div class="saldo-input-row">
-          <input type="number" id="disponibleInput" min="0" step="100" placeholder="Ej: 450000" />
+          <input type="text" inputmode="numeric" id="disponibleInput" placeholder="Ej: 450.000" autocomplete="off" oninput="onInputMontoMiles(this)" />
           <button type="button" class="primary" onclick="guardarDisponible()">Actualizar</button>
         </div>
 
@@ -1975,7 +1984,7 @@
 
           <div id="campoMonto">
             <label for="monto">Monto ($)</label>
-            <input type="number" id="monto" required min="1" step="1" placeholder="Ej: 100000" />
+            <input type="text" inputmode="numeric" id="monto" required placeholder="Ej: 100.000" autocomplete="off" oninput="onInputMontoMiles(this)" />
           </div>
 
           <div id="campoVencimiento">
@@ -2065,7 +2074,7 @@
           </div>
           <div>
             <label for="superPrecio">Precio (opcional)</label>
-            <input type="number" id="superPrecio" min="0" step="1" placeholder="$ Opcional" />
+            <input type="text" inputmode="numeric" id="superPrecio" placeholder="$ Opcional" autocomplete="off" oninput="onInputMontoMiles(this)" />
           </div>
           <button type="submit" class="primary" style="padding:10px 14px;">+ Agregar</button>
         </form>
@@ -2824,6 +2833,38 @@
       window.scrollTo({ top: 0, behavior: "auto" });
     }
 
+    function parseMontoMiles(raw) {
+      if (typeof raw === "number") return Number.isFinite(raw) ? raw : 0;
+      if (raw === null || raw === undefined) return 0;
+      const cleaned = String(raw)
+        .trim()
+        .replace(/\$/g, "")
+        .replace(/\s+/g, "")
+        .replace(/\./g, "")
+        .replace(/,/g, ".");
+      const num = Number(cleaned);
+      return Number.isFinite(num) && num >= 0 ? num : 0;
+    }
+
+    function formatearMontoInputMiles(raw) {
+      const str = String(raw || "");
+      const hasComma = str.includes(",");
+      const parts = str.split(",");
+      const intPart = parts[0].replace(/\D/g, "");
+      if (!intPart) return hasComma ? "0," : "";
+      const intFmt = Number(intPart).toLocaleString("es-AR");
+      if (hasComma) {
+        const decPart = (parts[1] || "").replace(/\D/g, "").slice(0, 2);
+        return `${intFmt},${decPart}`;
+      }
+      return intFmt;
+    }
+
+    function onInputMontoMiles(inputEl) {
+      if (!inputEl) return;
+      inputEl.value = formatearMontoInputMiles(inputEl.value);
+    }
+
     // Funciones de la sección Súper (Lista de compras)
     function normalizarItemSuper(it, idx = 0) {
       const precioNum = (it?.precio === null || it?.precio === undefined || it?.precio === "")
@@ -2844,10 +2885,8 @@
       const nombre = (nombreInput?.value || "").trim();
       if (!nombre) return;
 
-      const rawPrecio = precioInput?.value;
-      const precio = (rawPrecio === "" || rawPrecio === null || rawPrecio === undefined)
-        ? null
-        : Math.max(0, Number(rawPrecio) || 0);
+      const rawPrecio = String(precioInput?.value ?? "").trim();
+      const precio = rawPrecio === "" ? null : parseMontoMiles(rawPrecio);
 
       if (!Array.isArray(state.listaSuper)) {
         state.listaSuper = [];
@@ -2882,7 +2921,7 @@
       if (!item) return;
 
       const limpio = String(valorStr ?? "").trim();
-      const nuevoPrecio = limpio === "" ? null : Math.max(0, Number(limpio) || 0);
+      const nuevoPrecio = limpio === "" ? null : parseMontoMiles(limpio);
       if (item.precio === nuevoPrecio) return;
 
       item.precio = nuevoPrecio;
@@ -2977,35 +3016,34 @@
       }
 
       listaEl.innerHTML = lista.map(item => {
-        const precioVal = (item.precio === null || item.precio === undefined) ? "" : String(item.precio);
-        const estadoTexto = item.comprado
-          ? (item.precio !== null ? "Tildado · Listo" : "Tildado · Sin precio aún")
-          : (item.precio !== null ? "Pendiente · Con precio" : "Pendiente · Precio opcional");
+        const precioVal = (item.precio === null || item.precio === undefined)
+          ? ""
+          : Number(item.precio).toLocaleString("es-AR");
 
         return `
           <div class="super-item ${item.comprado ? "comprado" : ""}">
-            <button
-              type="button"
-              class="super-check-btn"
-              onclick="toggleCompradoSuper(${item.id})"
-              aria-label="${item.comprado ? "Destildar" : "Tildar"} ${escapeHtml(item.nombre)}"
-              title="${item.comprado ? "Quitar tilde" : "Marcar como comprado"}"
-            >✓</button>
-            <div class="super-item-info">
-              <div class="super-item-nombre">${escapeHtml(item.nombre)}</div>
-              <div class="super-item-estado">${escapeHtml(estadoTexto)}</div>
+            <div class="super-item-left">
+              <button
+                type="button"
+                class="super-check-btn"
+                onclick="toggleCompradoSuper(${item.id})"
+                aria-label="${item.comprado ? "Destildar" : "Tildar"} ${escapeHtml(item.nombre)}"
+                title="${item.comprado ? "Quitar tilde" : "Marcar como comprado"}"
+              >✓</button>
+              <div class="super-item-info">
+                <div class="super-item-nombre">${escapeHtml(item.nombre)}</div>
+              </div>
             </div>
             <div class="super-precio-wrap">
               <span>$</span>
               <input
-                type="number"
+                type="text"
+                inputmode="numeric"
                 class="super-precio-input"
-                min="0"
-                step="1"
                 value="${escapeHtml(precioVal)}"
                 placeholder="Precio"
                 aria-label="Precio de ${escapeHtml(item.nombre)}"
-                oninput="actualizarPrecioSuper(${item.id}, this.value)"
+                oninput="onInputMontoMiles(this); actualizarPrecioSuper(${item.id}, this.value)"
               />
             </div>
             <button
@@ -3540,8 +3578,7 @@
 
     function guardarDisponible() {
       const pest = getPestanaActual();
-      const val = Number(document.getElementById("disponibleInput").value);
-      const nuevoSaldo = isNaN(val) || val < 0 ? 0 : val;
+      const nuevoSaldo = parseMontoMiles(document.getElementById("disponibleInput").value);
       if (nuevoSaldo === Number(pest.disponible)) return;
       registrarUndo(`actualizar disponible en "${pest.nombre}"`);
       pest.disponible = nuevoSaldo;
@@ -3552,7 +3589,7 @@
       e.preventDefault();
       const pest = getPestanaActual();
       const nombre = document.getElementById("nombre").value.trim();
-      const monto = Number(document.getElementById("monto").value);
+      const monto = parseMontoMiles(document.getElementById("monto").value);
       const prioridad = Number(document.getElementById("prioridad").value);
       const sinVenc = esOtroGasto(prioridad);
       const vencimiento = sinVenc ? "" : document.getElementById("vencimiento").value;
@@ -3635,7 +3672,7 @@
       const mesPorMedioInput = document.getElementById(`edit-mes-por-medio-${id}`);
 
       const nuevoNombre = nombreInput ? nombreInput.value.trim() : item.nombre;
-      const nuevoMonto = montoInput ? Number(montoInput.value) : item.monto;
+      const nuevoMonto = montoInput ? parseMontoMiles(montoInput.value) : item.monto;
       const nuevaPrio = prioInput ? Number(prioInput.value) : item.prioridad;
       const sinVenc = esOtroGasto(nuevaPrio);
       const nuevoVence = sinVenc ? "" : (venceInput ? venceInput.value : item.vencimiento);
@@ -4585,7 +4622,10 @@
       renderAvisoCuota();
       actualizarFechaDebajoSub();
       renderPestanasBolsillos();
-      document.getElementById("disponibleInput").value = pest.disponible;
+      const dispInputEl = document.getElementById("disponibleInput");
+      if (dispInputEl && document.activeElement !== dispInputEl) {
+        dispInputEl.value = pest.disponible ? Number(pest.disponible).toLocaleString("es-AR") : "0";
+      }
 
       const {
         pagadosEsteMes,
@@ -4728,7 +4768,7 @@
           </div>
           <div id="edit-monto-wrap-${g.id}" class="${sinVenc ? "full" : ""}">
             <label for="edit-monto-${g.id}">Monto ($)</label>
-            <input type="number" id="edit-monto-${g.id}" min="1" step="1" value="${Number(g.monto)}" />
+            <input type="text" inputmode="numeric" id="edit-monto-${g.id}" value="${escapeHtml(Number(g.monto).toLocaleString("es-AR"))}" oninput="onInputMontoMiles(this)" />
           </div>
           <div id="edit-vence-wrap-${g.id}" style="display:${sinVenc ? "none" : "block"};">
             <label for="edit-vence-${g.id}">Vencimiento</label>
