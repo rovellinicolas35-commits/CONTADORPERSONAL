@@ -239,7 +239,7 @@
       padding: 12px 14px 20px;
     }
 
-    /* Barra unida de 3 secciones (Plata del mes | Asignación | Extra / Otro) */
+    /* Barra unida de 3 secciones */
     .segmented-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -276,7 +276,7 @@
       font-weight: 800;
     }
 
-    /* Tarjeta principal: Plata disponible hoy */
+    /* Tarjeta principal */
     .balance-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -362,7 +362,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Botón ancho de punta a punta: + Agregar cuenta o gasto */
+    /* Botón ancho de punta a punta */
     .full-add-btn {
       width: 100%;
       background: var(--card-bg);
@@ -461,7 +461,7 @@
     }
 
     .brand-badge {
-      width: 36px;
+      width: 38px;
       height: 28px;
       border-radius: 7px;
       flex-shrink: 0;
@@ -569,12 +569,174 @@
       color: var(--muted);
     }
 
+    /* Estadísticas + Calendario 4x3 compacto + Círculos */
     .sec-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px;
+      padding: 11px;
       margin-bottom: 10px;
+    }
+
+    .cal-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cal-year-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cal-year-btn {
+      background: var(--card-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 4 a lo ancho y 3 a lo largo = 12 meses chicos */
+    .months-4x3-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .month-4x3-btn {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .month-4x3-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .month-4x3-name {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .month-4x3-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .month-4x3-dot.active {
+      background: var(--accent);
+    }
+
+    /* Círculo de cálculo sobre este mes */
+    .month-calc-ring-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px 0 10px;
+    }
+
+    .month-calc-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      background: var(--card-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      box-shadow: inset 0 0 0 2px var(--card-bg);
+    }
+
+    .month-calc-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .month-calc-total {
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .month-calc-sub {
+      font-size: 0.6rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Círculo abajo: en qué gasté más y en qué gasté menos */
+    .extremes-circle-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .extremes-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid var(--accent);
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .extremes-circle-title {
+      font-size: 0.56rem;
+      font-weight: 800;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+
+    .extremes-circle-val {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .extremes-lines {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.7rem;
     }
 
     .super-row {
@@ -615,7 +777,7 @@
       cursor: pointer;
     }
 
-    /* Barra inferior flotante y bien redonda a los costados */
+    /* Barra inferior flotante y bien redonda */
     .bottom-bar-fixed {
       position: fixed;
       left: 0;
@@ -703,7 +865,7 @@
     </header>
 
     <main class="content-area">
-      <!-- Pestañas unidas: Plata del mes | Asignación | Extra / Otro -->
+      <!-- Pestañas unidas -->
       <div class="segmented-bar" id="barraPestanas" role="tablist"></div>
 
       <!-- VISTA INICIO -->
@@ -740,8 +902,8 @@
         <div class="form-box" id="cajaFormulario" style="display:none;">
           <form class="form-grid" onsubmit="crearGasto(event)">
             <div class="span-2">
-              <label for="gNombre">Concepto</label>
-              <input type="text" id="gNombre" required placeholder="Ej: Naranja X, Mercado Pago, Brubank..." />
+              <label for="gNombre">Concepto / Tarjeta / Billetera</label>
+              <input type="text" id="gNombre" required placeholder="Ej: Visa, Mastercard, Naranja X, Brubank..." />
             </div>
             <div>
               <label for="gMonto">Monto ($)</label>
@@ -762,12 +924,24 @@
               </select>
             </div>
             <div>
-              <label for="gLogo">Logo</label>
+              <label for="gLogo">Logo / Tarjeta</label>
               <select id="gLogo">
-                <option value="auto">Automático</option>
-                <option value="nx">NX (Naranja X)</option>
+                <option value="auto">Automático por nombre</option>
+                <option value="visa">Visa</option>
+                <option value="mastercard">Mastercard</option>
+                <option value="amex">American Express</option>
+                <option value="cabal">Cabal</option>
+                <option value="nx">Naranja X (NX)</option>
                 <option value="mp">Mercado Pago</option>
                 <option value="brubank">Brubank</option>
+                <option value="uala">Ualá</option>
+                <option value="personalpay">Personal Pay</option>
+                <option value="galicia">Galicia</option>
+                <option value="santander">Santander</option>
+                <option value="bbva">BBVA</option>
+                <option value="dniprovincia">Cuenta DNI / Provincia</option>
+                <option value="lemon">Lemon</option>
+                <option value="prex">Prex</option>
                 <option value="perros">Alimento perros</option>
                 <option value="fibra">Internet / Fibra</option>
                 <option value="pesos">General ($)</option>
@@ -793,10 +967,27 @@
         <div id="listaSiguiente"></div>
       </section>
 
-      <!-- VISTA ESTADÍSTICAS -->
+      <!-- VISTA ESTADÍSTICAS: CALENDARIO 4x3 + CÍRCULO DE CÁLCULO + CÍRCULO MAYOR/MENOR -->
       <section id="vistaEstadisticas" style="display:none;">
         <div class="sec-card">
-          <div style="font-size:0.86rem; font-weight:800; margin-bottom:8px;">Resumen del mes</div>
+          <div class="cal-header-bar">
+            <div style="font-size:0.84rem; font-weight:800;">Calendario de plata</div>
+            <div class="cal-year-nav">
+              <button type="button" class="cal-year-btn" onclick="cambiarAnioCal(-1)">‹</button>
+              <span id="calAnioTexto" style="font-size:0.74rem; font-weight:800;">2026</span>
+              <button type="button" class="cal-year-btn" onclick="cambiarAnioCal(1)">›</button>
+            </div>
+          </div>
+
+          <!-- 4 a lo ancho y 3 a lo largo -->
+          <div class="months-4x3-grid" id="grillaMeses4x3"></div>
+
+          <!-- Círculo de cálculo sobre este mes -->
+          <div class="month-calc-ring-wrap" id="circuloCalculoMes"></div>
+
+          <!-- Círculo de mayor y menor gasto del mes -->
+          <div class="extremes-circle-card" id="circuloMayorMenor"></div>
+
           <div id="detalleEstadisticas"></div>
         </div>
       </section>
@@ -881,13 +1072,16 @@
   </div>
 
   <script>
-    const CLAVE_STORAGE = "contador_personal_github_v2";
+    const CLAVE_STORAGE = "contador_personal_github_v4";
     const COLORES_ESTILO = {
       ejecutivo: "#0f294a",
       pizarra: "#22262d",
       carbono: "#1b1f26",
       cuero: "#3b2316"
     };
+
+    const MESES_CORTOS = ["ENE", "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", "NOV", "DIC"];
+    const MESES_LARGOS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
 
     const DATOS_BASE = {
       estilo: "pizarra",
@@ -923,6 +1117,10 @@
     let vistaActual = "inicio";
     let editandoSaldo = false;
     let formVisible = false;
+
+    const hoyInicial = new Date();
+    let calAnio = hoyInicial.getFullYear();
+    let calMes = hoyInicial.getMonth();
 
     let cv = "0", ca = null, cop = null, cr = false, csub = "";
 
@@ -1018,33 +1216,52 @@
       return db.apartados[db.pestanaActiva] || db.apartados.mes;
     }
 
-    function logoSvg(g) {
-      const tipo = g.logo && g.logo !== "auto" ? g.logo : (() => {
-        const t = String(g.nombre || "").toLowerCase();
-        if (t.includes("naranja") || t === "nx") return "nx";
-        if (t.includes("mercado") || t === "mp") return "mp";
-        if (t.includes("brubank") || t.includes("bru")) return "brubank";
-        if (t.includes("perro") || t.includes("alimento")) return "perros";
-        if (t.includes("internet") || t.includes("fibra") || t.includes("luz")) return "fibra";
-        return "pesos";
-      })();
+    function detectarTipoLogo(g) {
+      if (g.logo && g.logo !== "auto") return g.logo;
+      const t = String(g.nombre || "").toLowerCase();
+      if (t.includes("visa")) return "visa";
+      if (t.includes("master") || t.includes("mc")) return "mastercard";
+      if (t.includes("amex") || t.includes("american")) return "amex";
+      if (t.includes("cabal")) return "cabal";
+      if (t.includes("naranja") || t === "nx") return "nx";
+      if (t.includes("mercado") || t === "mp") return "mp";
+      if (t.includes("brubank") || t.includes("bru")) return "brubank";
+      if (t.includes("uala") || t.includes("ualá")) return "uala";
+      if (t.includes("personal") || t.includes("pay")) return "personalpay";
+      if (t.includes("galicia")) return "galicia";
+      if (t.includes("santander")) return "santander";
+      if (t.includes("bbva") || t.includes("frances") || t.includes("francés")) return "bbva";
+      if (t.includes("dni") || t.includes("provincia") || t.includes("bapro")) return "dniprovincia";
+      if (t.includes("lemon")) return "lemon";
+      if (t.includes("prex")) return "prex";
+      if (t.includes("perro") || t.includes("alimento")) return "perros";
+      if (t.includes("internet") || t.includes("fibra") || t.includes("luz")) return "fibra";
+      return "pesos";
+    }
 
-      if (tipo === "nx") {
-        return `<span class="brand-badge"><svg viewBox="0 0 36 28"><rect width="36" height="28" rx="6" fill="#ffffff"/><text x="18" y="19.5" text-anchor="middle" fill="#ff5f00" font-size="13.5" font-weight="900">NX</text></svg></span>`;
-      }
-      if (tipo === "mp") {
-        return `<span class="brand-badge"><svg viewBox="0 0 36 28"><rect width="36" height="28" rx="6" fill="#009ee3"/><path d="M7.5 14.5C10.5 10.5 14.5 10.5 18 13.8C21.5 10.5 25.5 10.5 28.5 14.5" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M10.5 17.5C13 15 15.5 15 18 17.2C20.5 15 23 15 25.5 17.5" stroke="#ffffff" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg></span>`;
-      }
-      if (tipo === "brubank") {
-        return `<span class="brand-badge"><svg viewBox="0 0 36 28"><rect width="36" height="28" rx="6" fill="#6d28d9"/><path d="M13 7.5h7.5a3.5 3.5 0 0 1 0 7H13V7.5zm0 7h8.2a3.7 3.7 0 0 1 0 7.4H13v-7.4z" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/></svg></span>`;
-      }
-      if (tipo === "perros") {
-        return `<span class="brand-badge"><svg viewBox="0 0 36 28"><rect width="36" height="28" rx="6" fill="#d97706"/><circle cx="13" cy="10" r="2.2" fill="#fff"/><circle cx="23" cy="10" r="2.2" fill="#fff"/><path d="M12 20c0-3 3-4.5 6-4.5s6 1.5 6 4.5-2.5 3.5-6 3.5-6-.5-6-3.5z" fill="#fff"/></svg></span>`;
-      }
-      if (tipo === "fibra") {
-        return `<span class="brand-badge"><svg viewBox="0 0 36 28"><rect width="36" height="28" rx="6" fill="#1d4ed8"/><path d="M10 17a11 11 0 0 1 16 0M13.5 20a6.5 6.5 0 0 1 9 0M18 23.5h.01" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span>`;
-      }
-      return `<span class="brand-badge"><svg viewBox="0 0 36 28"><rect width="36" height="28" rx="6" fill="#334155"/><text x="18" y="19.5" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">$</text></svg></span>`;
+    function logoSvg(g) {
+      const tipo = detectarTipoLogo(g);
+      const badges = {
+        visa: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#ffffff"/><text x="19" y="18.5" text-anchor="middle" fill="#1a1f71" font-size="11.5" font-weight="900" font-style="italic">VISA</text></svg>`,
+        mastercard: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#1e293b"/><circle cx="15.5" cy="14" r="7.5" fill="#eb001b"/><circle cx="22.5" cy="14" r="7.5" fill="#f79e1b" fill-opacity="0.88"/></svg>`,
+        amex: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#006fcf"/><text x="19" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="900">AMEX</text></svg>`,
+        cabal: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#0f766e"/><text x="19" y="17.5" text-anchor="middle" fill="#ffffff" font-size="8.8" font-weight="900">CABAL</text></svg>`,
+        nx: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#ffffff"/><text x="19" y="19.5" text-anchor="middle" fill="#ff5f00" font-size="13.5" font-weight="900">NX</text></svg>`,
+        mp: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#009ee3"/><path d="M8.5 14.5C11.5 10.5 15.5 10.5 19 13.8C22.5 10.5 26.5 10.5 29.5 14.5" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M11.5 17.5C14 15 16.5 15 19 17.2C21.5 15 24 15 26.5 17.5" stroke="#ffffff" stroke-width="2.1" fill="none" stroke-linecap="round"/></svg>`,
+        brubank: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#6d28d9"/><path d="M14 7.5h7.5a3.5 3.5 0 0 1 0 7H14V7.5zm0 7h8.2a3.7 3.7 0 0 1 0 7.4H14v-7.4z" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/></svg>`,
+        uala: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#111827"/><circle cx="19" cy="14" r="8" fill="#f43f5e"/><text x="19" y="17" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">U</text></svg>`,
+        personalpay: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#4f46e5"/><text x="19" y="17.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="900">PAY</text></svg>`,
+        galicia: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#ff6a00"/><circle cx="19" cy="14" r="7" fill="none" stroke="#ffffff" stroke-width="2.4"/></svg>`,
+        santander: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#ec0000"/><path d="M19 6.5c2.2 3 0 5.5-1.5 7.5s0 5.5 2.5 7.5" stroke="#ffffff" stroke-width="2.3" fill="none" stroke-linecap="round"/></svg>`,
+        bbva: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#004481"/><text x="19" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">BBVA</text></svg>`,
+        dniprovincia: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#15803d"/><text x="19" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">DNI</text></svg>`,
+        lemon: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#18181b"/><ellipse cx="19" cy="14" rx="8.5" ry="6.2" fill="#eab308"/></svg>`,
+        prex: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#16a34a"/><text x="19" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="900">PREX</text></svg>`,
+        perros: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#d97706"/><circle cx="14" cy="10" r="2.2" fill="#fff"/><circle cx="24" cy="10" r="2.2" fill="#fff"/><path d="M13 20c0-3 3-4.5 6-4.5s6 1.5 6 4.5-2.5 3.5-6 3.5-6-.5-6-3.5z" fill="#fff"/></svg>`,
+        fibra: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#1d4ed8"/><path d="M11 17a11 11 0 0 1 16 0M14.5 20a6.5 6.5 0 0 1 9 0M19 23.5h.01" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+        pesos: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#334155"/><text x="19" y="19.5" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">$</text></svg>`
+      };
+      return `<span class="brand-badge">${badges[tipo] || badges.pesos}</span>`;
     }
 
     function toggleEditarSaldo() {
@@ -1215,8 +1432,7 @@
     function pintarTodo() {
       aplicarClaseEstilo();
       const hoy = new Date();
-      const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-      document.getElementById("textoFechaHoy").textContent = `${hoy.getDate()} de ${meses[hoy.getMonth()]} ${hoy.getFullYear()}`;
+      document.getElementById("textoFechaHoy").textContent = `${hoy.getDate()} de ${MESES_LARGOS[hoy.getMonth()].toLowerCase()} ${hoy.getFullYear()}`;
 
       const claves = ["mes", "asignacion", "extra"];
       document.getElementById("barraPestanas").innerHTML = claves.map(k => {
@@ -1327,13 +1543,88 @@
       });
     }
 
+    function cambiarAnioCal(delta) {
+      calAnio += delta;
+      pintarEstadisticas();
+    }
+
+    function elegirMesCal(m) {
+      calMes = m;
+      pintarEstadisticas();
+    }
+
+    function gastosDelMes(ap, anio, mesIdx) {
+      const mStr = String(mesIdx + 1).padStart(2, "0");
+      const prefijo = `${anio}-${mStr}`;
+      return ap.gastos.filter(g => {
+        if (g.vence) return g.vence.startsWith(prefijo);
+        return anio === hoyInicial.getFullYear() && mesIdx === hoyInicial.getMonth();
+      });
+    }
+
     function pintarEstadisticas() {
       const ap = apActual();
-      const total = ap.gastos.reduce((s, g) => s + (Number(g.monto) || 0), 0);
-      document.getElementById("detalleEstadisticas").innerHTML = total
-        ? `<div style="font-size:0.78rem; font-weight:700; margin-bottom:8px;">Total en ${esc(ap.nombre)}: ${pesos(total)}</div>` +
-          ap.gastos.map(g => `<div style="display:flex; justify-content:space-between; font-size:0.76rem; padding:5px 0; border-bottom:1px solid var(--border);"><span>${esc(g.nombre)}</span><strong>${pesos(g.monto)}</strong></div>`).join("")
-        : `<div class="empty-msg">Todavía no hay montos para resumir.</div>`;
+      document.getElementById("calAnioTexto").textContent = calAnio;
+
+      document.getElementById("grillaMeses4x3").innerHTML = MESES_CORTOS.map((corto, idx) => {
+        const listaM = gastosDelMes(ap, calAnio, idx);
+        const totalM = listaM.reduce((s, g) => s + (Number(g.monto) || 0), 0);
+        const sel = calMes === idx;
+        return `
+          <button type="button" class="month-4x3-btn ${sel ? "selected" : ""}" onclick="elegirMesCal(${idx})">
+            <span class="month-4x3-name">${corto}</span>
+            <span class="month-4x3-dot ${totalM > 0 ? "active" : ""}"></span>
+          </button>
+        `;
+      }).join("");
+
+      const itemsMes = gastosDelMes(ap, calAnio, calMes);
+      const totalMes = itemsMes.reduce((s, g) => s + (Number(g.monto) || 0), 0);
+      const pagadoMes = itemsMes.filter(g => g.pagado).reduce((s, g) => s + (Number(g.monto) || 0), 0);
+
+      document.getElementById("circuloCalculoMes").innerHTML = `
+        <div class="month-calc-circle">
+          <div class="month-calc-label">${MESES_CORTOS[calMes]} ${calAnio}</div>
+          <div class="month-calc-total">${pesos(totalMes)}</div>
+          <div class="month-calc-sub">${itemsMes.length} ítems · Pagado ${pesos(pagadoMes)}</div>
+        </div>
+      `;
+
+      let mayorTexto = "Sin datos";
+      let menorTexto = "Sin datos";
+      let porcentajeMayor = "0%";
+
+      if (itemsMes.length) {
+        const ordenMonto = [...itemsMes].sort((a, b) => (Number(b.monto) || 0) - (Number(a.monto) || 0));
+        const mayor = ordenMonto[0];
+        const menor = ordenMonto[ordenMonto.length - 1];
+        mayorTexto = `${mayor.nombre} (${pesos(mayor.monto)})`;
+        menorTexto = `${menor.nombre} (${pesos(menor.monto)})`;
+        porcentajeMayor = totalMes > 0 ? `${Math.round(((Number(mayor.monto) || 0) / totalMes) * 100)}%` : "0%";
+      }
+
+      document.getElementById("circuloMayorMenor").innerHTML = `
+        <div class="extremes-circle">
+          <div class="extremes-circle-title">MAYOR<br/>PESO</div>
+          <div class="extremes-circle-val">${porcentajeMayor}</div>
+        </div>
+        <div class="extremes-lines">
+          <div><strong style="color:var(--ok-text);">Gastaste más:</strong> <span>${esc(mayorTexto)}</span></div>
+          <div><strong style="color:var(--muted);">Gastaste menos:</strong> <span>${esc(menorTexto)}</span></div>
+        </div>
+      `;
+
+      document.getElementById("detalleEstadisticas").innerHTML = itemsMes.length
+        ? itemsMes.map(g => `
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; padding:5px 0; border-bottom:1px solid var(--border);">
+              <div style="display:flex; align-items:center; gap:7px;">
+                ${logoSvg(g)}
+                <span>${esc(g.nombre)}</span>
+              </div>
+              <strong>${pesos(g.monto)}</strong>
+            </div>
+          `).join("")
+        : `<div class="empty-msg">No hay gastos en ${MESES_LARGOS[calMes]} ${calAnio}.</div>`;
     }
 
     function agregarItemSuper(e) {
