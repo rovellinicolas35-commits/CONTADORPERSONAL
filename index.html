@@ -161,53 +161,58 @@
     .top-bar {
       background: var(--header-bg);
       color: var(--header-text);
-      padding: 14px 14px 10px;
+      padding: 13px 14px 10px;
     }
 
     .top-bar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .app-title {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       letter-spacing: -0.015em;
+      white-space: nowrap;
     }
 
     .top-right-group {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
 
-    .pesos-pill {
+    .pesos-pill,
+    .style-select,
+    .offline-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
+      gap: 4px;
+      height: 24px;
+      padding: 0 8px;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.14);
       color: var(--header-text);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .offline-pill.is-offline {
+      background: rgba(34, 197, 94, 0.24);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #dcfce7;
     }
 
     .style-select {
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--header-text);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
+      max-width: 112px;
+      padding-right: 4px;
     }
 
     .style-select option {
@@ -368,7 +373,7 @@
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 10px;
     }
 
@@ -405,17 +410,9 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-      cursor: pointer;
-    }
-
-    .sobra-line {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--ok-text);
-      margin-top: 3px;
       margin-bottom: 10px;
       font-variant-numeric: tabular-nums;
+      cursor: pointer;
     }
 
     .edit-saldo-bar {
@@ -446,30 +443,55 @@
       cursor: pointer;
     }
 
-    .two-boxes {
+    .three-boxes {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
     }
 
     .mini-box {
       background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 7px 7px;
+      min-width: 0;
+    }
+
+    .mini-box.sobra-box.is-positive {
+      background: var(--btn-pay-bg);
+      border-color: var(--btn-pay-border);
+    }
+
+    .mini-box.sobra-box.is-negative {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
     }
 
     .mini-box-label {
-      font-size: 0.66rem;
+      font-size: 0.6rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .mini-box-val {
-      font-size: 0.92rem;
+      font-size: 0.78rem;
       font-weight: 800;
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-box-val.is-positive {
+      color: var(--ok-text);
+    }
+
+    .mini-box-val.is-negative {
+      color: var(--danger-text);
     }
 
     /* Botón ancho de punta a punta */
@@ -528,6 +550,46 @@
       border-radius: 8px;
       padding: 7px 9px;
       font-size: 0.8rem;
+    }
+
+    .cuotas-toggle-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 9px;
+    }
+
+    .cuotas-check-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .cuotas-check-line input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .cuotas-inputs-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .cuotas-sep {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+      padding-top: 14px;
     }
 
     .section-title {
@@ -599,6 +661,19 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cuota-pill {
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
     }
 
     .item-sub {
@@ -1089,6 +1164,9 @@
       <div class="top-bar-row">
         <div class="app-title">Contador Personal</div>
         <div class="top-right-group">
+          <span class="offline-pill" id="badgeOffline" onclick="actualizarEstadoRed()" title="Estado de conexión y guardado local">
+            <span id="badgeOfflineTexto">Online · Local</span>
+          </span>
           <button type="button" class="pesos-pill" onclick="toggleEditarSaldo()">
             <span>$</span>
             <span>Todo en pesos ($)</span>
@@ -1124,21 +1202,24 @@
             <button type="button" class="edit-saldo-pill" onclick="toggleEditarSaldo()">✎ Editar</button>
           </div>
           <div class="balance-amount" id="montoDisponibleGrande" onclick="toggleEditarSaldo()" title="Tocá para editar">$ 250.000</div>
-          <div class="sobra-line" id="lineaSobraFalta">Sobra / Falta: $ 47.000</div>
 
           <div class="edit-saldo-bar" id="filaEditarSaldo" style="display:none;">
             <input type="text" inputmode="numeric" id="inputNuevoSaldo" placeholder="Ej: 250.000" oninput="formatearMiles(this)" />
             <button type="button" onclick="guardarSaldo()">Guardar</button>
           </div>
 
-          <div class="two-boxes">
+          <div class="three-boxes">
             <div class="mini-box">
-              <div class="mini-box-label">Falta pagar:</div>
+              <div class="mini-box-label">Falta pagar</div>
               <div class="mini-box-val" id="valorFaltaPagar">$ 198.000</div>
             </div>
             <div class="mini-box">
-              <div class="mini-box-label">Ya pagado:</div>
+              <div class="mini-box-label">Ya pagado</div>
               <div class="mini-box-val" id="valorYaPagado">$ 52.000</div>
+            </div>
+            <div class="mini-box sobra-box" id="cajaSobraFalta">
+              <div class="mini-box-label">Sobra / Falta</div>
+              <div class="mini-box-val" id="valorSobraFalta">$ 52.000</div>
             </div>
           </div>
         </div>
@@ -1154,11 +1235,11 @@
           <form class="form-grid" onsubmit="crearGasto(event)">
             <div class="span-2">
               <label for="gNombre">Concepto / Tarjeta / Billetera</label>
-              <input type="text" id="gNombre" required placeholder="Ej: Visa, Edenor, Naranja X, Brubank..." />
+              <input type="text" id="gNombre" required placeholder="Ej: Visa, Edenor, Mercado Pago, Brubank..." />
             </div>
             <div>
               <label for="gMonto">Monto ($)</label>
-              <input type="text" inputmode="numeric" id="gMonto" required placeholder="65.000" oninput="formatearMiles(this)" />
+              <input type="text" inputmode="numeric" id="gMonto" required placeholder="60.000" oninput="formatearMiles(this)" />
             </div>
             <div>
               <label for="gVence">Vencimiento</label>
@@ -1198,6 +1279,23 @@
                 <option value="fibra">Internet / Fibra</option>
                 <option value="pesos">General ($)</option>
               </select>
+            </div>
+            <div class="span-2 cuotas-toggle-box">
+              <label class="cuotas-check-line" style="margin-bottom:0;">
+                <input type="checkbox" id="gEsCuota" onchange="alternarCamposCuota()" />
+                <span>¿Es en cuotas? (Ej: cuota 3 de 12)</span>
+              </label>
+              <div class="cuotas-inputs-row" id="camposCuotasForm" style="display:none;">
+                <div>
+                  <label for="gCuotaActual">Cuota actual</label>
+                  <input type="number" min="1" max="120" id="gCuotaActual" placeholder="3" />
+                </div>
+                <div class="cuotas-sep">/</div>
+                <div>
+                  <label for="gCuotaTotal">Total cuotas</label>
+                  <input type="number" min="1" max="120" id="gCuotaTotal" placeholder="12" />
+                </div>
+              </div>
             </div>
             <div class="span-2" style="display:flex; gap:6px; margin-top:2px;">
               <button type="button" class="btn-sec" style="flex:1; padding:7px;" onclick="alternarFormGasto(false)">Cancelar</button>
@@ -1429,6 +1527,18 @@
       return { texto: atraso === 1 ? "Venció hace 1 día" : `Venció hace ${atraso} días`, clase: "overdue" };
     }
 
+    function actualizarEstadoRed() {
+      const badge = document.getElementById("badgeOffline");
+      const texto = document.getElementById("badgeOfflineTexto");
+      if (!badge || !texto) return;
+      const sinRed = typeof navigator !== "undefined" && navigator.onLine === false;
+      badge.classList.toggle("is-offline", sinRed);
+      texto.textContent = sinRed ? "Offline activo" : "Online · Local";
+    }
+
+    window.addEventListener("online", actualizarEstadoRed);
+    window.addEventListener("offline", actualizarEstadoRed);
+
     function cargarDB() {
       try {
         const raw = localStorage.getItem(CLAVE_STORAGE);
@@ -1615,6 +1725,18 @@
           document.getElementById("gVence").value = `${h.getFullYear()}-${String(h.getMonth() + 1).padStart(2, "0")}-${String(h.getDate()).padStart(2, "0")}`;
         }
         ajustarVencimiento();
+        alternarCamposCuota();
+      }
+    }
+
+    function alternarCamposCuota() {
+      const chk = document.getElementById("gEsCuota");
+      const box = document.getElementById("camposCuotasForm");
+      if (!chk || !box) return;
+      box.style.display = chk.checked ? "grid" : "none";
+      if (chk.checked) {
+        if (!document.getElementById("gCuotaActual").value) document.getElementById("gCuotaActual").value = "1";
+        if (!document.getElementById("gCuotaTotal").value) document.getElementById("gCuotaTotal").value = "12";
       }
     }
 
@@ -1632,6 +1754,19 @@
       const prio = Number(document.getElementById("gPrio").value) || 2;
       const vence = prio === 5 ? "" : document.getElementById("gVence").value;
       const logo = document.getElementById("gLogo").value;
+      const esCuota = document.getElementById("gEsCuota").checked;
+      let cuotaActual = null;
+      let cuotaTotal = null;
+
+      if (esCuota) {
+        const cAct = Number(document.getElementById("gCuotaActual").value);
+        const cTot = Number(document.getElementById("gCuotaTotal").value);
+        if (cAct >= 1 && cTot >= 1) {
+          cuotaActual = Math.min(Math.round(cAct), Math.round(cTot));
+          cuotaTotal = Math.max(Math.round(cAct), Math.round(cTot));
+        }
+      }
+
       if (!nombre || monto <= 0) return;
 
       empujarUndo();
@@ -1643,7 +1778,9 @@
         vence,
         prio,
         pagado: false,
-        sigMes: false
+        sigMes: false,
+        cuotaActual,
+        cuotaTotal
       });
       e.target.reset();
       alternarFormGasto(false);
@@ -1702,6 +1839,14 @@
       g.sigMes = false;
 
       ap.gastos = ap.gastos.filter(x => x.origenId !== id);
+
+      const tieneCuotas = Number(g.cuotaActual) >= 1 && Number(g.cuotaTotal) >= 1;
+      if (tieneCuotas && Number(g.cuotaActual) >= Number(g.cuotaTotal)) {
+        guardarDB();
+        return;
+      }
+
+      const nuevaCuotaActual = tieneCuotas ? Number(g.cuotaActual) + 1 : null;
       ap.gastos.push({
         id: Date.now() + Math.floor(Math.random() * 999),
         origenId: g.id,
@@ -1711,7 +1856,9 @@
         vence: sumarUnMes(g.vence),
         prio: g.prio,
         pagado: false,
-        sigMes: true
+        sigMes: true,
+        cuotaActual: nuevaCuotaActual,
+        cuotaTotal: tieneCuotas ? Number(g.cuotaTotal) : null
       });
       guardarDB();
     }
@@ -1758,11 +1905,25 @@
       const nom = document.getElementById(`en-${id}`).value.trim();
       const mon = leerNumero(document.getElementById(`em-${id}`).value);
       const ven = document.getElementById(`ev-${id}`)?.value || "";
+      const cActRaw = document.getElementById(`eca-${id}`)?.value;
+      const cTotRaw = document.getElementById(`ect-${id}`)?.value;
       if (!nom || mon <= 0) return;
+
       empujarUndo();
       g.nombre = nom;
       g.monto = mon;
       if (ven) g.vence = ven;
+
+      const cAct = Number(cActRaw);
+      const cTot = Number(cTotRaw);
+      if (cAct >= 1 && cTot >= 1) {
+        g.cuotaActual = Math.min(Math.round(cAct), Math.round(cTot));
+        g.cuotaTotal = Math.max(Math.round(cAct), Math.round(cTot));
+      } else {
+        g.cuotaActual = null;
+        g.cuotaTotal = null;
+      }
+
       abiertoId = null;
       guardarDB();
     }
@@ -1793,6 +1954,7 @@
 
     function pintarTodo() {
       aplicarClaseEstilo();
+      actualizarEstadoRed();
       const hoy = new Date();
       document.getElementById("textoFechaHoy").textContent = `${hoy.getDate()} de ${MESES_LARGOS[hoy.getMonth()].toLowerCase()} ${hoy.getFullYear()}`;
 
@@ -1835,14 +1997,19 @@
       const faltaPagar = pendientesActivos.reduce((s, g) => s + (Number(g.monto) || 0), 0);
       const yaPagado = pagados.reduce((s, g) => s + (Number(g.monto) || 0), 0);
       const sobraFalta = disp - (faltaPagar + yaPagado);
+      const esPositivo = sobraFalta >= 0;
 
       document.getElementById("montoDisponibleGrande").textContent = pesos(disp);
-      const sobraEl = document.getElementById("lineaSobraFalta");
-      sobraEl.textContent = `Sobra / Falta: ${pesos(sobraFalta)}`;
-      sobraEl.style.color = sobraFalta >= 0 ? "var(--ok-text)" : "var(--danger-text)";
-
       document.getElementById("valorFaltaPagar").textContent = pesos(faltaPagar);
       document.getElementById("valorYaPagado").textContent = pesos(yaPagado);
+
+      const cajaSobra = document.getElementById("cajaSobraFalta");
+      const valSobra = document.getElementById("valorSobraFalta");
+      valSobra.textContent = pesos(sobraFalta);
+      cajaSobra.classList.toggle("is-positive", esPositivo);
+      cajaSobra.classList.toggle("is-negative", !esPositivo);
+      valSobra.classList.toggle("is-positive", esPositivo);
+      valSobra.classList.toggle("is-negative", !esPositivo);
 
       const listaPrincipal = [...pendientesActivos, ...pagados];
       document.getElementById("contadorOrdenes").textContent = listaPrincipal.length;
@@ -1851,6 +2018,8 @@
       document.getElementById("listaOrdenes").innerHTML = listaPrincipal.length ? listaPrincipal.map(g => {
         const subBase = g.vence ? `Vence ${fechaCorta(g.vence)}` : "Sin vencimiento";
         const diasInfo = !g.pagado ? infoDiasRestantes(g.vence) : null;
+        const tieneCuotas = Number(g.cuotaActual) >= 1 && Number(g.cuotaTotal) >= 1;
+        const cuotaBadge = tieneCuotas ? `<span class="cuota-pill">${Number(g.cuotaActual)}/${Number(g.cuotaTotal)}</span>` : "";
         const open = abiertoId === g.id;
         return `
           <div class="item-card ${g.pagado ? "paid" : ""}">
@@ -1858,7 +2027,7 @@
               <div class="item-left">
                 ${logoSvg(g)}
                 <div class="item-texts">
-                  <div class="item-name">${esc(g.nombre)}</div>
+                  <div class="item-name"><span>${esc(g.nombre)}</span>${cuotaBadge}</div>
                   <div class="item-sub">${esc(subBase)}${diasInfo ? ` · <span class="days-inline ${diasInfo.clase}">${esc(diasInfo.texto)}</span>` : ""}${g.pagado ? " · PAGADO" : ""}</div>
                 </div>
               </div>
@@ -1888,6 +2057,14 @@
                   <label>Monto ($)</label>
                   <input type="text" inputmode="numeric" id="em-${g.id}" value="${Number(g.monto).toLocaleString("es-AR")}" oninput="formatearMiles(this)" />
                 </div>
+                <div>
+                  <label>Cuota actual</label>
+                  <input type="number" min="1" max="120" id="eca-${g.id}" value="${tieneCuotas ? Number(g.cuotaActual) : ""}" placeholder="Ej: 3" />
+                </div>
+                <div>
+                  <label>Total cuotas</label>
+                  <input type="number" min="1" max="120" id="ect-${g.id}" value="${tieneCuotas ? Number(g.cuotaTotal) : ""}" placeholder="Ej: 12" />
+                </div>
                 ${g.prio !== 5 ? `
                   <div>
                     <label>Vencimiento</label>
@@ -1906,13 +2083,15 @@
 
       document.getElementById("listaSiguiente").innerHTML = mesSig.length ? mesSig.map(g => {
         const diasInfo = infoDiasRestantes(g.vence);
+        const tieneCuotas = Number(g.cuotaActual) >= 1 && Number(g.cuotaTotal) >= 1;
+        const cuotaBadge = tieneCuotas ? `<span class="cuota-pill">${Number(g.cuotaActual)}/${Number(g.cuotaTotal)}</span>` : "";
         return `
           <div class="item-card">
             <div class="item-top" style="margin-bottom:0;">
               <div class="item-left">
                 ${logoSvg(g)}
                 <div class="item-texts">
-                  <div class="item-name">${esc(g.nombre)}</div>
+                  <div class="item-name"><span>${esc(g.nombre)}</span>${cuotaBadge}</div>
                   <div class="item-sub">${g.vence ? `Vence ${fechaCorta(g.vence)}` : "Sin vencimiento"}${diasInfo ? ` · <span class="days-inline ${diasInfo.clase}">${esc(diasInfo.texto)}</span>` : ""}</div>
                 </div>
               </div>
