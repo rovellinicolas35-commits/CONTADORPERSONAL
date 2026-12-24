@@ -676,6 +676,16 @@
       flex-shrink: 0;
     }
 
+    .interest-pill {
+      font-size: 0.58rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--warn-text);
+      flex-shrink: 0;
+    }
+
     .item-sub {
       font-size: 0.67rem;
       color: var(--muted);
@@ -1099,6 +1109,89 @@
       border-color: var(--accent);
     }
 
+    /* Modales: Intereses y Actualizado */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-badge {
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .modal-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .modal-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .modal-list li {
+      font-size: 0.75rem;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      line-height: 1.35;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
     /* Barra inferior flotante y bien redonda */
     .bottom-bar-fixed {
       position: fixed;
@@ -1183,6 +1276,7 @@
         <span id="textoFechaHoy">--</span>
         <div style="display:flex; gap:8px;">
           <button type="button" class="mini-link-btn" id="btnUndo" onclick="deshacer()" disabled>Deshacer</button>
+          <button type="button" class="mini-link-btn" onclick="abrirModalActualizado(true)">Novedades</button>
           <button type="button" class="mini-link-btn" onclick="nuevoMes()">Nuevo mes</button>
           <button type="button" class="mini-link-btn" onclick="exportarDatos()">JSON</button>
         </div>
@@ -1329,15 +1423,9 @@
             </div>
           </div>
 
-          <!-- 4 a lo ancho y 3 a lo largo -->
           <div class="months-4x3-grid" id="grillaMeses4x3"></div>
-
-          <!-- Círculo de cálculo sobre este mes -->
           <div class="month-calc-ring-wrap" id="circuloCalculoMes"></div>
-
-          <!-- Círculo de mayor y menor gasto del mes -->
           <div class="extremes-circle-card" id="circuloMayorMenor"></div>
-
           <div id="detalleEstadisticas"></div>
         </div>
       </section>
@@ -1406,6 +1494,48 @@
     </main>
   </div>
 
+  <!-- MODAL 1: INTERESES POR VENCIMIENTO -->
+  <div class="modal-backdrop" id="modalIntereses" role="dialog" aria-modal="true" aria-labelledby="tituloModalIntereses">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span id="tituloModalIntereses">¿Pagaste intereses?</span>
+        <span class="modal-badge">Vencido</span>
+      </div>
+      <div class="modal-sub" id="subModalIntereses">Monto base: $ 0</div>
+
+      <div class="modal-choice-row">
+        <button type="button" class="btn-sec" id="btnInteresNo" style="padding:8px;" onclick="elegirInteres(false)">No</button>
+        <button type="button" class="btn-pay" id="btnInteresSi" style="padding:8px;" onclick="elegirInteres(true)">Sí</button>
+      </div>
+
+      <div id="bloqueMontoInteres" style="display:none; margin-bottom:12px;">
+        <label for="inputMontoConInteres">Monto total pagado con intereses ($)</label>
+        <input type="text" inputmode="numeric" id="inputMontoConInteres" placeholder="Ej: 34.000" oninput="formatearMiles(this)" />
+        <div id="ayudaInteresSigMes" style="font-size:0.65rem; color:var(--muted); margin-top:5px;"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-sec" style="padding:7px 12px;" onclick="cerrarModalIntereses()">Cancelar</button>
+        <button type="button" class="btn-pay" style="padding:7px 14px;" onclick="confirmarModalIntereses()">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ACTUALIZADO (NOVEDADES POR VERSIÓN) -->
+  <div class="modal-backdrop" id="modalActualizado" role="dialog" aria-modal="true" aria-labelledby="tituloModalActualizado">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span id="tituloModalActualizado">Actualizado</span>
+        <span class="modal-badge" id="badgeVersionActual">v4.5</span>
+      </div>
+      <div class="modal-sub">Estas son las novedades de esta versión:</div>
+      <ul class="modal-list" id="listaNovedadesVersion"></ul>
+      <div class="modal-actions">
+        <button type="button" class="btn-pay" style="width:100%; padding:8px;" onclick="cerrarModalActualizado()">Entendido</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Barra inferior flotante y bien redonda -->
   <div class="bottom-bar-fixed">
     <nav class="bottom-bar">
@@ -1430,6 +1560,13 @@
 
   <script>
     const CLAVE_STORAGE = "contador_personal_github_v4";
+    const APP_VERSION = "v4.5 · 2026-12-23";
+    const NOVEDADES_VERSION = [
+      "Intereses en gastos vencidos: al tocar + PAGAR o SIG. MES en un gasto con días en rojo, te pregunta si pagaste intereses.",
+      "SIG. MES con base limpia: el pago de este mes conserva el total con intereses (ej. $ 34.000) y el mes siguiente vuelve al monto base sin intereses (ej. $ 33.000).",
+      "Aviso de Actualizado: se muestra una vez al detectar una versión nueva (y podés reabrirlo desde Novedades)."
+    ];
+
     const COLORES_ESTILO = {
       ejecutivo: "#0f294a",
       pizarra: "#22262d",
@@ -1443,6 +1580,7 @@
     const DATOS_BASE = {
       estilo: "pizarra",
       pestanaActiva: "mes",
+      versionVista: "",
       superItems: [],
       calcHistorial: [],
       apartados: {
@@ -1479,6 +1617,9 @@
     let editandoSaldo = false;
     let formVisible = false;
 
+    // Estado del modal de intereses
+    let pendienteInteres = null;
+
     const hoyInicial = new Date();
     let calAnio = hoyInicial.getFullYear();
     let calMes = hoyInicial.getMonth();
@@ -1511,7 +1652,7 @@
       return `${p[2]}/${p[1]}`;
     }
 
-    function infoDiasRestantes(iso) {
+    function diasDiffVencimiento(iso) {
       if (!iso) return null;
       const p = iso.split("-");
       if (p.length !== 3) return null;
@@ -1519,12 +1660,23 @@
       hoy.setHours(0, 0, 0, 0);
       const venceDate = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
       venceDate.setHours(0, 0, 0, 0);
-      const diffDias = Math.round((venceDate - hoy) / 86400000);
+      return Math.round((venceDate - hoy) / 86400000);
+    }
+
+    function infoDiasRestantes(iso) {
+      const diffDias = diasDiffVencimiento(iso);
+      if (diffDias === null) return null;
       if (diffDias > 1) return { texto: `Faltan ${diffDias} días`, clase: diffDias <= 5 ? "urgent" : "" };
       if (diffDias === 1) return { texto: "Falta 1 día", clase: "urgent" };
       if (diffDias === 0) return { texto: "Vence hoy", clase: "urgent" };
       const atraso = Math.abs(diffDias);
       return { texto: atraso === 1 ? "Venció hace 1 día" : `Venció hace ${atraso} días`, clase: "overdue" };
+    }
+
+    function estaVencido(g) {
+      if (!g || g.pagado || !g.vence) return false;
+      const diff = diasDiffVencimiento(g.vence);
+      return diff !== null && diff < 0;
     }
 
     function actualizarEstadoRed() {
@@ -1548,6 +1700,7 @@
             const loaded = {
               estilo: COLORES_ESTILO[parsed.estilo] ? parsed.estilo : "pizarra",
               pestanaActiva: parsed.apartados[parsed.pestanaActiva] ? parsed.pestanaActiva : "mes",
+              versionVista: typeof parsed.versionVista === "string" ? parsed.versionVista : "",
               superItems: Array.isArray(parsed.superItems) ? parsed.superItems : [],
               calcHistorial: Array.isArray(parsed.calcHistorial) ? parsed.calcHistorial.slice(0, 4) : [],
               apartados: {
@@ -1611,6 +1764,67 @@
 
     function apActual() {
       return db.apartados[db.pestanaActiva] || db.apartados.mes;
+    }
+
+    function abrirModalActualizado(forzar = false) {
+      if (!forzar && db.versionVista === APP_VERSION) return;
+      document.getElementById("badgeVersionActual").textContent = APP_VERSION;
+      document.getElementById("listaNovedadesVersion").innerHTML = NOVEDADES_VERSION
+        .map(txt => `<li>• ${esc(txt)}</li>`)
+        .join("");
+      document.getElementById("modalActualizado").classList.add("open");
+    }
+
+    function cerrarModalActualizado() {
+      db.versionVista = APP_VERSION;
+      localStorage.setItem(CLAVE_STORAGE, JSON.stringify(db));
+      document.getElementById("modalActualizado").classList.remove("open");
+    }
+
+    function abrirModalIntereses(g, accion) {
+      const montoBase = Number(g.montoBase ?? g.monto) || 0;
+      pendienteInteres = { id: g.id, accion, montoBase, conInteres: false };
+      document.getElementById("tituloModalIntereses").textContent = `¿Pagaste intereses? · ${g.nombre}`;
+      document.getElementById("subModalIntereses").textContent = accion === "sigMes"
+        ? `Monto base sin intereses: ${pesos(montoBase)}. Si ponés Sí, este mes queda con intereses y el siguiente vuelve a ${pesos(montoBase)}.`
+        : `Monto base: ${pesos(montoBase)}. Si ponés Sí, se actualiza el total pagado con intereses.`;
+      document.getElementById("bloqueMontoInteres").style.display = "none";
+      document.getElementById("inputMontoConInteres").value = "";
+      document.getElementById("ayudaInteresSigMes").textContent = accion === "sigMes"
+        ? `Mes siguiente conservará la base de ${pesos(montoBase)}.`
+        : "";
+      document.getElementById("modalIntereses").classList.add("open");
+    }
+
+    function elegirInteres(si) {
+      if (!pendienteInteres) return;
+      pendienteInteres.conInteres = Boolean(si);
+      const bloque = document.getElementById("bloqueMontoInteres");
+      bloque.style.display = si ? "block" : "none";
+      if (si) {
+        const inp = document.getElementById("inputMontoConInteres");
+        if (!inp.value) inp.value = Number(pendienteInteres.montoBase || 0).toLocaleString("es-AR");
+        inp.focus();
+      }
+    }
+
+    function cerrarModalIntereses() {
+      pendienteInteres = null;
+      document.getElementById("modalIntereses").classList.remove("open");
+    }
+
+    function confirmarModalIntereses() {
+      if (!pendienteInteres) return;
+      const { id, accion, montoBase, conInteres } = pendienteInteres;
+      let montoFinal = montoBase;
+      if (conInteres) {
+        const ingresado = leerNumero(document.getElementById("inputMontoConInteres").value);
+        if (ingresado <= 0) return;
+        montoFinal = ingresado;
+      }
+      cerrarModalIntereses();
+      if (accion === "pagar") ejecutarPagoDirecto(id, conInteres ? montoFinal : null, montoBase);
+      else ejecutarPagoYSiguienteMesDirecto(id, conInteres ? montoFinal : null, montoBase);
     }
 
     function editarNombrePestana(e, clave) {
@@ -1755,8 +1969,7 @@
       const vence = prio === 5 ? "" : document.getElementById("gVence").value;
       const logo = document.getElementById("gLogo").value;
       const esCuota = document.getElementById("gEsCuota").checked;
-      let cuotaActual = null;
-      let cuotaTotal = null;
+      let cuotaActual = null, cuotaTotal = null;
 
       if (esCuota) {
         const cAct = Number(document.getElementById("gCuotaActual").value);
@@ -1766,21 +1979,12 @@
           cuotaTotal = Math.max(Math.round(cAct), Math.round(cTot));
         }
       }
-
       if (!nombre || monto <= 0) return;
 
       empujarUndo();
       apActual().gastos.push({
-        id: Date.now(),
-        nombre,
-        logo,
-        monto,
-        vence,
-        prio,
-        pagado: false,
-        sigMes: false,
-        cuotaActual,
-        cuotaTotal
+        id: Date.now(), nombre, logo, monto, montoBase: monto,
+        vence, prio, pagado: false, sigMes: false, cuotaActual, cuotaTotal
       });
       e.target.reset();
       alternarFormGasto(false);
@@ -1791,13 +1995,32 @@
       const ap = apActual();
       const g = ap.gastos.find(x => x.id === id);
       if (!g) return;
+      if (!g.pagado && estaVencido(g)) {
+        abrirModalIntereses(g, "pagar");
+        return;
+      }
+      ejecutarPagoDirecto(id, null, g.montoBase ?? g.monto);
+    }
+
+    function ejecutarPagoDirecto(id, montoConInteres, montoBase) {
+      const ap = apActual();
+      const g = ap.gastos.find(x => x.id === id);
+      if (!g) return;
       empujarUndo();
       const estabaPagado = g.pagado;
       g.pagado = !estabaPagado;
       g.sigMes = false;
 
       if (estabaPagado) {
+        if (g.montoBase != null) {
+          g.monto = g.montoBase;
+          delete g.conInteres;
+        }
         ap.gastos = ap.gastos.filter(x => x.origenId !== id);
+      } else if (montoConInteres != null) {
+        g.montoBase = montoBase;
+        g.monto = montoConInteres;
+        g.conInteres = true;
       }
       guardarDB();
     }
@@ -1806,12 +2029,9 @@
       if (!iso) return "";
       const p = iso.split("-");
       if (p.length !== 3) return iso;
-      const y = Number(p[0]);
-      const m = Number(p[1]);
-      const d = Number(p[2]);
+      const y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
       const total = y * 12 + (m - 1) + 1;
-      const ny = Math.floor(total / 12);
-      const nm = (total % 12) + 1;
+      const ny = Math.floor(total / 12), nm = (total % 12) + 1;
       const ultimo = new Date(ny, nm, 0).getDate();
       return `${ny}-${String(nm).padStart(2, "0")}-${String(Math.min(d, ultimo)).padStart(2, "0")}`;
     }
@@ -1820,12 +2040,9 @@
       if (!iso) return "";
       const p = iso.split("-");
       if (p.length !== 3) return iso;
-      const y = Number(p[0]);
-      const m = Number(p[1]);
-      const d = Number(p[2]);
+      const y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
       const total = y * 12 + (m - 1) - 1;
-      const ny = Math.floor(total / 12);
-      const nm = (total % 12) + 1;
+      const ny = Math.floor(total / 12), nm = (total % 12) + 1;
       const ultimo = new Date(ny, nm, 0).getDate();
       return `${ny}-${String(nm).padStart(2, "0")}-${String(Math.min(d, ultimo)).padStart(2, "0")}`;
     }
@@ -1834,12 +2051,33 @@
       const ap = apActual();
       const g = ap.gastos.find(x => x.id === id);
       if (!g || g.pagado) return;
+      if (estaVencido(g)) {
+        abrirModalIntereses(g, "sigMes");
+        return;
+      }
+      ejecutarPagoYSiguienteMesDirecto(id, null, g.montoBase ?? g.monto);
+    }
+
+    function ejecutarPagoYSiguienteMesDirecto(id, montoConInteres, montoBase) {
+      const ap = apActual();
+      const g = ap.gastos.find(x => x.id === id);
+      if (!g || g.pagado) return;
       empujarUndo();
+
+      const baseLimpia = Number(montoBase ?? g.montoBase ?? g.monto) || 0;
       g.pagado = true;
       g.sigMes = false;
+      g.montoBase = baseLimpia;
+
+      if (montoConInteres != null) {
+        g.monto = montoConInteres;
+        g.conInteres = true;
+      } else {
+        g.monto = baseLimpia;
+        delete g.conInteres;
+      }
 
       ap.gastos = ap.gastos.filter(x => x.origenId !== id);
-
       const tieneCuotas = Number(g.cuotaActual) >= 1 && Number(g.cuotaTotal) >= 1;
       if (tieneCuotas && Number(g.cuotaActual) >= Number(g.cuotaTotal)) {
         guardarDB();
@@ -1849,16 +2087,10 @@
       const nuevaCuotaActual = tieneCuotas ? Number(g.cuotaActual) + 1 : null;
       ap.gastos.push({
         id: Date.now() + Math.floor(Math.random() * 999),
-        origenId: g.id,
-        nombre: g.nombre,
-        logo: g.logo,
-        monto: g.monto,
-        vence: sumarUnMes(g.vence),
-        prio: g.prio,
-        pagado: false,
-        sigMes: true,
-        cuotaActual: nuevaCuotaActual,
-        cuotaTotal: tieneCuotas ? Number(g.cuotaTotal) : null
+        origenId: g.id, nombre: g.nombre, logo: g.logo,
+        monto: baseLimpia, montoBase: baseLimpia, vence: sumarUnMes(g.vence),
+        prio: g.prio, pagado: false, sigMes: true,
+        cuotaActual: nuevaCuotaActual, cuotaTotal: tieneCuotas ? Number(g.cuotaTotal) : null
       });
       guardarDB();
     }
@@ -1868,10 +2100,7 @@
       const g = ap.gastos.find(x => x.id === id);
       if (!g || g.pagado) return;
       empujarUndo();
-      if (g.vence) {
-        g.venceAnterior = g.vence;
-        g.vence = sumarUnMes(g.vence);
-      }
+      if (g.vence) { g.venceAnterior = g.vence; g.vence = sumarUnMes(g.vence); }
       g.sigMes = true;
       guardarDB();
     }
@@ -1880,12 +2109,8 @@
       const g = apActual().gastos.find(x => x.id === id);
       if (!g) return;
       empujarUndo();
-      if (g.venceAnterior) {
-        g.vence = g.venceAnterior;
-        delete g.venceAnterior;
-      } else if (g.vence && g.origenId) {
-        g.vence = restarUnMes(g.vence);
-      }
+      if (g.venceAnterior) { g.vence = g.venceAnterior; delete g.venceAnterior; }
+      else if (g.vence && g.origenId) g.vence = restarUnMes(g.vence);
       delete g.origenId;
       g.sigMes = false;
       guardarDB();
@@ -1910,20 +2135,13 @@
       if (!nom || mon <= 0) return;
 
       empujarUndo();
-      g.nombre = nom;
-      g.monto = mon;
+      g.nombre = nom; g.monto = mon; g.montoBase = mon; delete g.conInteres;
       if (ven) g.vence = ven;
-
-      const cAct = Number(cActRaw);
-      const cTot = Number(cTotRaw);
+      const cAct = Number(cActRaw), cTot = Number(cTotRaw);
       if (cAct >= 1 && cTot >= 1) {
         g.cuotaActual = Math.min(Math.round(cAct), Math.round(cTot));
         g.cuotaTotal = Math.max(Math.round(cAct), Math.round(cTot));
-      } else {
-        g.cuotaActual = null;
-        g.cuotaTotal = null;
-      }
-
+      } else { g.cuotaActual = null; g.cuotaTotal = null; }
       abiertoId = null;
       guardarDB();
     }
@@ -1931,14 +2149,11 @@
     function nuevoMes() {
       const ap = apActual();
       empujarUndo();
-      ap.gastos = ap.gastos
-        .filter(g => !g.pagado)
-        .map(g => {
-          const copia = { ...g, sigMes: false };
-          delete copia.origenId;
-          delete copia.venceAnterior;
-          return copia;
-        });
+      ap.gastos = ap.gastos.filter(g => !g.pagado).map(g => {
+        const copia = { ...g, sigMes: false };
+        delete copia.origenId; delete copia.venceAnterior;
+        return copia;
+      });
       guardarDB();
     }
 
@@ -1946,9 +2161,7 @@
       const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "contador-personal.json";
-      a.click();
+      a.href = url; a.download = "contador-personal.json"; a.click();
       URL.revokeObjectURL(url);
     }
 
@@ -1979,9 +2192,7 @@
       const barraOcultas = document.getElementById("barraPestanasOcultas");
       if (ocultas.length) {
         barraOcultas.style.display = "flex";
-        barraOcultas.innerHTML = ocultas.map(k => `
-          <button type="button" class="restore-tab-pill" onclick="mostrarPestana('${k}')">+ Mostrar ${esc(db.apartados[k].nombre)}</button>
-        `).join("");
+        barraOcultas.innerHTML = ocultas.map(k => `<button type="button" class="restore-tab-pill" onclick="mostrarPestana('${k}')">+ Mostrar ${esc(db.apartados[k].nombre)}</button>`).join("");
       } else {
         barraOcultas.style.display = "none";
         barraOcultas.innerHTML = "";
@@ -2020,6 +2231,7 @@
         const diasInfo = !g.pagado ? infoDiasRestantes(g.vence) : null;
         const tieneCuotas = Number(g.cuotaActual) >= 1 && Number(g.cuotaTotal) >= 1;
         const cuotaBadge = tieneCuotas ? `<span class="cuota-pill">${Number(g.cuotaActual)}/${Number(g.cuotaTotal)}</span>` : "";
+        const interesBadge = g.conInteres ? `<span class="interest-pill">Con intereses</span>` : "";
         const open = abiertoId === g.id;
         return `
           <div class="item-card ${g.pagado ? "paid" : ""}">
@@ -2027,7 +2239,7 @@
               <div class="item-left">
                 ${logoSvg(g)}
                 <div class="item-texts">
-                  <div class="item-name"><span>${esc(g.nombre)}</span>${cuotaBadge}</div>
+                  <div class="item-name"><span>${esc(g.nombre)}</span>${cuotaBadge}${interesBadge}</div>
                   <div class="item-sub">${esc(subBase)}${diasInfo ? ` · <span class="days-inline ${diasInfo.clase}">${esc(diasInfo.texto)}</span>` : ""}${g.pagado ? " · PAGADO" : ""}</div>
                 </div>
               </div>
@@ -2049,28 +2261,11 @@
             `}
             ${open ? `
               <div class="expand-panel">
-                <div>
-                  <label>Concepto</label>
-                  <input type="text" id="en-${g.id}" value="${esc(g.nombre)}" />
-                </div>
-                <div>
-                  <label>Monto ($)</label>
-                  <input type="text" inputmode="numeric" id="em-${g.id}" value="${Number(g.monto).toLocaleString("es-AR")}" oninput="formatearMiles(this)" />
-                </div>
-                <div>
-                  <label>Cuota actual</label>
-                  <input type="number" min="1" max="120" id="eca-${g.id}" value="${tieneCuotas ? Number(g.cuotaActual) : ""}" placeholder="Ej: 3" />
-                </div>
-                <div>
-                  <label>Total cuotas</label>
-                  <input type="number" min="1" max="120" id="ect-${g.id}" value="${tieneCuotas ? Number(g.cuotaTotal) : ""}" placeholder="Ej: 12" />
-                </div>
-                ${g.prio !== 5 ? `
-                  <div>
-                    <label>Vencimiento</label>
-                    <input type="date" id="ev-${g.id}" value="${esc(g.vence || "")}" />
-                  </div>
-                ` : `<div></div>`}
+                <div><label>Concepto</label><input type="text" id="en-${g.id}" value="${esc(g.nombre)}" /></div>
+                <div><label>Monto ($)</label><input type="text" inputmode="numeric" id="em-${g.id}" value="${Number(g.monto).toLocaleString("es-AR")}" oninput="formatearMiles(this)" /></div>
+                <div><label>Cuota actual</label><input type="number" min="1" max="120" id="eca-${g.id}" value="${tieneCuotas ? Number(g.cuotaActual) : ""}" placeholder="Ej: 3" /></div>
+                <div><label>Total cuotas</label><input type="number" min="1" max="120" id="ect-${g.id}" value="${tieneCuotas ? Number(g.cuotaTotal) : ""}" placeholder="Ej: 12" /></div>
+                ${g.prio !== 5 ? `<div><label>Vencimiento</label><input type="date" id="ev-${g.id}" value="${esc(g.vence || "")}" /></div>` : `<div></div>`}
                 <div style="display:flex; gap:5px; align-items:flex-end; justify-content:flex-end;">
                   <button type="button" class="btn-sec" style="padding:6px 8px; color:var(--danger-text);" onclick="borrarGasto(${g.id})">Borrar</button>
                   <button type="button" class="btn-pay" style="padding:6px 10px;" onclick="guardarEdicion(${g.id})">Guardar</button>
@@ -2118,39 +2313,22 @@
       });
     }
 
-    function cambiarAnioCal(delta) {
-      calAnio += delta;
-      pintarEstadisticas();
-    }
-
-    function elegirMesCal(m) {
-      calMes = m;
-      pintarEstadisticas();
-    }
+    function cambiarAnioCal(delta) { calAnio += delta; pintarEstadisticas(); }
+    function elegirMesCal(m) { calMes = m; pintarEstadisticas(); }
 
     function gastosDelMes(ap, anio, mesIdx) {
       const mStr = String(mesIdx + 1).padStart(2, "0");
       const prefijo = `${anio}-${mStr}`;
-      return ap.gastos.filter(g => {
-        if (g.vence) return g.vence.startsWith(prefijo);
-        return anio === hoyInicial.getFullYear() && mesIdx === hoyInicial.getMonth();
-      });
+      return ap.gastos.filter(g => g.vence ? g.vence.startsWith(prefijo) : (anio === hoyInicial.getFullYear() && mesIdx === hoyInicial.getMonth()));
     }
 
     function pintarEstadisticas() {
       const ap = apActual();
       document.getElementById("calAnioTexto").textContent = calAnio;
-
       document.getElementById("grillaMeses4x3").innerHTML = MESES_CORTOS.map((corto, idx) => {
         const listaM = gastosDelMes(ap, calAnio, idx);
         const totalM = listaM.reduce((s, g) => s + (Number(g.monto) || 0), 0);
-        const sel = calMes === idx;
-        return `
-          <button type="button" class="month-4x3-btn ${sel ? "selected" : ""}" onclick="elegirMesCal(${idx})">
-            <span class="month-4x3-name">${corto}</span>
-            <span class="month-4x3-dot ${totalM > 0 ? "active" : ""}"></span>
-          </button>
-        `;
+        return `<button type="button" class="month-4x3-btn ${calMes === idx ? "selected" : ""}" onclick="elegirMesCal(${idx})"><span class="month-4x3-name">${corto}</span><span class="month-4x3-dot ${totalM > 0 ? "active" : ""}"></span></button>`;
       }).join("");
 
       const itemsMes = gastosDelMes(ap, calAnio, calMes);
@@ -2165,24 +2343,17 @@
         </div>
       `;
 
-      let mayorTexto = "Sin datos";
-      let menorTexto = "Sin datos";
-      let porcentajeMayor = "0%";
-
+      let mayorTexto = "Sin datos", menorTexto = "Sin datos", porcentajeMayor = "0%";
       if (itemsMes.length) {
         const ordenMonto = [...itemsMes].sort((a, b) => (Number(b.monto) || 0) - (Number(a.monto) || 0));
-        const mayor = ordenMonto[0];
-        const menor = ordenMonto[ordenMonto.length - 1];
+        const mayor = ordenMonto[0], menor = ordenMonto[ordenMonto.length - 1];
         mayorTexto = `${mayor.nombre} (${pesos(mayor.monto)})`;
         menorTexto = `${menor.nombre} (${pesos(menor.monto)})`;
         porcentajeMayor = totalMes > 0 ? `${Math.round(((Number(mayor.monto) || 0) / totalMes) * 100)}%` : "0%";
       }
 
       document.getElementById("circuloMayorMenor").innerHTML = `
-        <div class="extremes-circle">
-          <div class="extremes-circle-title">MAYOR<br/>PESO</div>
-          <div class="extremes-circle-val">${porcentajeMayor}</div>
-        </div>
+        <div class="extremes-circle"><div class="extremes-circle-title">MAYOR<br/>PESO</div><div class="extremes-circle-val">${porcentajeMayor}</div></div>
         <div class="extremes-lines">
           <div><strong style="color:var(--ok-text);">Gastaste más:</strong> <span>${esc(mayorTexto)}</span></div>
           <div><strong style="color:var(--muted);">Gastaste menos:</strong> <span>${esc(menorTexto)}</span></div>
@@ -2190,15 +2361,7 @@
       `;
 
       document.getElementById("detalleEstadisticas").innerHTML = itemsMes.length
-        ? itemsMes.map(g => `
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; padding:5px 0; border-bottom:1px solid var(--border);">
-              <div style="display:flex; align-items:center; gap:7px;">
-                ${logoSvg(g)}
-                <span>${esc(g.nombre)}</span>
-              </div>
-              <strong>${pesos(g.monto)}</strong>
-            </div>
-          `).join("")
+        ? itemsMes.map(g => `<div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; padding:5px 0; border-bottom:1px solid var(--border);"><div style="display:flex; align-items:center; gap:7px;">${logoSvg(g)}<span>${esc(g.nombre)}</span></div><strong>${pesos(g.monto)}</strong></div>`).join("")
         : `<div class="empty-msg">No hay gastos en ${MESES_LARGOS[calMes]} ${calAnio}.</div>`;
     }
 
@@ -2238,10 +2401,7 @@
         <div class="super-row">
           <button type="button" class="super-check-box ${x.ok ? "checked" : ""}" onclick="toggleSuperOk(${x.id})" aria-label="Marcar comprado">${x.ok ? "✓" : ""}</button>
           <span class="super-prod-name ${x.ok ? "checked" : ""}" onclick="toggleSuperOk(${x.id})">${esc(x.prod)}</span>
-          <div class="super-price-wrap">
-            <span>$</span>
-            <input type="text" inputmode="numeric" class="super-price-input" value="${x.precio ? Number(x.precio).toLocaleString("es-AR") : ""}" placeholder="0" oninput="actualizarPrecioSuper(${x.id}, this)" />
-          </div>
+          <div class="super-price-wrap"><span>$</span><input type="text" inputmode="numeric" class="super-price-input" value="${x.precio ? Number(x.precio).toLocaleString("es-AR") : ""}" placeholder="0" oninput="actualizarPrecioSuper(${x.id}, this)" /></div>
           <button type="button" class="btn-sec" style="padding:4px 7px;" onclick="empujarUndo(); db.superItems=db.superItems.filter(i=>i.id!==${x.id}); guardarDB();">✕</button>
         </div>
       `).join("") : `<div class="empty-msg">Lista vacía. Agregá productos y completá el precio en el súper.</div>`;
@@ -2290,9 +2450,7 @@
         db.calcHistorial = [{ expr, res: resRed }, ...(db.calcHistorial || [])].slice(0, 4);
         localStorage.setItem(CLAVE_STORAGE, JSON.stringify(db));
         pintarHistorialCalc();
-      } else {
-        cv = "Error";
-      }
+      } else cv = "Error";
       ca = null; cop = null; cr = true;
       cPintar();
     }
@@ -2301,22 +2459,13 @@
       const cont = document.getElementById("historialCalcLista");
       if (!cont) return;
       const lista = Array.isArray(db.calcHistorial) ? db.calcHistorial : [];
-      cont.innerHTML = lista.length ? lista.map((item, idx) => `
-        <div class="calc-hist-row" onclick="usarHistorialCalc(${idx})" title="Tocá para cargar este resultado">
-          <span style="color:var(--muted);">${esc(item.expr)}</span>
-          <strong>= ${Number(item.res).toLocaleString("es-AR")}</strong>
-        </div>
-      `).join("") : `<div class="empty-msg" style="padding:8px;">Todavía no hay cuentas en el historial.</div>`;
+      cont.innerHTML = lista.length ? lista.map((item, idx) => `<div class="calc-hist-row" onclick="usarHistorialCalc(${idx})" title="Tocá para cargar este resultado"><span style="color:var(--muted);">${esc(item.expr)}</span><strong>= ${Number(item.res).toLocaleString("es-AR")}</strong></div>`).join("") : `<div class="empty-msg" style="padding:8px;">Todavía no hay cuentas en el historial.</div>`;
     }
 
     function usarHistorialCalc(idx) {
       const item = (db.calcHistorial || [])[idx];
       if (!item) return;
-      cv = String(item.res);
-      ca = null;
-      cop = null;
-      cr = true;
-      csub = item.expr;
+      cv = String(item.res); ca = null; cop = null; cr = true; csub = item.expr;
       cPintar();
     }
 
@@ -2338,6 +2487,7 @@
     }
 
     pintarTodo();
+    abrirModalActualizado(false);
   </script>
 </body>
 </html>
