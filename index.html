@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Contador Personal" />
   <title>Contador Personal</title>
+  <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>" />
   <style>
     /* ESTILO 1: EJECUTIVO CLÁSICO */
@@ -160,93 +161,39 @@
     .top-bar {
       background: var(--header-bg);
       color: var(--header-text);
-      padding: 13px 14px 10px;
+      padding: 14px 16px 12px;
     }
 
-    .top-bar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+    .app-title-big {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
     }
 
-    .app-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      white-space: nowrap;
-    }
-
-    .top-right-group {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .pesos-pill,
-    .style-select,
-    .offline-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 24px;
-      padding: 0 8px;
-      border-radius: 999px;
-      font-size: 0.64rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.14);
-      color: var(--header-text);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .offline-pill.is-offline {
-      background: rgba(34, 197, 94, 0.24);
-      border-color: rgba(74, 222, 128, 0.55);
-      color: #dcfce7;
-    }
-
-    .style-select {
-      max-width: 112px;
-      padding-right: 4px;
-    }
-
-    .style-select option {
-      background: #1e242d;
-      color: #f8fafc;
-    }
-
-    .sub-meta-row {
+    .date-time-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-top: 6px;
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       color: var(--header-sub);
+      font-weight: 600;
     }
 
-    .mini-link-btn {
-      background: transparent;
-      border: none;
-      color: var(--header-sub);
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: underline;
+    .clock-pill {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      color: var(--header-text);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.72rem;
     }
 
-    .mini-link-btn:disabled {
-      opacity: 0.45;
-      cursor: default;
-    }
-
-    .content-area {
-      padding: 12px 14px 20px;
-    }
+    .content-area { padding: 12px 14px 20px; }
 
     .segmented-bar {
       display: flex;
@@ -266,13 +213,8 @@
       border-right: 1px solid var(--border);
     }
 
-    .seg-tab-wrap:last-child {
-      border-right: none;
-    }
-
-    .seg-tab-wrap.active {
-      background: var(--card-soft);
-    }
+    .seg-tab-wrap:last-child { border-right: none; }
+    .seg-tab-wrap.active { background: var(--card-soft); }
 
     .seg-tab {
       flex: 1;
@@ -291,16 +233,8 @@
       gap: 4px;
     }
 
-    .seg-tab-wrap.active .seg-tab {
-      color: var(--text);
-      font-weight: 800;
-    }
-
-    .seg-tab-label {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .seg-tab-wrap.active .seg-tab { color: var(--text); font-weight: 800; }
+    .seg-tab-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .tab-pencil-btn {
       background: transparent;
@@ -312,11 +246,6 @@
       border-radius: 4px;
       cursor: pointer;
       flex-shrink: 0;
-    }
-
-    .tab-pencil-btn:hover {
-      color: var(--text);
-      background: var(--accent-soft);
     }
 
     .tab-close-btn {
@@ -338,17 +267,9 @@
       cursor: pointer;
     }
 
-    .tab-close-btn:hover {
-      background: var(--danger-bg);
-      color: var(--danger-text);
-    }
+    .tab-close-btn:hover { background: var(--danger-bg); color: var(--danger-text); }
 
-    .hidden-tabs-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 10px;
-    }
+    .hidden-tabs-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
 
     .restore-tab-pill {
       background: var(--card-bg);
@@ -369,18 +290,8 @@
       margin-bottom: 10px;
     }
 
-    .balance-head-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .balance-caption {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .balance-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .balance-caption { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
 
     .edit-saldo-pill {
       background: var(--card-soft);
@@ -403,11 +314,7 @@
       cursor: pointer;
     }
 
-    .edit-saldo-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .edit-saldo-bar { display: flex; gap: 6px; margin-bottom: 10px; }
 
     .edit-saldo-bar input {
       flex: 1;
@@ -431,29 +338,18 @@
       cursor: pointer;
     }
 
-    .three-boxes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
+    .three-boxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
     .mini-box {
       background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 7px;
+      padding: 7px;
       min-width: 0;
     }
 
-    .mini-box.sobra-box.is-positive {
-      background: var(--btn-pay-bg);
-      border-color: var(--btn-pay-border);
-    }
-
-    .mini-box.sobra-box.is-negative {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-    }
+    .mini-box.sobra-box.is-positive { background: var(--btn-pay-bg); border-color: var(--btn-pay-border); }
+    .mini-box.sobra-box.is-negative { background: var(--danger-bg); border-color: var(--danger-border); }
 
     .mini-box-label {
       font-size: 0.6rem;
@@ -502,12 +398,7 @@
       margin-bottom: 14px;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .span-2 { grid-column: 1 / -1; }
 
     label {
@@ -560,13 +451,7 @@
       margin-top: 7px;
     }
 
-    .cuotas-sep {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--muted);
-      text-align: center;
-      padding-top: 14px;
-    }
+    .cuotas-sep { font-size: 0.72rem; font-weight: 800; color: var(--muted); text-align: center; padding-top: 14px; }
 
     .section-title {
       font-size: 0.76rem;
@@ -587,26 +472,9 @@
       margin-bottom: 8px;
     }
 
-    .item-card.paid {
-      background: var(--danger-bg);
-      border-color: var(--danger-border);
-    }
-
-    .item-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .item-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1;
-    }
+    .item-card.paid { background: var(--danger-bg); border-color: var(--danger-border); }
+    .item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .item-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
 
     .brand-badge {
       width: 38px;
@@ -621,7 +489,6 @@
     }
 
     .brand-badge svg { width: 100%; height: 100%; display: block; }
-
     .item-texts { min-width: 0; flex: 1; }
 
     .item-name {
@@ -670,21 +537,8 @@
     .days-inline.urgent { color: var(--warn-text); }
     .days-inline.overdue { color: var(--danger-text); }
 
-    .item-right-price {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .item-amount-side {
-      font-size: 0.96rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      white-space: nowrap;
-    }
+    .item-right-price { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+    .item-amount-side { font-size: 0.96rem; font-weight: 800; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
 
     .dots-btn, .chevron-btn {
       background: transparent;
@@ -695,11 +549,6 @@
       padding: 2px 5px;
       border-radius: 6px;
       cursor: pointer;
-    }
-
-    .dots-btn:hover, .chevron-btn:hover {
-      background: var(--card-soft);
-      color: var(--text);
     }
 
     .item-menu-popover {
@@ -731,12 +580,7 @@
     }
 
     .item-menu-btn:hover { background: var(--accent-soft); }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: auto 1fr 1fr;
-      gap: 6px;
-    }
+    .action-row { display: grid; grid-template-columns: auto 1fr 1fr; gap: 6px; }
 
     .btn-pay {
       background: var(--btn-pay-bg);
@@ -783,248 +627,95 @@
       color: var(--muted);
     }
 
-    .sec-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px;
-      margin-bottom: 10px;
-    }
-
-    .cal-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
+    .sec-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px; margin-bottom: 10px; }
+    .cal-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .cal-year-nav { display: flex; align-items: center; gap: 5px; }
-
-    .cal-year-btn {
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .months-4x3-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 10px;
-    }
-
-    .month-4x3-btn {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 3px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .month-4x3-btn.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
+    .cal-year-btn { background: var(--card-soft); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; font-size: 0.7rem; font-weight: 800; cursor: pointer; }
+    .months-4x3-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
+    .month-4x3-btn { background: var(--card-soft); border: 1px solid var(--border); border-radius: 8px; padding: 5px 3px; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; color: var(--text); }
+    .month-4x3-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
     .month-4x3-name { font-size: 0.62rem; font-weight: 800; }
     .month-4x3-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
     .month-4x3-dot.active { background: var(--accent); }
-
-    .month-calc-ring-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 4px 0 10px;
-    }
-
-    .month-calc-circle {
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      border: 4px solid var(--accent);
-      background: var(--card-soft);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 8px;
-    }
-
+    .month-calc-ring-wrap { display: flex; align-items: center; justify-content: center; margin: 4px 0 10px; }
+    .month-calc-circle { width: 124px; height: 124px; border-radius: 50%; border: 4px solid var(--accent); background: var(--card-soft); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; }
     .month-calc-label { font-size: 0.6rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
     .month-calc-total { font-size: 0.92rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
     .month-calc-sub { font-size: 0.6rem; color: var(--muted); margin-top: 2px; }
-
-    .extremes-circle-card {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .extremes-circle {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      border: 2px solid var(--accent);
-      background: var(--card-bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 4px;
-    }
-
+    .extremes-circle-card { background: var(--card-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .extremes-circle { width: 66px; height: 66px; border-radius: 50%; flex-shrink: 0; border: 2px solid var(--accent); background: var(--card-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4px; }
     .extremes-circle-title { font-size: 0.56rem; font-weight: 800; color: var(--muted); line-height: 1.1; }
     .extremes-circle-val { font-size: 0.66rem; font-weight: 800; color: var(--accent); margin-top: 2px; }
     .extremes-lines { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.7rem; }
 
-    .super-row, .wish-row {
+    .super-row, .wish-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 9px; padding: 6px 8px; margin-bottom: 6px; }
+    .super-check-box { width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--border); background: var(--card-bg); color: var(--ok-text); font-size: 0.8rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .super-check-box.checked { background: var(--btn-pay-bg); border-color: var(--btn-pay-border); }
+    .super-prod-name { flex: 1; min-width: 0; font-size: 0.76rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+    .super-prod-name.checked { text-decoration: line-through; opacity: 0.62; }
+    .super-price-wrap { display: flex; align-items: center; gap: 3px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 7px; padding: 2px 6px; width: 88px; flex-shrink: 0; }
+    .super-price-wrap span { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+    .super-price-input { width: 100%; border: none; background: transparent; color: var(--text); padding: 3px 2px; font-size: 0.75rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .super-price-input:focus { outline: none; }
+    .bought-pill { font-size: 0.62rem; font-weight: 700; color: var(--ok-text); background: var(--btn-pay-bg); border: 1px solid var(--btn-pay-border); border-radius: 999px; padding: 2px 7px; flex-shrink: 0; }
+
+    .calc-screen { background: var(--card-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px; text-align: right; margin-bottom: 8px; }
+    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .calc-key { padding: 10px 6px; border-radius: 8px; background: var(--card-soft); color: var(--text); border: 1px solid var(--border); font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .calc-hist-box { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); }
+    .calc-hist-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .calc-hist-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card-soft); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; margin-bottom: 5px; font-size: 0.74rem; cursor: pointer; }
+
+    .mini-link-btn { background: transparent; border: none; color: var(--header-sub); font-size: 0.68rem; font-weight: 700; cursor: pointer; text-decoration: underline; }
+    .mini-link-btn:disabled { opacity: 0.45; cursor: default; }
+
+    /* Cajón inferior "Más" */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 55vh;
+      overflow-y: auto;
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 22px 22px 0 0;
+      padding: 14px 16px 24px;
+      box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .drawer-handle { width: 42px; height: 4px; border-radius: 999px; background: var(--border); margin: 0 auto 10px; }
+    .drawer-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .drawer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+
+    .drawer-tile {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 8px;
-      margin-bottom: 6px;
+      text-align: left;
     }
 
-    .super-check-box {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      border: 1.5px solid var(--border);
-      background: var(--card-bg);
-      color: var(--ok-text);
-      font-size: 0.8rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .super-check-box.checked { background: var(--btn-pay-bg); border-color: var(--btn-pay-border); }
-
-    .super-prod-name {
-      flex: 1;
-      min-width: 0;
-      font-size: 0.76rem;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-    }
-
-    .super-prod-name.checked { text-decoration: line-through; opacity: 0.62; }
-
-    .super-price-wrap {
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 2px 6px;
-      width: 88px;
-      flex-shrink: 0;
-    }
-
-    .super-price-wrap span { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
-
-    .super-price-input {
-      width: 100%;
-      border: none;
-      background: transparent;
-      color: var(--text);
-      padding: 3px 2px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .super-price-input:focus { outline: none; }
-
-    .bought-pill {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: var(--ok-text);
-      background: var(--btn-pay-bg);
-      border: 1px solid var(--btn-pay-border);
-      border-radius: 999px;
-      padding: 2px 7px;
-      flex-shrink: 0;
-    }
-
-    .calc-screen {
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      text-align: right;
-      margin-bottom: 8px;
-    }
-
-    .calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-
-    .calc-key {
-      padding: 10px 6px;
-      border-radius: 8px;
-      background: var(--card-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .calc-hist-box { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); }
-
-    .calc-hist-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .calc-hist-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 9px;
-      margin-bottom: 5px;
-      font-size: 0.74rem;
-      cursor: pointer;
-    }
+    .drawer-tile:disabled { opacity: 0.45; cursor: default; }
 
     .modal-backdrop {
       position: fixed;
@@ -1037,7 +728,6 @@
       justify-content: center;
       padding: 16px;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal-card {
@@ -1051,37 +741,12 @@
       box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .modal-title {
-      font-size: 1rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .modal-badge {
-      font-size: 0.62rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
+    .modal-title { font-size: 1rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .modal-badge { font-size: 0.62rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
     .modal-sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 12px; }
     .modal-choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
     .modal-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-
-    .modal-list li {
-      font-size: 0.75rem;
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 10px;
-      line-height: 1.35;
-    }
+    .modal-list li { font-size: 0.75rem; background: var(--card-soft); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; line-height: 1.35; }
 
     .dest-option-btn {
       width: 100%;
@@ -1100,99 +765,26 @@
       margin-bottom: 6px;
     }
 
-    .dest-option-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
-
     .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
 
-    .bottom-bar-fixed {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 14px;
-      z-index: 30;
-      display: flex;
-      justify-content: center;
-      padding: 0 12px;
-      pointer-events: none;
-    }
-
-    .bottom-bar {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 424px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 8px;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 2px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
-    }
-
-    .nav-item {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      border-radius: 999px;
-      padding: 5px 2px;
-      font-size: 0.6rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .nav-item svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
+    .bottom-bar-fixed { position: fixed; left: 0; right: 0; bottom: 14px; z-index: 30; display: flex; justify-content: center; padding: 0 12px; pointer-events: none; }
+    .bottom-bar { pointer-events: auto; width: 100%; max-width: 424px; background: var(--nav-bg); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 999px; padding: 6px 6px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36); }
+    .nav-item { background: transparent; border: none; color: var(--muted); border-radius: 999px; padding: 5px 1px; font-size: 0.58rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-item svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
     .nav-item.active { color: var(--nav-active); background: var(--accent-soft); }
   </style>
 </head>
 <body class="estilo-pizarra">
   <div class="app-shell">
     <header class="top-bar">
-      <div class="top-bar-row">
-        <div class="app-title">Contador Personal</div>
-        <div class="top-right-group">
-          <span class="offline-pill" id="badgeOffline" onclick="actualizarEstadoRed()">
-            <span id="badgeOfflineTexto">Online · Local</span>
-          </span>
-          <button type="button" class="pesos-pill" onclick="toggleEditarSaldo()">
-            <span>$</span>
-            <span>Todo en pesos ($)</span>
-          </button>
-          <select id="selectorEstilo" class="style-select" aria-label="Elegir estilo visual" onchange="cambiarEstilo(this.value)">
-            <option value="ejecutivo">1 · Ejecutivo Clásico</option>
-            <option value="pizarra" selected>2 · Pizarra Oscura</option>
-            <option value="carbono">3 · Carbono y Titanio</option>
-            <option value="cuero">4 · Cuero y Madera</option>
-          </select>
-        </div>
-      </div>
-      <div class="sub-meta-row">
+      <div class="app-title-big">Contador Personal</div>
+      <div class="date-time-row">
         <span id="textoFechaHoy">--</span>
-        <div style="display:flex; gap:8px;">
-          <button type="button" class="mini-link-btn" id="btnUndo" onclick="deshacer()" disabled>Deshacer</button>
-          <button type="button" class="mini-link-btn" onclick="abrirModalActualizado(true)">Novedades</button>
-          <button type="button" class="mini-link-btn" onclick="nuevoMes()">Nuevo mes</button>
-          <button type="button" class="mini-link-btn" onclick="exportarDatos()">JSON</button>
-        </div>
+        <span class="clock-pill" id="horaActual">--:--</span>
       </div>
     </header>
 
     <main class="content-area">
-      <!-- Barra superior de apartados: visible solo en Inicio y Estadísticas -->
       <div class="segmented-bar" id="barraPestanas" role="tablist"></div>
       <div class="hidden-tabs-bar" id="barraPestanasOcultas" style="display:none;"></div>
 
@@ -1266,7 +858,7 @@
                 <option value="cabal">Cabal</option>
                 <option value="nx">Naranja X (NX)</option>
                 <option value="mp">Mercado Pago (MP)</option>
-                <option value="brubank">Brubank</option>
+                <option value="brubank">Brubank (BK)</option>
                 <option value="uala">Ualá</option>
                 <option value="personalpay">Personal Pay</option>
                 <option value="galicia">Galicia</option>
@@ -1328,7 +920,6 @@
               <button type="button" class="cal-year-btn" onclick="cambiarAnioCal(1)">›</button>
             </div>
           </div>
-
           <div class="months-4x3-grid" id="grillaMeses4x3"></div>
           <div class="month-calc-ring-wrap" id="circuloCalculoMes"></div>
           <div class="extremes-circle-card" id="circuloMayorMenor"></div>
@@ -1375,7 +966,6 @@
             <button type="submit" class="btn-pay" style="padding:7px 10px;">+ Sumar</button>
           </form>
           <div id="listaDeseosPendientes"></div>
-
           <div class="section-title" style="margin-top:14px;">
             <span>Ya comprados</span>
             <span id="contadorDeseosComprados">0</span>
@@ -1425,6 +1015,59 @@
     </main>
   </div>
 
+  <!-- CAJÓN INFERIOR "MÁS" -->
+  <div class="drawer-backdrop" id="drawerMas" onclick="cerrarDrawerMas()">
+    <div class="drawer-sheet" onclick="event.stopPropagation()">
+      <div class="drawer-handle"></div>
+      <div class="drawer-title-row">
+        <strong style="font-size:0.9rem;">Opciones y herramientas</strong>
+        <button type="button" class="btn-sec" onclick="cerrarDrawerMas()">Cerrar</button>
+      </div>
+      <div class="drawer-grid">
+        <button type="button" class="drawer-tile" id="drawerRedBtn" onclick="actualizarEstadoRed()">
+          <span id="drawerRedTexto">Online · Local</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M8.5 16.05a6 6 0 0 1 7 0"/>
+            <circle cx="12" cy="19.5" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button type="button" class="drawer-tile" onclick="cerrarDrawerMas(); irVista('inicio'); toggleEditarSaldo();">
+          <span>$ ARS</span>
+          <span style="font-size:0.65rem; color:var(--muted);">Saldo</span>
+        </button>
+        <button type="button" class="drawer-tile" id="drawerUndoBtn" onclick="deshacer(); sincronizarDrawer();" disabled>
+          <span>Deshacer</span>
+          <span style="font-size:0.65rem; color:var(--muted);">Undo</span>
+        </button>
+        <button type="button" class="drawer-tile" onclick="cerrarDrawerMas(); abrirModalActualizado(true);">
+          <span>Novedades</span>
+          <span style="font-size:0.65rem; color:var(--muted);">v5.0</span>
+        </button>
+        <button type="button" class="drawer-tile" onclick="nuevoMes(); cerrarDrawerMas();">
+          <span>Nuevo mes</span>
+          <span style="font-size:0.65rem; color:var(--muted);">Limpiar</span>
+        </button>
+        <button type="button" class="drawer-tile" onclick="exportarDatos();">
+          <span>JSON</span>
+          <span style="font-size:0.65rem; color:var(--muted);">Respaldo</span>
+        </button>
+      </div>
+      <div style="margin-bottom:8px;">
+        <label for="selectorEstiloDrawer">Estilo visual</label>
+        <select id="selectorEstiloDrawer" onchange="cambiarEstilo(this.value)">
+          <option value="ejecutivo">1 · Ejecutivo Clásico</option>
+          <option value="pizarra">2 · Pizarra Oscura</option>
+          <option value="carbono">3 · Carbono y Titanio</option>
+          <option value="cuero">4 · Cuero y Madera</option>
+        </select>
+      </div>
+      <button type="button" class="full-add-btn" style="margin-bottom:0;" onclick="descargarArchivosOffline()">
+        Descargar sw.js + manifest.json (Offline)
+      </button>
+    </div>
+  </div>
+
   <!-- MODAL 1: INTERESES POR VENCIMIENTO -->
   <div class="modal-backdrop" id="modalIntereses" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -1464,7 +1107,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: ELEGIR PESTAÑA DESTINO (GASTO / DESEO / SÚPER) -->
+  <!-- MODAL 3: ELEGIR PESTAÑA DESTINO -->
   <div class="modal-backdrop" id="modalDestino" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-title">
@@ -1479,7 +1122,7 @@
     </div>
   </div>
 
-  <!-- Barra inferior flotante de 5 ítems -->
+  <!-- Barra inferior flotante de 6 ítems -->
   <div class="bottom-bar-fixed">
     <nav class="bottom-bar">
       <button type="button" class="nav-item active" id="nav-inicio" onclick="irVista('inicio')">
@@ -1502,16 +1145,20 @@
         <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><circle cx="9" cy="11" r="0.8"/><circle cx="12" cy="11" r="0.8"/><circle cx="15" cy="11" r="0.8"/><circle cx="9" cy="14" r="0.8"/><circle cx="12" cy="14" r="0.8"/><circle cx="15" cy="14" r="0.8"/></svg>
         <span>Calc.</span>
       </button>
+      <button type="button" class="nav-item" id="nav-mas" onclick="abrirDrawerMas()">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <span>Más</span>
+      </button>
     </nav>
   </div>
 
   <script>
     const CLAVE_STORAGE = "contador_personal_github_v5";
-    const APP_VERSION = "v5.0 · 2026-12-25";
+    const APP_VERSION = "v5.1 · 2026-12-25";
     const NOVEDADES_VERSION = [
-      "Menú de tres puntitos (⋮) en cada gasto: pasá un gasto de una pestaña a otra sin borrarlo.",
-      "Lista de deseos con monto al costado, historial de comprados y envío a la pestaña que elijas.",
-      "Barra superior oculta en Súper y Deseos, y selector de pestaña destino en Súper."
+      "Encabezado limpio con título grande, fecha y reloj en vivo.",
+      "Cajón inferior 'Más' (☰) con conexión (ícono Wi-Fi), $ ARS, estilos, Deshacer, Novedades, Nuevo mes y JSON.",
+      "Logo de Brubank actualizado a 'BK' sin fondo morado y migración segura para conservar tus gastos."
     ];
 
     const COLORES_ESTILO = {
@@ -1546,18 +1193,8 @@
             { id: 4, nombre: "Internet / Fibra", logo: "fibra", monto: 33000, vence: "2026-12-20", prio: 1, pagado: false, sigMes: false }
           ]
         },
-        asignacion: {
-          nombre: "Asignación",
-          oculta: false,
-          disponible: 100000,
-          gastos: []
-        },
-        extra: {
-          nombre: "Extra / Otro",
-          oculta: false,
-          disponible: 50000,
-          gastos: []
-        }
+        asignacion: { nombre: "Asignación", oculta: false, disponible: 100000, gastos: [] },
+        extra: { nombre: "Extra / Otro", oculta: false, disponible: 50000, gastos: [] }
       }
     };
 
@@ -1580,9 +1217,7 @@
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function pesos(n) {
-      return "$ " + Math.round(Number(n) || 0).toLocaleString("es-AR");
-    }
+    function pesos(n) { return "$ " + Math.round(Number(n) || 0).toLocaleString("es-AR"); }
 
     function leerNumero(v) {
       const limpio = String(v || "").replace(/\$/g, "").replace(/\s+/g, "").replace(/\./g, "").replace(/,/g, ".");
@@ -1631,12 +1266,18 @@
       return diff !== null && diff < 0;
     }
 
+    function actualizarReloj() {
+      const h = new Date();
+      const elFecha = document.getElementById("textoFechaHoy");
+      const elHora = document.getElementById("horaActual");
+      if (elFecha) elFecha.textContent = `${h.getDate()} de ${MESES_LARGOS[h.getMonth()].toLowerCase()} del ${h.getFullYear()}`;
+      if (elHora) elHora.textContent = `${String(h.getHours()).padStart(2, "0")}:${String(h.getMinutes()).padStart(2, "0")}`;
+    }
+
     function actualizarEstadoRed() {
-      const badge = document.getElementById("badgeOffline");
-      const texto = document.getElementById("badgeOfflineTexto");
-      if (!badge || !texto) return;
+      const texto = document.getElementById("drawerRedTexto");
+      if (!texto) return;
       const sinRed = typeof navigator !== "undefined" && navigator.onLine === false;
-      badge.classList.toggle("is-offline", sinRed);
       texto.textContent = sinRed ? "Offline activo" : "Online · Local";
     }
 
@@ -1685,7 +1326,7 @@
     function empujarUndo() {
       pilaUndo.push(structuredClone(db));
       if (pilaUndo.length > 20) pilaUndo.shift();
-      document.getElementById("btnUndo").disabled = pilaUndo.length === 0;
+      sincronizarDrawer();
     }
 
     function deshacer() {
@@ -1693,7 +1334,6 @@
       db = pilaUndo.pop();
       abiertoId = null; menuAbiertoId = null;
       guardarDB();
-      document.getElementById("btnUndo").disabled = pilaUndo.length === 0;
     }
 
     function cambiarEstilo(nuevo) {
@@ -1705,13 +1345,45 @@
     function aplicarClaseEstilo() {
       document.body.classList.remove("estilo-ejecutivo", "estilo-pizarra", "estilo-carbono", "estilo-cuero");
       document.body.classList.add(`estilo-${db.estilo}`);
-      document.getElementById("selectorEstilo").value = db.estilo;
+      const sel = document.getElementById("selectorEstiloDrawer");
+      if (sel) sel.value = db.estilo;
       document.getElementById("metaThemeColor").setAttribute("content", COLORES_ESTILO[db.estilo]);
     }
 
-    function apActual() {
-      return db.apartados[db.pestanaActiva] || db.apartados.mes;
+    function abrirDrawerMas() {
+      sincronizarDrawer();
+      document.getElementById("drawerMas").classList.add("open");
     }
+
+    function cerrarDrawerMas() {
+      document.getElementById("drawerMas").classList.remove("open");
+    }
+
+    function sincronizarDrawer() {
+      const undoBtn = document.getElementById("drawerUndoBtn");
+      if (undoBtn) undoBtn.disabled = pilaUndo.length === 0;
+      actualizarEstadoRed();
+    }
+
+    function descargarArchivosOffline() {
+      const swCode = `const CACHE = "contador-personal-v5-cache";\nself.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./manifest.json"]))); self.skipWaiting(); });\nself.addEventListener("fetch", e => { e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))); });`;
+      const manifestCode = JSON.stringify({ name: "Contador Personal", short_name: "Contador", start_url: "./index.html", display: "standalone", background_color: "#22262d", theme_color: "#22262d" }, null, 2);
+      for (const [nombre, contenido] of [["sw.js", swCode], ["manifest.json", manifestCode]]) {
+        const blob = new Blob([contenido], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = nombre; a.click();
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    function apActual() { return db.apartados[db.pestanaActiva] || db.apartados.mes; }
 
     function abrirModalActualizado(forzar = false) {
       if (!forzar && db.versionVista === APP_VERSION) return;
@@ -1731,16 +1403,10 @@
       document.getElementById("tituloModalDestino").textContent = config.titulo || "Elegir pestaña";
       document.getElementById("badgeModalDestino").textContent = config.badge || "Destino";
       document.getElementById("subModalDestino").textContent = config.sub || "Seleccioná a qué pestaña querés mandarlo.";
-
       const claves = ["mes", "asignacion", "extra"].filter(k => k !== config.excluirClave);
       document.getElementById("listaOpcionesDestino").innerHTML = claves.map(k => {
         const ap = db.apartados[k];
-        return `
-          <button type="button" class="dest-option-btn" onclick="confirmarDestino('${k}')">
-            <span>${esc(ap.nombre)}</span>
-            <span style="font-size:0.7rem; color:var(--muted);">${pesos(ap.disponible)}</span>
-          </button>
-        `;
+        return `<button type="button" class="dest-option-btn" onclick="confirmarDestino('${k}')"><span>${esc(ap.nombre)}</span><span style="font-size:0.7rem; color:var(--muted);">${pesos(ap.disponible)}</span></button>`;
       }).join("");
       document.getElementById("modalDestino").classList.add("open");
     }
@@ -1754,13 +1420,11 @@
       if (!pendienteDestino || !db.apartados[destinoClave]) return;
       const cfg = pendienteDestino;
       cerrarModalDestino();
-
       if (cfg.tipo === "moverGasto") {
         const origen = db.apartados[cfg.origenClave];
         const destino = db.apartados[destinoClave];
-        if (!origen || !destino) return;
-        const idx = origen.gastos.findIndex(x => x.id === cfg.gastoId);
-        if (idx === -1) return;
+        const idx = origen?.gastos.findIndex(x => x.id === cfg.gastoId);
+        if (idx === -1 || !destino) return;
         empujarUndo();
         const [gasto] = origen.gastos.splice(idx, 1);
         destino.gastos.push(gasto);
@@ -1772,42 +1436,28 @@
         if (!deseo) return;
         const monto = Number(cfg.monto) || Number(deseo.precio) || 0;
         empujarUndo();
-        deseo.precio = monto;
-        deseo.comprado = true;
-        db.apartados[destinoClave].gastos.push({
-          id: Date.now(), nombre: deseo.prod, logo: "pesos", monto, montoBase: monto,
-          vence: fechaHoyISO(), prio: 3, pagado: true, sigMes: false
-        });
+        deseo.precio = monto; deseo.comprado = true;
+        db.apartados[destinoClave].gastos.push({ id: Date.now(), nombre: deseo.prod, logo: "pesos", monto, montoBase: monto, vence: fechaHoyISO(), prio: 3, pagado: true, sigMes: false });
         guardarDB();
       } else if (cfg.tipo === "superItem") {
         const item = db.superItems.find(x => x.id === cfg.itemId);
         if (!item) return;
         const monto = Number(item.precio) || 0;
         empujarUndo();
-        db.apartados[destinoClave].gastos.push({
-          id: Date.now(), nombre: `Súper: ${item.prod}`, logo: "pesos", monto, montoBase: monto,
-          vence: fechaHoyISO(), prio: 3, pagado: true, sigMes: false
-        });
+        db.apartados[destinoClave].gastos.push({ id: Date.now(), nombre: `Súper: ${item.prod}`, logo: "pesos", monto, montoBase: monto, vence: fechaHoyISO(), prio: 3, pagado: true, sigMes: false });
         db.superItems = db.superItems.filter(x => x.id !== cfg.itemId);
         guardarDB();
       } else if (cfg.tipo === "superTotal") {
         const sum = db.superItems.reduce((s, x) => s + (Number(x.precio) || 0), 0);
         if (!sum) return;
         empujarUndo();
-        db.apartados[destinoClave].gastos.push({
-          id: Date.now(), nombre: "Supermercado", logo: "pesos", monto: sum, montoBase: sum,
-          vence: fechaHoyISO(), prio: 3, pagado: true, sigMes: false
-        });
+        db.apartados[destinoClave].gastos.push({ id: Date.now(), nombre: "Supermercado", logo: "pesos", monto: sum, montoBase: sum, vence: fechaHoyISO(), prio: 3, pagado: true, sigMes: false });
         db.superItems = [];
         guardarDB();
       }
     }
 
-    function abrirMenuGasto(e, id) {
-      e.stopPropagation();
-      menuAbiertoId = menuAbiertoId === id ? null : id;
-      pintarTodo();
-    }
+    function abrirMenuGasto(e, id) { e.stopPropagation(); menuAbiertoId = menuAbiertoId === id ? null : id; pintarTodo(); }
 
     function abrirMoverGasto(id) {
       menuAbiertoId = null;
@@ -1815,12 +1465,8 @@
       const g = db.apartados[origenClave]?.gastos.find(x => x.id === id);
       if (!g) return;
       abrirModalDestino({
-        tipo: "moverGasto",
-        origenClave,
-        excluirClave: origenClave,
-        gastoId: id,
-        titulo: `Pasar "${g.nombre}"`,
-        badge: "Mover",
+        tipo: "moverGasto", origenClave, excluirClave: origenClave, gastoId: id,
+        titulo: `Pasar "${g.nombre}"`, badge: "Mover",
         sub: `Monto: ${pesos(g.monto)}. Se quita de ${db.apartados[origenClave].nombre} y se suma a la pestaña que elijas.`
       });
     }
@@ -1829,20 +1475,16 @@
       const montoBase = Number(g.montoBase ?? g.monto) || 0;
       pendienteInteres = { id: g.id, accion, montoBase, conInteres: false };
       document.getElementById("tituloModalIntereses").textContent = `¿Pagaste intereses? · ${g.nombre}`;
-      document.getElementById("subModalIntereses").textContent = accion === "sigMes"
-        ? `Monto base sin intereses: ${pesos(montoBase)}. Si ponés Sí, este mes queda con intereses y el siguiente vuelve a ${pesos(montoBase)}.`
-        : `Monto base: ${pesos(montoBase)}. Si ponés Sí, se actualiza el total pagado con intereses.`;
+      document.getElementById("subModalIntereses").textContent = `Monto base: ${pesos(montoBase)}.`;
       document.getElementById("bloqueMontoInteres").style.display = "none";
       document.getElementById("inputMontoConInteres").value = "";
-      document.getElementById("ayudaInteresSigMes").textContent = accion === "sigMes" ? `Mes siguiente conservará la base de ${pesos(montoBase)}.` : "";
       document.getElementById("modalIntereses").classList.add("open");
     }
 
     function elegirInteres(si) {
       if (!pendienteInteres) return;
       pendienteInteres.conInteres = Boolean(si);
-      const bloque = document.getElementById("bloqueMontoInteres");
-      bloque.style.display = si ? "block" : "none";
+      document.getElementById("bloqueMontoInteres").style.display = si ? "block" : "none";
       if (si) {
         const inp = document.getElementById("inputMontoConInteres");
         if (!inp.value) inp.value = Number(pendienteInteres.montoBase || 0).toLocaleString("es-AR");
@@ -1850,10 +1492,7 @@
       }
     }
 
-    function cerrarModalIntereses() {
-      pendienteInteres = null;
-      document.getElementById("modalIntereses").classList.remove("open");
-    }
+    function cerrarModalIntereses() { pendienteInteres = null; document.getElementById("modalIntereses").classList.remove("open"); }
 
     function confirmarModalIntereses() {
       if (!pendienteInteres) return;
@@ -1905,7 +1544,7 @@
       if (t.includes("cabal")) return "cabal";
       if (t.includes("naranja") || t === "nx") return "nx";
       if (t.includes("mercado") || t === "mp") return "mp";
-      if (t.includes("brubank")) return "brubank";
+      if (t.includes("brubank") || t === "bk") return "brubank";
       if (t.includes("uala") || t.includes("ualá")) return "uala";
       if (t.includes("personal") || t.includes("pay")) return "personalpay";
       if (t.includes("galicia")) return "galicia";
@@ -1929,7 +1568,7 @@
         cabal: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#0f766e"/><text x="19" y="17.5" text-anchor="middle" fill="#ffffff" font-size="8.8" font-weight="900">CABAL</text></svg>`,
         nx: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#ffffff"/><text x="19" y="19.5" text-anchor="middle" fill="#ff5f00" font-size="13.5" font-weight="900">NX</text></svg>`,
         mp: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#009ee3"/><text x="19" y="19.2" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">MP</text></svg>`,
-        brubank: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#6d28d9"/><rect x="12" y="8" width="14" height="12" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/></svg>`,
+        brubank: `<svg viewBox="0 0 38 28"><text x="19" y="19.5" text-anchor="middle" fill="currentColor" font-size="14" font-weight="900" letter-spacing="0.5">BK</text></svg>`,
         uala: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#111827"/><circle cx="19" cy="14" r="8" fill="#f43f5e"/><text x="19" y="17" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="900">U</text></svg>`,
         personalpay: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#4f46e5"/><text x="19" y="17.5" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="900">PAY</text></svg>`,
         galicia: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#ff6a00"/><circle cx="19" cy="14" r="7" fill="none" stroke="#ffffff" stroke-width="2.4"/></svg>`,
@@ -1939,10 +1578,11 @@
         lemon: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#18181b"/><ellipse cx="19" cy="14" rx="8.5" ry="6.2" fill="#eab308"/></svg>`,
         prex: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#16a34a"/><text x="19" y="17.5" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="900">PREX</text></svg>`,
         perros: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#f3e8d8"/><ellipse cx="19" cy="15" rx="7.5" ry="7" fill="#6b3f24"/><circle cx="16.2" cy="13.5" r="1.15" fill="#1f130c"/><circle cx="21.8" cy="13.5" r="1.15" fill="#1f130c"/></svg>`,
-        fibra: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#1d4ed8"/><path d="M11 17a11 11 0 0 1 16 0M14.5 20a6.5 6.5 0 0 1 9 0" stroke="#fff" stroke-width="2.2" fill="none"/></svg>`,
+        fibra: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#1d4ed8"/><path d="M9 14.5a11 11 0 0 1 20 0M12.5 18a6.5 6.5 0 0 1 13 0M16 21.2a2.8 2.8 0 0 1 6 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="19" cy="24" r="1.3" fill="#fff"/></svg>`,
         pesos: `<svg viewBox="0 0 38 28"><rect width="38" height="28" rx="6" fill="#334155"/><text x="19" y="19.5" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="800">$</text></svg>`
       };
-      return `<span class="brand-badge">${badges[tipo] || badges.pesos}</span>`;
+      const sinFondo = tipo === "brubank";
+      return `<span class="brand-badge" style="${sinFondo ? "border:none; background:transparent;" : ""}">${badges[tipo] || badges.pesos}</span>`;
     }
 
     function toggleEditarSaldo() {
@@ -1977,8 +1617,7 @@
     function alternarCamposCuota() {
       const chk = document.getElementById("gEsCuota");
       const box = document.getElementById("camposCuotasForm");
-      if (!chk || !box) return;
-      box.style.display = chk.checked ? "grid" : "none";
+      if (chk && box) box.style.display = chk.checked ? "grid" : "none";
     }
 
     function ajustarVencimiento() {
@@ -2026,8 +1665,7 @@
       if (!g) return;
       empujarUndo();
       const estabaPagado = g.pagado;
-      g.pagado = !estabaPagado;
-      g.sigMes = false;
+      g.pagado = !estabaPagado; g.sigMes = false;
       if (estabaPagado) {
         if (g.montoBase != null) { g.monto = g.montoBase; delete g.conInteres; }
         ap.gastos = ap.gastos.filter(x => x.origenId !== id);
@@ -2146,9 +1784,8 @@
 
     function pintarTodo() {
       aplicarClaseEstilo();
-      actualizarEstadoRed();
-      const hoy = new Date();
-      document.getElementById("textoFechaHoy").textContent = `${hoy.getDate()} de ${MESES_LARGOS[hoy.getMonth()].toLowerCase()} ${hoy.getFullYear()}`;
+      actualizarReloj();
+      sincronizarDrawer();
 
       const mostrarTabs = vistaActual === "inicio" || vistaActual === "estadisticas";
       const claves = ["mes", "asignacion", "extra"];
@@ -2350,9 +1987,7 @@
     function toggleSuperOk(id) {
       const item = db.superItems.find(x => x.id === id);
       if (!item) return;
-      empujarUndo();
-      item.ok = !item.ok;
-      guardarDB();
+      empujarUndo(); item.ok = !item.ok; guardarDB();
     }
 
     function actualizarPrecioSuper(id, inp) {
@@ -2368,21 +2003,13 @@
     function abrirDestinoSuperItem(id) {
       const item = db.superItems.find(x => x.id === id);
       if (!item) return;
-      abrirModalDestino({
-        tipo: "superItem", itemId: id,
-        titulo: `Pasar "${item.prod}"`, badge: "Súper",
-        sub: `Monto: ${pesos(item.precio)}. Elegí a qué pestaña sumarlo como pagado.`
-      });
+      abrirModalDestino({ tipo: "superItem", itemId: id, titulo: `Pasar "${item.prod}"`, badge: "Súper", sub: `Monto: ${pesos(item.precio)}. Elegí a qué pestaña sumarlo como pagado.` });
     }
 
     function abrirDestinoSuperTotal() {
       const sum = db.superItems.reduce((s, x) => s + (Number(x.precio) || 0), 0);
       if (!sum) return;
-      abrirModalDestino({
-        tipo: "superTotal",
-        titulo: "Pasar compra del súper", badge: "Súper",
-        sub: `Total: ${pesos(sum)}. Elegí a qué pestaña sumarlo como pagado.`
-      });
+      abrirModalDestino({ tipo: "superTotal", titulo: "Pasar compra del súper", badge: "Súper", sub: `Total: ${pesos(sum)}. Elegí a qué pestaña sumarlo como pagado.` });
     }
 
     function pintarSuper() {
@@ -2423,18 +2050,13 @@
       if (!d) return;
       const inp = document.getElementById(`dp-${id}`);
       const monto = inp ? leerNumero(inp.value) : (Number(d.precio) || 0);
-      abrirModalDestino({
-        tipo: "deseo", deseoId: id, monto,
-        titulo: `Compraste "${d.prod}"`, badge: "Deseos",
-        sub: `Monto: ${pesos(monto)}. ¿A qué pestaña querés mandarlo?`
-      });
+      abrirModalDestino({ tipo: "deseo", deseoId: id, monto, titulo: `Compraste "${d.prod}"`, badge: "Deseos", sub: `Monto: ${pesos(monto)}. ¿A qué pestaña querés mandarlo?` });
     }
 
     function pintarDeseos() {
       const pendientes = db.deseos.filter(d => !d.comprado);
       const comprados = db.deseos.filter(d => d.comprado);
       document.getElementById("contadorDeseosComprados").textContent = comprados.length;
-
       document.getElementById("listaDeseosPendientes").innerHTML = pendientes.length ? pendientes.map(d => `
         <div class="wish-row">
           <span class="super-prod-name" style="cursor:default;">${esc(d.prod)}</span>
@@ -2443,7 +2065,6 @@
           <button type="button" class="btn-sec" style="padding:4px 6px;" onclick="empujarUndo(); db.deseos=db.deseos.filter(i=>i.id!==${d.id}); guardarDB();">✕</button>
         </div>
       `).join("") : `<div class="empty-msg">Sin deseos pendientes. Agregá algo que quieras comprar.</div>`;
-
       document.getElementById("listaDeseosComprados").innerHTML = comprados.length ? comprados.map(d => `
         <div class="wish-row" style="opacity:0.85;">
           <span class="super-prod-name checked" style="cursor:default;">${esc(d.prod)}</span>
@@ -2527,6 +2148,7 @@
     });
 
     pintarTodo();
+    setInterval(actualizarReloj, 15000);
     abrirModalActualizado(false);
   </script>
 </body>
